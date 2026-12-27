@@ -424,15 +424,15 @@ class DshTaskAdapter:
         so a single failure proves nothing. An anchor counts against the candidate only when the
         failure repeats: the candidate fails it twice in a row while the base harness passes it
         twice in a row. Anchors the base has passed ``anchor_min_passes`` times (``base_passes``)
-        are used when there are enough of them, otherwise every accepted anchor.
-        Returns ``(adopt?, notes)``.
+        are used when there are enough of them, otherwise every accepted anchor; which ``limit``
+        of them is ``_pick_anchors``' call. Returns ``(adopt?, notes)``.
         """
         anchors = [a for a in self.anchors if a.get("base_accepted")]
         if not anchors:
             return True, "adoption gate: no earlier task with an accepted base rollout"
         steady = [a for a in anchors if int(a.get("base_passes") or 1) >= self.anchor_min_passes]
         pool = steady or anchors
-        picked = pool[-self.anchor_limit :] if self.anchor_limit > 0 else pool
+        picked = _pick_anchors(pool, self.anchor_limit)
         notes: list[str] = []
         broke: list[str] = []
         for a in picked:
@@ -576,6 +576,38 @@ def _store_base_harness(root: Path, text: str) -> Path:
                     raise
                 time.sleep(0.05)
     return base
+
+
+def _pick_anchors(pool: list[dict], limit: int) -> list[dict]:
+    """The anchors an adoption is re-checked on: what few anchors exercise comes first.
+
+    An anchor may carry ``tags`` -- the constraints it exercises and the values a rule could be
+    written against (``multiple_sections:SECTION``). A gate is blind to whatever no chosen anchor
+    covers: a harness that spells the section marker ``Section`` passes three anchors that all
+    use ``Section``. So each step takes the anchor that adds the most tags not yet covered,
+    counting a tag by how rare it is among the anchors; the newest anchor wins ties. Anchors
+    without tags give the latest ``limit`` of them.
+    """
+    if limit <= 0 or len(pool) <= limit:
+        return list(pool)
+    tags = [set(a.get("tags") or ()) for a in pool]
+    frequency: dict[str, int] = {}
+    for ts in tags:
+        for t in ts:
+            frequency[t] = frequency.get(t, 0) + 1
+    if not frequency:
+        return list(pool[-limit:])
+    chosen: list[int] = []
+    covered: set[str] = set()
+    while len(chosen) < limit:
+        rest = [i for i in range(len(pool)) if i not in chosen]
+        pick = max(
+            rest,
+            key=lambda i: (round(sum(1 / frequency[t] for t in tags[i] - covered), 9), i),
+        )
+        chosen.append(pick)
+        covered |= tags[pick]
+    return [pool[i] for i in chosen]
 
 
 def _ruling_word(passed: bool | None) -> str:

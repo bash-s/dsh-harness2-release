@@ -150,7 +150,7 @@ job 里给出 `verifier` 后，适配层在该 job 上偏离这一点（`upstrea
 | `verifier` | 一个 grader `.py` 文件的绝对路径，约定同 harness2-bench：定义 `grade(workspace: Path) -> dict`，至少含 `passed`（布尔），可含 `failed`（字符串列表）、`notes`（字符串列表） |
 | `verify_timeout` | 每次 rollout 后判定的最长秒数，默认 180 |
 | `verifier_hint` | `true` 时在任务说明里告诉 proposer verifier 源码的位置，允许它**只读不运行**，用来弄懂一条拒绝 |
-| `anchors` | 同 domain 更早的任务里 base rollout 已被接受的那一些：一个列表，或一个 JSON 文件（列表，或 `{"anchors": [...]}`）的路径；每项含 `task_id`、`task`（题面），可含 `workspace`、`verifier`、`base_accepted`、`base_passes`（base 通过过几次） |
+| `anchors` | 同 domain 更早的任务里 base rollout 已被接受的那一些：一个列表，或一个 JSON 文件（列表，或 `{"anchors": [...]}`）的路径；每项含 `task_id`、`task`（题面），可含 `workspace`、`verifier`、`base_accepted`、`base_passes`（base 通过过几次）、`tags`（它考察的约束与取值，闸门优先覆盖稀有的） |
 | `anchor_limit` | 采用前在最近的几个 anchor 上复验，默认 3，0 表示全部 |
 | `anchor_min_passes` | 优先用 base 至少通过过这么多次的 anchor 做闸门，默认 3；没有这样的 anchor 时才用全部 |
 
@@ -164,7 +164,9 @@ job 里给出 `verifier` 后，适配层在该 job 上偏离这一点（`upstrea
 3. **采用以接受为前提**：k=1 时 final 的 rollout 被拒绝就保留 base harness；k≥2 时 selector 只在
    被接受的 final 之间选，一个都没被接受则保留 base（`chosen_label="base"`）。
 4. **采用前过回归闸门**：一条在本题上学到的规则不能悄悄弄坏更早的任务。final 被接受后，候选 harness
-   会在最近的 `anchor_limit` 个 anchor 上各跑一次。这类任务本身有随机性（同一个 harness 一次过、一次
+   会在 `anchor_limit` 个 anchor 上各跑一次。选哪些 anchor：anchor 可以带 `tags`（它考察的约束，以及规则可能
+   被写死的取值，如 `multiple_sections:SECTION`），闸门优先覆盖**稀有**的 tag（把标记拼写写死成 `Section` 的
+   harness，在三个都用 `Section` 的 anchor 上是看不出来的），平局取最新的；不带 `tags` 时取最近的几个。这类任务本身有随机性（同一个 harness 一次过、一次
    不过），所以单次失败不算回归：候选在某个 anchor 上失败后要**再失败一次**，并且 base harness 在同一
    anchor 上**连续通过两次**，才判定为回归并保留 base（过程写进 `why`）。anchor 优先取 base 每次
    都通过的（`anchor_min_passes`）——第一版单次复验的闸门，在第一个任务上就被随机失败拦下了一个
@@ -180,7 +182,7 @@ job 里给出 `verifier` 后，适配层在该 job 上偏离这一点（`upstrea
 运行结果里多一张 `verification` 表（每个 rollout 的 `passed` / `failed`）。注意任务自身的难度：base
 本来就全过的任务，闭环里同样没有东西可修。
 
-适配层测试（34 项，不调模型）：`.venv\Scripts\python.exe -m unittest discover -s tests -t .`
+适配层测试（35 项，不调模型）：`.venv\Scripts\python.exe -m unittest discover -s tests -t .`
 
 ## 配置（`cordis.patch.yml` 的 `config`）
 

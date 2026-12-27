@@ -567,6 +567,17 @@ class TestAdapter(unittest.TestCase):
             (True, "adoption gate: no earlier task with an accepted base rollout"),
         )
 
+        # With tags, what few anchors exercise comes first; without them, the latest are taken.
+        import harness2_dsh.adapter as A
+
+        pool = [{"task_id": f"a{i}", "task": "t", "base_accepted": True, "base_passes": 3,
+                 "tags": ["end_checker", "multiple_sections:SECTION" if i == 2 else "multiple_sections:Section"]}
+                for i in range(1, 8)]
+        self.assertEqual([a["task_id"] for a in A._pick_anchors(pool, 3)], ["a2", "a7", "a6"])  # a2 is the only SECTION anchor
+        self.assertEqual([a["task_id"] for a in A._pick_anchors([{k: v for k, v in a.items() if k != "tags"} for a in pool], 2)],
+                         ["a6", "a7"])  # no tags: the latest two, oldest first, as before
+        self.assertEqual(len(A._pick_anchors(pool, 0)), 7)
+
     def test_anchors_load_from_a_list_or_a_file(self):
         from harness2_dsh.cli import _load_anchors
 
@@ -591,6 +602,12 @@ class TestUpstreamPromptsStillBlind(unittest.TestCase):
         for text in (P.ANSWER_FREE, P.ANSWER_FREE_SELECT):
             self.assertTrue(V._WITHHELD.search(text))
             self.assertEqual(len(V._WITHHELD.findall(text)), 1)
+
+    def test_the_mission_forbids_rules_that_copy_this_task_s_values(self):
+        rows = [{"label": "base1", "where": "base", "state": "REJECTED", "failed": ["multiple_sections"]}]
+        text = V._results_section(rows, "")
+        self.assertIn("never this task's own values", text)
+        self.assertIn("`Section` or `SECTION`", text)
 
 
 if __name__ == "__main__":

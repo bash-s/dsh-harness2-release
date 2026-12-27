@@ -25,7 +25,8 @@ The job JSON accepted by ``run``:
   "verifier_hint": false,        # let proposers READ the verifier when a rejection needs it
   "anchors": [],                 # earlier tasks of this domain with an accepted base rollout;
                                  # a list, or the path of a JSON file holding it. Each may carry
-                                 # "base_passes": how often the base harness passed it
+                                 # "base_passes": how often the base harness passed it, and
+                                 # "tags": what it exercises (the gate covers rare tags first)
   "anchor_limit": 3,             # how many of the latest anchors gate adoption (0: all)
   "anchor_min_passes": 3         # prefer anchors the base passed at least this many times
 }

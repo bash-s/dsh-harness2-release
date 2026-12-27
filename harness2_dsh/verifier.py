@@ -249,6 +249,12 @@ def _results_section(rows: list[dict], hint: str) -> str:
         "tells the agent to satisfy ALL of them at once, applying the task's case, punctuation "
         "and quoting rules to the required word itself. It never tells the agent to reproduce a "
         "required string exactly as the prompt spelled it at the cost of another stated constraint.",
+        "- A rule states what to do for any task of this kind, never this task's own values. "
+        "Where a task fixes a spelling, a marker, a number or a phrase, the harness tells the "
+        "agent to take exactly what its own task says (the section marker it prints, be it "
+        "`Section` or `SECTION`; the count it asks for) rather than a literal copied from here. "
+        "This task's values may appear only as labelled examples. A skill that hard-codes them "
+        "passes here and fails every task that asks for something else.",
         "- ACCEPTED means the verifier accepted that artifact once. Do not change the harness for "
         "what was accepted unless a trajectory shows a concrete risk; when everything was "
         "accepted, KEEP_BASE is still the right answer.",

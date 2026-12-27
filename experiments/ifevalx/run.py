@@ -187,6 +187,22 @@ def _stage_verifier(task_dirs: list[Path], work: Path) -> dict[str, Path]:
     return out
 
 
+def _tags(task_dir: Path) -> list[str]:
+    """What a task exercises, so the gate can pick anchors that cover the rare things: each
+    constraint, with the value a rule could be written against where there is one."""
+    try:
+        meta = json.loads((task_dir / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    out = []
+    for c in meta.get("constraints") or []:
+        kw = c.get("kwargs") or {}
+        value = (kw.get("section_spliter") or kw.get("capital_relation") or kw.get("relation")
+                 or kw.get("let_relation") or "")
+        out.append(str(c.get("id", "")).split(":")[-1] + (f":{value}" if value else ""))
+    return out
+
+
 def _anchor(task_dir: Path, verifier: Path) -> dict:
     return {
         "task_id": task_dir.name,
@@ -195,6 +211,7 @@ def _anchor(task_dir: Path, verifier: Path) -> dict:
         "verifier": verifier.as_posix(),
         "base_accepted": True,
         "base_passes": 1,  # raised by ``--recheck``: one pass says little on a task with noise in it
+        "tags": _tags(task_dir),
     }
 
 
