@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-181",
+  "label": "if-eval-more-base3",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval181-more-base\\base",
+  "run_id": "ifeval-181-if-eval-more-base3-1798268907535561600",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval181-more-base\\executions\\ifeval-181-if-eval-more-base3-1798268907535561600",
+  "wall_s": 16.1,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 34,
+    "tool_calls": 5
+  }
+}

@@ -1,0 +1,1 @@
+The response has been written to `answer.md` and verified with the constraint checker: all extracted checks pass, including the 2-section layout, double-quote wrapper, 5 lowercase bracketed placeholders, glued `P.P.S` postscript, zero banned keywords, zero all-caps tokens, 448 words, 163 lowercase "c" occurrences, 8 "jasmine" occurrences, and at least 18 sentences.

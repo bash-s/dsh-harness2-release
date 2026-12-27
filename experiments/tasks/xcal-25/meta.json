@@ -1,0 +1,84 @@
+{
+  "key": 25,
+  "family": "ifevalx",
+  "question": "Describe the process of making bread at home.",
+  "prompt": "Describe the process of making bread at home. In your response, the word vase should appear at least 2 times. There should be 3 paragraphs. Paragraphs are separated with the markdown divider: *** Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. In your response, words with all capital letters should appear at least 2 times. In your entire response, refrain from the use of any commas. The response must contain at least 2 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "keywords:frequency",
+    "length_constraints:number_paragraphs",
+    "startend:end_checker",
+    "change_case:capital_word_frequency",
+    "punctuation:no_comma",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {
+      "keyword": "vase",
+      "frequency": 2,
+      "relation": "at least"
+    },
+    {
+      "num_paragraphs": 3
+    },
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "capital_frequency": 2,
+      "capital_relation": "at least"
+    },
+    {},
+    {
+      "num_placeholders": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "vase",
+        "frequency": 2,
+        "relation": "at least"
+      },
+      "text": "In your response, the word vase should appear at least 2 times."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 3
+      },
+      "text": "There should be 3 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 2,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 2 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 2
+      },
+      "text": "The response must contain at least 2 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xcal-25",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

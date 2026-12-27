@@ -1,0 +1,60 @@
+{
+  "key": 28,
+  "family": "ifevalx",
+  "question": "Describe a city you have always wanted to visit.",
+  "prompt": "Describe a city you have always wanted to visit. Your response should contain at least 9 sentences. In your response, words with all capital letters should appear at least 4 times. The response must contain at least 4 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "change_case:capital_word_frequency",
+    "detectable_content:number_placeholders",
+    "punctuation:no_comma"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 9,
+      "relation": "at least"
+    },
+    {
+      "capital_frequency": 4,
+      "capital_relation": "at least"
+    },
+    {
+      "num_placeholders": 4
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 9,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 9 sentences."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 4,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 4 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    }
+  ],
+  "task_id": "xcal-28",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

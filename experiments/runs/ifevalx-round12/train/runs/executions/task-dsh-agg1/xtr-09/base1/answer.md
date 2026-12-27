@@ -1,0 +1,1 @@
+Created `answer.md` with the requested two-section market description. Verified: 0 commas, 3 paragraphs split by `\n\n`, 2 sections, 28 sentences, 5 bullet points, 8 bracketed placeholders, 17 lowercase `v` occurrences, no forbidden keywords, no all-caps words (apart from the required `P.S.`), and a closing postscript.

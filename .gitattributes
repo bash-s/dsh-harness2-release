@@ -1,0 +1,8 @@
+# Text files are stored with LF and checked out with the platform's convention. That keeps
+# `upstream/` byte-identical, in the repository, to the Harness² commit it was copied from.
+* text=auto
+
+*.png binary
+*.mp4 binary
+*.ico binary
+*.pdf binary

@@ -1,0 +1,1 @@
+All checks passed. The answer is in `answer.md`: 7 paragraphs separated by exactly two newlines (LF), with the final paragraph starting with the word "Summary".

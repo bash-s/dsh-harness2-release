@@ -1,0 +1,1 @@
+Done. Wrote the satirical fake news article to `answer.md` with exactly six paragraphs separated by `\n\n`, the second paragraph starting with "President" (verified with the format-constraints checker: PASS, LF endings, no CR).

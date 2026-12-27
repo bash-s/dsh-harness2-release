@@ -1,0 +1,7 @@
+Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+
+When the task constrains the response text itself (required or forbidden keywords, letter or word case, forbidden punctuation, sentence/word/paragraph counts, a required opening word, section markers, a postscript, bullet points, placeholders, a wrapped title, a closing phrase): read the `constrained-writing` skill before drafting, and run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run it. Do not accept or rationalize a failing check as a conflict between constraints; the skill records how the apparent conflicts in this task family are actually resolved.
+
+Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches; fix and re-verify until every check passes.
+
+If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token of the whole response: no heading, section marker, quoted string or punctuation may come before it. A paragraph rule that splits on `\n\n` treats `Section 1\nbreeze ...` as a paragraph starting with `Section`, not `breeze`.

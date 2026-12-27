@@ -1,0 +1,5 @@
+Explain what makes a good mystery novel. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Do not include keywords ['eye', 'kind', 'still', 'wonderful'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, the word jasmine should appear at least 4 times. Include keywords ['forest', 'lemon', 'mustard', 'parrot'] in the response. In your entire response, refrain from the use of any commas. In your response, the letter k should appear at least 3 times.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

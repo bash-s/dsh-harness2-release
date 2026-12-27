@@ -1,0 +1,14 @@
+{
+  "key": 1130,
+  "instruction_id_list": [
+    "keywords:letter_frequency"
+  ],
+  "prompt": "Write a logic quiz for teenagers about a chesterfield. In your entire response, the letter t should appear at most once.",
+  "kwargs": [
+    {
+      "let_relation": "less than",
+      "letter": "t",
+      "let_frequency": 2
+    }
+  ]
+}

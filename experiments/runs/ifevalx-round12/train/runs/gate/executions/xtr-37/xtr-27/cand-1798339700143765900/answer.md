@@ -1,0 +1,1 @@
+Completed. The response is saved to `answer.md` and satisfies all requirements verified by the constraint checker (4 sections, 7 paragraphs, paragraph 3 starting with "ribbon", exactly 4 bullet points, no commas, 6 placeholders, 488 words, 42 sentence segments, all-caps words, double-quote wrapping, and P.S. ending).

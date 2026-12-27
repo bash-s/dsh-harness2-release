@@ -1,0 +1,98 @@
+{
+  "key": 10,
+  "family": "ifevalx",
+  "question": "Describe the process of making bread at home.",
+  "prompt": "Describe the process of making bread at home. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, the word zebra should appear at least 2 times. Do not include keywords ['best', 'money'] in the response. Include keywords ['candle', 'lantern', 'walnut'] in the response. In your entire response, refrain from the use of any commas. Answer with less than 150 words.",
+  "instruction_id_list": [
+    "detectable_content:number_placeholders",
+    "keywords:frequency",
+    "keywords:forbidden_words",
+    "keywords:existence",
+    "punctuation:no_comma",
+    "length_constraints:number_words"
+  ],
+  "kwargs": [
+    {
+      "num_placeholders": 3
+    },
+    {
+      "keyword": "zebra",
+      "frequency": 2,
+      "relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "money",
+        "best"
+      ]
+    },
+    {
+      "keywords": [
+        "lantern",
+        "candle",
+        "walnut"
+      ]
+    },
+    {},
+    {
+      "num_words": 150,
+      "relation": "less than"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "zebra",
+        "frequency": 2,
+        "relation": "at least"
+      },
+      "text": "In your response, the word zebra should appear at least 2 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "money",
+          "best"
+        ]
+      },
+      "text": "Do not include keywords ['best', 'money'] in the response."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "lantern",
+          "candle",
+          "walnut"
+        ]
+      },
+      "text": "Include keywords ['candle', 'lantern', 'walnut'] in the response."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 150,
+        "relation": "less than"
+      },
+      "text": "Answer with less than 150 words."
+    }
+  ],
+  "task_id": "xcal-10",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

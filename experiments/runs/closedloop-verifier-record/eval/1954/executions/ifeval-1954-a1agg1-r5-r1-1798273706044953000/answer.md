@@ -1,0 +1,1 @@
+Created `answer.md` with a 7-paragraph response on the uses of poppy seeds, separated by two newlines, with the final paragraph beginning with "Summary". The format checker reports PASS for all constraints.

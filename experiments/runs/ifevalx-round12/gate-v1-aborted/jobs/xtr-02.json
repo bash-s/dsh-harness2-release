@@ -1,0 +1,17 @@
+{
+  "task": "Write a short introduction to a book about the ocean. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['forest', 'kettle', 'pencil', 'yogurt'] in the response. Do not include keywords ['example', 'fact', 'mind', 'still', 'was', 'wonderful'] in the response. In your entire response, refrain from the use of any commas. Your response should contain at least 20 sentences. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Answer with at least 300 words. Finish your response with this exact phrase Thanks for reading.. No other words should follow this phrase. In your response, the word unicorn should appear at least 6 times. The response must contain at least 5 placeholders represented by square brackets, such as [address].\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "task_id": "xtr-02",
+  "domain": "ifevalx-train",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-02/workspace",
+  "mode": "parallel",
+  "k": 1,
+  "timeout": 300,
+  "dsh_profile": "harness2",
+  "dsh_cli": "D:\\dsh\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "runs_root": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/runs",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-02/grader.py",
+  "verify_timeout": 120,
+  "verifier_hint": false,
+  "anchors": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/anchors.json",
+  "anchor_limit": 3
+}

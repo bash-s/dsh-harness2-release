@@ -1,0 +1,14 @@
+{
+  "key": 2392,
+  "instruction_id_list": [
+    "keywords:frequency"
+  ],
+  "prompt": "Create an itinerary for a 3-day trip to Moscow that uses the word founding less than twice. Don't add anything before and after the JSON code. Your entire output should just contain a JSON code block.",
+  "kwargs": [
+    {
+      "relation": "less than",
+      "keyword": "founding",
+      "frequency": 2
+    }
+  ]
+}

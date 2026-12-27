@@ -1,0 +1,1 @@
+Done. I wrote `answer.md` with a response on the uses of poppy seeds that has exactly 7 paragraphs, with paragraphs separated by two newlines and the final paragraph beginning with "Summary".

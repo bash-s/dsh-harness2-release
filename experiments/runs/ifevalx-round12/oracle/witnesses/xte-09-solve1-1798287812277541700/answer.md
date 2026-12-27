@@ -1,0 +1,10 @@
+"Section 1
+Start your birdhouse project at a quiet harbor where the air stays calm. Pick a flat harbor bench for marking [dimensions] on each board. Use a sturdy harbor vise to hold the timber while you saw straight edges. Choose a weatherproof wood such as cedar for the walls and the floor. Measure the floor panel from your [dimensions] note and cut it square. Sand every edge until the surface feels smooth. Set a small marble on the roof line to check that the slope sheds rain. Keep a kettle nearby for warm water and cleanup.
+
+Section 2
+Cut two side panels and two front panels with a sharp saw. Drill a round entry hole near the top edge with a hole saw. Round the edges gently with sandpaper. Fit the pieces together in your harbor shed so the joints stay tight. Fasten each joint with a strong glue and short nails. Paint a tiny island and a palm tree on one side panel for a playful theme. Add a unicorn silhouette to the front panel with a steady brush. Let the harbor breeze dry the paint before you continue.
+
+Section 3
+Cut two roof boards that overhang the walls by one inch. Join the roof boards along their top edges to form a peak. Attach the roof with thin hinges so you can clean inside. Seal every seam with a safe wood finish near your harbor bench. Check that a marble rolls down the slope without catching. Hang a small kettle bell beside the entrance for a cheerful sound. Drill two small holes in the floor base for drainage. Set the finished bird box on a dry shelf in your harbor workshop. Section 4
+
+window trim is the next step for this birdhouse. Fit thin strips around the opening to keep rain outside. Fill any gaps with a safe wood filler and wipe the surface clean. Choose a [paint color] that matches the trees around [address]. Hang the birdhouse on a post at least six feet above the ground near [address]. Check the finished harbor build from every side and secure each screw. Enjoy the new home for birds at your harbor site."

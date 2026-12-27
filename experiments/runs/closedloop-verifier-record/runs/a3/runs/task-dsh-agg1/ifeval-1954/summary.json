@@ -1,0 +1,131 @@
+{
+  "task_id": "ifeval-1954",
+  "domain": "ifeval-1954-closedloop-a3",
+  "k": 1,
+  "seed": null,
+  "status": "ok",
+  "inputs": "847227f981ea7fab",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "task-dsh-agg1/ifeval-1954/base1",
+      "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\runs\\a3\\executions\\task-dsh-agg1\\ifeval-1954\\base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "ifeval-1954",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Motivating moment: base1 wrote its answer to answer.md with seven blank-line-separated paragraphs and a final paragraph beginning \"Summary: Poppy seeds...\". Its own PowerShell check printed `lastStart=Summary: Poppy seeds` and the run ended as done, but the verifier rejected it on `length_constraints:nth_paragraph_first_word`. The paragraph count and separators were correct; the failure is that the required opening word was not the paragraph's exact first whitespace-delimited token \u2014 the attached colon made it `Summary:` instead of `Summary`.\n\nChanges:\n1. context/harness/AGENTS.md \u2014 added a short always-on finish rule: re-open each delivered file and check it against every explicit constraint in TASK.md, and run the `format-check` skill first when TASK.md constrains the response format. This makes the existing one-line harness point at the trigger without adding procedure to always-on context.\n2. context/harness/.agents/skills/format-check/SKILL.md \u2014 new on-demand skill (name matches directory, description carries the trigger) that turns TASK.md constraints into a verbatim checklist, re-reads the written file from disk, runs the bundled deterministic checker, and records the close-call rules learned from this failure: \"starts with the word X\" requires X as the exact first whitespace-delimited token with no attached punctuation (`Summary:`/`Summary.` fail; write `Summary ...`), all constraints apply at once with the task's casing applied to the required word itself, and paragraphs use the separator TASK.md names (\"two new lines\" = `\\n\\n`, no extra blank lines).\n3. context/harness/.agents/skills/format-check/scripts/check_text_constraints.py \u2014 new helper carried with the skill. It checks paragraph count (blank-line or `***` separator), nth-paragraph first word as an exact token match, min/max word count, and required/forbidden substrings; prints PASS/FAIL with the observed value and exits 1 on any failure, never modifying the file. It replaces the ad-hoc PowerShell count that displayed `Summary:` without comparing it to `Summary`.\n\nVerification: ran the helper against the base1 paragraph text and fixtures. A final paragraph `Summary: ...` fails with observed token `Summary:` and the hint to follow the word with a space; `Summary ...` passes; `summary ...` fails case; trailing blank line and triple newline are flagged. No other harness files changed.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "CHANGE 1 \u2014 `AGENTS.md`: added one line that the deliverable is the named file and its content is what gets evaluated (the chat reply is only the short confirmation), plus the trigger line naming the skill `constrained-answer-format`.\nMoment: `context/task.md` line 3 (\"The file content is the response that will be evaluated ... reply with a short confirmation\") and the base1 deliverable set, where the extracted `answer.md` (117 chars) is only the confirmation and the real response landed in `workspace/answer.md`. The trigger line is required so the new skill is opened at all; nothing else in AGENTS.md was touched.\n\nCHANGE 2 \u2014 new skill `.agents/skills/constrained-answer-format/SKILL.md`: turns structural constraints into testable lines (paragraph count, named-paragraph opening, separator, other limits) and states the exact-token rule for a required opening word: the checker compares the paragraph's first whitespace-delimited token to the required word character for character, so the word must be bare, followed by a space, with the prompt's capitalization and no colon/comma/period/dash/quotes/markdown; \"Summary: ...\" fails while \"Summary ...\" passes; also covers avoiding extra blank lines, numbered/bolded paragraph markers, and merging a mandated summary paragraph with the required opening word.\nMoment: base1's final paragraph in `context/deliverables/base1/workspace__answer.md.txt` begins `Summary: Poppy seeds serve ...`, and the verification block reports `failed checks: length_constraints:nth_paragraph_first_word`. The 7 `\\n\\n`-separated blocks passed the paragraph and separator checks, so the skill records that as the verified workspace behaviour and does not alter the content shape the task asked for.\n\nCHANGE 3 \u2014 new helper `.agents/skills/constrained-answer-format/scripts/check_answer.py`: deterministic check taking the file, `--paragraphs N` and repeatable `--first-word INDEX:WORD`; splits the stripped file on `\\n\\n`, flags CR, leading blank lines and 3+ newline separators, prints each block's first token with `repr`, compares the token exactly, and exits non-zero on any failure. The skill body instructs running it on the written file before finishing.\nMoment: the only self-check in `context/rollouts/base1.md` (lines 27\u201331) printed `lastStart=Summary: Poppy seeds` via `Substring(0,20)` and the agent accepted it as satisfying the constraint, then declared the task done; the run's hand-rolled check could not distinguish the bare word from the word with an attached colon.",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "kept -> inv1 AGENTS.md finish rule (re-open each delivered file, check every explicit TASK.md constraint) -> base1 ended the run as done after its own check printed `lastStart=Summary: Poppy seeds` (base1 rollout lines 28-31) while the verifier rejected length_constraints:nth_paragraph_first_word; inv1 was ACCEPTED with this rule.\nkept -> inv1 on-demand format-check skill, merged into `.agents/skills/constrained-answer-format/SKILL.md` -> base1 wrote `Summary: ...` (deliverables/base1/workspace__answer.md.txt line 13) and its ad-hoc check could not distinguish `Summary` from `Summary:`; inv1 loaded the skill and its helper returned PASS (inv1 rollout lines 19-109), and the skill's exact-token and \"two new lines\" = `\\n\\n` rules directly resolve the doubts in inv1's thinking (inv1 rollout lines 14-18).\nkept -> inv1 bundled helper `check_text_constraints.py` (1-based `N=WORD` syntax, punctuation-attachment hint, leading/trailing blank-line checks) in preference to dom1's `check_answer.py` -> inv1 rollout lines 106-109 ran it cleanly to PASS on the first call; dom1 rollout lines 107-115 needed a retry because `--first-word -1:Summary` made argparse read the value as an option (\"expected one argument\").\nkept -> dom1 deliverable-is-file sentence in AGENTS.md -> task.md line 3 says the file content is the evaluated response, and the base1 deliverable set includes a root `answer.md` holding only the 117-char chat confirmation (deliverables/base1/INDEX.md), so the rule states the complete response goes in the named file and the chat reply is only the confirmation; dom1 was ACCEPTED with it.\nrevised -> merged both skill bodies into one `constrained-answer-format` skill, keeping dom1's deliverable and fixed-budget sections plus inv1's procedure and close-call rules -> both candidates were ACCEPTED where base1 was REJECTED; the overlap (exact-token rule, satisfy-all-constraints-at-once, separator rule) was deduplicated into a single copy instead of concatenating two copies.\ndropped -> dom1's separate `check_answer.py` helper and `-1` negative-index form -> its only rollout failed the first helper invocation with an argparse error (dom1 rollout lines 108-115) and its checks are covered by the merged skill and the inv1 helper.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "ifeval-1954",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 3,
+        "expected_P": 3,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "ifeval-1954",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "task-dsh-agg1/ifeval-1954/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {
+        "cue": "A task constrains a delivered text file by an exact literal form (a required opening word or phrase, exact separator, exact count), and the base harness leaves verification to the agent's own informal inspection such as printing a prefix or eyeballing the file.",
+        "lesson": "Give the harness a finish-time, on-demand format self-check: an always-on AGENTS.md rule that opens a format-check skill whose bundled deterministic checker re-opens the delivered file, splits it the way the task names, and compares each constrained element by exact equality with the task's literal \u2014 for a required opening word, the paragraph's full first whitespace-delimited token with no punctuation trimmed, printing expected vs observed and exiting non-zero on mismatch (so `Summary:` fails and bare `Summary` followed by a space passes) \u2014 and take the paragraph index as a positive 1-based `N=WORD` option (e.g. `--first-word 7=Summary`) rather than a space-separated `-`-leading value such as `--first-word -1:Summary`, which argparse rejects.",
+        "evidence": "Base1 was REJECTED on `length_constraints:nth_paragraph_first_word` with a delivered last paragraph beginning `Summary: Poppy seeds...` (deliverables/base1/workspace__answer.md.txt line 13), while its own PowerShell check printed `lastStart=Summary: Poppy seeds` without comparing tokens (rollout base1 lines 28-31). The AGENTS.md, SKILL.md, and check_text_constraints.py rows show every accepted candidate (inv1 lines 19/100/106-109, dom1 lines 15/101/115-125, agg1 lines 15/84/90-93) loading a skill carrying the exact-token rule, writing bare `Summary`, and running an exact-token checker to PASS. Those three rows are confounded because trigger, skill, and helper shipped together in each candidate with one rollout per form; the non-confounded contrast is the check_answer.py row: dom1's `--first-word -1:Summary` failed argparse (dom1 lines 107-113) and needed `--first-word=-1:Summary` (lines 115-125), while inv1/agg1's positive `7=Summary` passed on the first call (inv1 lines 106-109, agg1 lines 90-93).",
+        "confidence": "medium \u2014 the failure mechanism (`Summary:` vs the exact first token `Summary`) and the exact-token PASS output are directly observed in base1 and the three accepted rollouts, and the argparse defect is deterministic and seen across two helper forms; but the AGENTS rule, skill text, and helper were never isolated from one another, and each form has a single rollout.",
+        "edits": "component: AGENTS.md\ncandidates: inv1, dom1, agg1\nchange: Added a finish-time rule and skill trigger to the base's one-line AGENTS.md. inv1 added \"Before finishing, re-open each delivered file and check it against every explicit constraint in TASK.md. If TASK.md constrains the response's format (...), run the `format-check` skill first.\" dom1 added a \"the deliverable is the file the task names, the chat reply is only the short confirmation\" sentence and a trigger naming `constrained-answer-format`, while dropping the general re-open/check sentence and the \"required or forbidden strings, exact casing\" part of the list. agg1 merged both: general re-open/check rule, deliverable sentence, and full constraint list naming `constrained-answer-format`.\nobserved: base1 had no finish rule and no skill: it wrote `Summary: Poppy seeds...`, ran a PowerShell check that printed ` paragraphs=7`, `lastStart=Summary: Poppy seeds`, `containsCR=False` (rollout base1 lines 28-31), declared the task done, and was REJECTED on `length_constraints:nth_paragraph_first_word`. All three edited candidates opened their skill immediately after reading TASK.md (inv1 line 19, dom1 line 15, agg1 line 15) and were ACCEPTED. The different AGENTS wording among inv1/dom1/agg1 produced no visible divergence, and the deliverable-is-file sentence had no observed effect: all four runs, including base1, wrote the full response to workspace/answer.md; base1's 117-character root answer.md is the extracted chat reply, not a file the agent miswrote. The trigger's contribution to acceptance cannot be separated from the skill text and helper it pulls in, since every candidate added those at the same time and each form has one rollout.\nverdict: confounded\n\ncomponent: .agents/skills/format-check/SKILL.md (inv1) / .agents/skills/constrained-answer-format/SKILL.md (dom1, agg1)\ncandidates: inv1, dom1, agg1\nchange: New on-demand format skill. inv1 named it `format-check`: checklist procedure, helper command `check_text_constraints.py answer.md --paragraphs 7 --first-word 7=Summary`, and close-call rules saying a required opening word is the paragraph's exact first whitespace-delimited token (`Summary:`/`Summary.` fail, bare `Summary` followed by a space passes), all constraints must be satisfied at once with the task's case/punctuation rules applied to the required word itself, \"two new lines\" means `\\n\\n` with no leading/trailing extra blank lines, and paragraphs are counted after splitting on the named separator. dom1 named it `constrained-answer-format`: deliverable and fixed-budget sections, a dedicated exact-token section, and a final-check example invoking `check_answer.py ... --first-word -1:<RequiredWord>`. agg1 merged inv1's procedure and close-call rules with dom1's deliverable and fixed-budget sections.\nobserved: base1 had no skill; its thinking only said \"Ensure last paragraph starts with 'Summary'\" and the delivered file ends `Summary: Poppy seeds...` (deliverables/base1/workspace__answer.md.txt line 13). After loading the skill, all three edited runs wrote a bare `Summary` (inv1 thinking line 86 and deliverable line 13; dom1 thinking lines 62/76 and deliverable line 13; agg1 thinking lines 70-83 and deliverable line 13) and were ACCEPTED. The exact-token warning is the content that matches base1's rejected artifact, and the write divergence occurs before any helper output, but trigger, skill text, and helper shipped together in every candidate and each form has one rollout, so the skill's independent contribution to acceptance is not isolated. The name/directory change and the body variants produced no separate execution difference: every run loaded its skill successfully.\nverdict: confounded\n\ncomponent: .agents/skills/format-check/scripts/check_text_constraints.py (inv1) / .agents/skills/constrained-answer-format/scripts/check_text_constraints.py (agg1)\ncandidates: inv1, agg1\nchange: New deterministic helper script. It reads the delivered file, normalizes CRLF, flags leading/trailing blank lines and `\\n\\n\\n`, splits on the chosen separator, checks paragraph count, checks each `--first-word N=WORD` against the paragraph's first whitespace-delimited token by exact equality (with a hint when punctuation is attached), and checks min/max word counts and required/forbidden substrings; it prints PASS/FAIL with expected and observed values, exits 1 on any failure, and never modifies the file.\nobserved: inv1 ran `...check_text_constraints.py answer.md --paragraphs 7 --separator blank --first-word 7=Summary` and got `PASS paragraph count: expected 7; found 7`, `PASS paragraph 7 first word: expected exact first token 'Summary'; observed 'Summary'`, `ALL CHECKS PASSED (2/2)` on the first call (inv1 lines 106-109); agg1 ran the same and got the same PASS before an extra LF check (agg1 lines 90-98). base1's equivalent check was ad hoc agent-written PowerShell that could not distinguish `Summary` from `Summary:`. No candidate wrote a non-conforming token for this helper to catch, so its observed action was a clean confirmation, and its contribution to acceptance is bundled with the AGENTS trigger and skill in one rollout per candidate form.\nverdict: confounded\n\ncomponent: .agents/skills/constrained-answer-format/scripts/check_answer.py\ncandidates: dom1\nchange: Alternate new helper script shipped only in dom1 and dropped in agg1. It splits the stripped file on `\\n\\n`, flags CR, leading blank lines, and 3+ newline separators, prints each block's first token with `repr`, compares the token exactly, and takes `--first-word INDEX:WORD` where negative indices count from the end (`-1` = last paragraph); the skill's documented example is `--first-word -1:<RequiredWord>`.\nobserved: dom1 invoked it exactly as the skill documented, `check_answer.py answer.md --paragraphs 7 --first-word -1:Summary`, and argparse failed with `error: argument --first-word: expected one argument` (exit 1) because the value begins with `-` (dom1 lines 107-113). Retrying with `--first-word=-1:Summary` printed 7 blocks, `[7] first token='Summary'`, `RESULT: PASS` (dom1 lines 115-125), and the run was ACCEPTED. The contrast is isolated to this helper/skill CLI form: inv1 and agg1 used a positive `N=WORD` value (`--first-word 7=Summary`) and passed on the first call (inv1 lines 106-109, agg1 lines 90-93). The cost was one failed invocation and a retry; the deliverable was unaffected.\nverdict: hurt\n\ncomponent: .agents/skills/README.md, scripts/README.md\ncandidates: inv1, dom1, agg1\nchange: Added the same comment-only scaffolding present in the current harness (c6 skill-format hint and c7 scripts hint) alongside the new skill/script directories.\nobserved: No rollout reads, edits, or references these files; they are identical in all candidates and in context/harness. No execution difference.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-12-26T08:51:08.727631+00:00",
+      "chosen_run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\runs\\a3\\executions\\task-dsh-agg1\\ifeval-1954\\agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "1eed8477d6b5189f"
+    }
+  },
+  "errors": []
+}

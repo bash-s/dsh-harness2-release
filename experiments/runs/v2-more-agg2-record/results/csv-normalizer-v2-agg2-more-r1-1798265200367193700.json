@@ -1,0 +1,83 @@
+{
+  "task_id": "csv-normalizer",
+  "label": "v2-agg2-more-r1",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\csv-normalizer-k2-agg2",
+  "run_id": "csv-normalizer-v2-agg2-more-r1-1798265200367193700",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\v2-more-agg2\\executions\\csv-normalizer-v2-agg2-more-r1-1798265200367193700",
+  "wall_s": 81.8,
+  "grader": {
+    "passed": true,
+    "checks": 12,
+    "failed": [],
+    "details": [
+      {
+        "name": "normalize.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed invalid/duplicate/rounding",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "tie keeps later row",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "validation edges, tabs, negative rounding, tags",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "invalid rows do not take part in duplicate resolution",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "empty valid result",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "quoted commas in fields",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "blank lines before the header",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "comma-only record is invalid, not a blank line",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "scientific notation score is a finite decimal",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "large finite decimal accepted without crashing",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 107,
+    "tool_calls": 26
+  }
+}

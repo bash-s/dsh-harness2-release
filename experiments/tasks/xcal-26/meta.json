@@ -1,0 +1,40 @@
+{
+  "key": 26,
+  "family": "ifevalx",
+  "question": "Explain what makes a good teacher.",
+  "prompt": "Explain what makes a good teacher. Answer with less than 200 words. The response must contain at least 2 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "length_constraints:number_words",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {
+      "num_words": 200,
+      "relation": "less than"
+    },
+    {
+      "num_placeholders": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 200,
+        "relation": "less than"
+      },
+      "text": "Answer with less than 200 words."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 2
+      },
+      "text": "The response must contain at least 2 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xcal-26",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

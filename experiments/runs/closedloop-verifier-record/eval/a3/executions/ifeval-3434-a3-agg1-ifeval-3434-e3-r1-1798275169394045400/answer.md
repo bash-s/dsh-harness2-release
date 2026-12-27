@@ -1,0 +1,1 @@
+Done. `answer.md` contains a three-paragraph essay on first names, entirely in lowercase, with paragraphs separated by exactly one blank line (`\n\n`), and the second paragraph beginning with the word "jasper". Verified mechanically: 3 paragraphs, no uppercase characters, LF-only line endings, all format checks passed.

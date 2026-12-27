@@ -1,0 +1,1 @@
+Written `answer.md` and verified it passes the format checker: exactly 4 paragraphs separated by single blank lines (two newline characters each), LF-only endings, and the first paragraph begins with the bare word "firms".

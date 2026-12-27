@@ -1,0 +1,68 @@
+{
+  "task_id": "tokenstats",
+  "label": "postpatch-reg-tokenstats",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\postpatch-regression\\base",
+  "run_id": "tokenstats-postpatch-reg-tokenstats-1798269652668166900",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\postpatch-regression\\executions\\tokenstats-postpatch-reg-tokenstats-1798269652668166900",
+  "wall_s": 14.4,
+  "grader": {
+    "passed": true,
+    "checks": 9,
+    "failed": [],
+    "details": [
+      {
+        "name": "tokenstats.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "basic",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "unicode_compat_casefold",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "punctuation_and_digits",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "bom_crlf",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "empty",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "eszett_casefold",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "combining_marks",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 38,
+    "tool_calls": 6
+  }
+}

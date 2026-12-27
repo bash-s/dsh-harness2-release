@@ -1,0 +1,12 @@
+{
+  "key": 1759,
+  "instruction_id_list": [
+    "detectable_content:postscript"
+  ],
+  "prompt": "How to write a good Chinese poem? At the end of your response, please explicitly add a note starting with \"P.S.\"",
+  "kwargs": [
+    {
+      "postscript_marker": "P.S."
+    }
+  ]
+}

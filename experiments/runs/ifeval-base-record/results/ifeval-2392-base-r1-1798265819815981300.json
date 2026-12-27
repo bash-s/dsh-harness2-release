@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-2392",
+  "label": "base-r1",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval-base\\base",
+  "run_id": "ifeval-2392-base-r1-1798265819815981300",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval-base\\executions\\ifeval-2392-base-r1-1798265819815981300",
+  "wall_s": 9.3,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 24,
+    "tool_calls": 3
+  }
+}

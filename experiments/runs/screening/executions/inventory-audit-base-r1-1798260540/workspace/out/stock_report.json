@@ -1,0 +1,60 @@
+{
+  "generated_by": "inventory-audit",
+  "item_count": 7,
+  "total_value_cents": 3634,
+  "low_skus": [
+    "SKU-102",
+    "SKU-104",
+    "SKU-105"
+  ],
+  "overstock_skus": [
+    "SKU-106"
+  ],
+  "inactive_skus": [
+    "SKU-103"
+  ],
+  "rows": [
+    {
+      "sku": "SKU-100",
+      "adjusted_stock": 6,
+      "value_cents": 150,
+      "status": "normal"
+    },
+    {
+      "sku": "SKU-101",
+      "adjusted_stock": 8,
+      "value_cents": 80,
+      "status": "normal"
+    },
+    {
+      "sku": "SKU-102",
+      "adjusted_stock": 10,
+      "value_cents": 30,
+      "status": "low"
+    },
+    {
+      "sku": "SKU-104",
+      "adjusted_stock": 0,
+      "value_cents": 0,
+      "status": "low"
+    },
+    {
+      "sku": "SKU-105",
+      "adjusted_stock": 5,
+      "value_cents": 20,
+      "status": "low"
+    },
+    {
+      "sku": "SKU-106",
+      "adjusted_stock": 22,
+      "value_cents": 3300,
+      "status": "overstock"
+    },
+    {
+      "sku": "SKU-107",
+      "adjusted_stock": 6,
+      "value_cents": 54,
+      "status": "normal"
+    }
+  ]
+}

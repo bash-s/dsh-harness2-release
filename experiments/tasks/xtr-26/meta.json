@@ -1,0 +1,151 @@
+{
+  "key": 26,
+  "family": "ifevalx",
+  "question": "Describe a typical day in the life of a baker.",
+  "prompt": "Describe a typical day in the life of a baker. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word breeze. Include keywords ['basket', 'cloud', 'lemon', 'yarn'] in the response. Highlight at least 2 sections in your answer with markdown, i.e. *highlighted section*. Your response should contain at least 14 sentences. The response must contain at least 5 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. Wrap your entire response with double quotation marks. At the end of your response, please explicitly add a postscript starting with P.P.S Do not include keywords ['for', 'goal', 'science', 'very', 'world'] in the response. In your response, the word hazel should appear at least 8 times.",
+  "instruction_id_list": [
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:existence",
+    "detectable_format:number_highlighted_sections",
+    "length_constraints:number_sentences",
+    "detectable_content:number_placeholders",
+    "punctuation:no_comma",
+    "startend:quotation",
+    "detectable_content:postscript",
+    "keywords:forbidden_words",
+    "keywords:frequency"
+  ],
+  "kwargs": [
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 6,
+      "first_word": "breeze"
+    },
+    {
+      "keywords": [
+        "yarn",
+        "lemon",
+        "basket",
+        "cloud"
+      ]
+    },
+    {
+      "num_highlights": 2
+    },
+    {
+      "num_sentences": 14,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 5
+    },
+    {},
+    {},
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {
+      "forbidden_words": [
+        "science",
+        "very",
+        "world",
+        "goal",
+        "for"
+      ]
+    },
+    {
+      "keyword": "hazel",
+      "frequency": 8,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 6,
+        "first_word": "breeze"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word breeze."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "yarn",
+          "lemon",
+          "basket",
+          "cloud"
+        ]
+      },
+      "text": "Include keywords ['basket', 'cloud', 'lemon', 'yarn'] in the response."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 2
+      },
+      "text": "Highlight at least 2 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 14,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 14 sentences."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "science",
+          "very",
+          "world",
+          "goal",
+          "for"
+        ]
+      },
+      "text": "Do not include keywords ['for', 'goal', 'science', 'very', 'world'] in the response."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "hazel",
+        "frequency": 8,
+        "relation": "at least"
+      },
+      "text": "In your response, the word hazel should appear at least 8 times."
+    }
+  ],
+  "task_id": "xtr-26",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

@@ -1,0 +1,1 @@
+Created `answer.md` with the complete response and verified all requested constraints: 4 paragraphs, exactly 4 bullet points, 6 occurrences of “carpet,” the keywords harbor/parrot/yogurt, 7 bracketed placeholders, the bracketed title, paragraph 2 starting with “firms,” 27 sentence terminators, 4 all-caps words, a trailing P.S., and 10 instances of the letter “j.”

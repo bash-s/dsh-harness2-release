@@ -1,0 +1,9 @@
+Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+
+When the task constrains the response text itself (required or forbidden keywords, letter or word case, forbidden punctuation, word, sentence, paragraph, bullet or placeholder counts, a required opening word, a wrapped title, a required closing phrase, a letter or word frequency): read the `constrained-writing` skill before drafting, then run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run until the checker exits 0. Never rationalize a failing check away as a conflict, impossible, or an over-strict checker.
+
+Satisfy all explicit constraints at once. Where a required string meets a global style rule (case, punctuation), apply the style rule to that string itself rather than reproducing the prompt's spelling at the cost of another stated constraint: in an all-lowercase answer a required closing phrase is delivered lowercase (e.g. the prompt's `That is all you need!.` targets `that is all you need!`).
+
+Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches; fix and re-verify any mismatch.
+
+If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token of its `\n\n`-separated paragraph block: no title, heading, marker, quote, colon, comma, period, asterisk or other punctuation may come before it, and no punctuation may immediately follow it. Keep the stated number of `\n\n` blocks; bullet lines use single newlines inside one block.

@@ -1,0 +1,1 @@
+Done. The essay is written to `answer.md` with three lowercase paragraphs separated by two newlines, and paragraph 2 begins with "jasper" (lowercase, per the no-capital-letters rule). Checker passes: 3 paragraphs, two-newline separators, first token of paragraph 2 correct, and no uppercase characters anywhere in the file.

@@ -1,0 +1,1 @@
+Created `answer.md` and verified it with the constrained-writing checker: all checks pass (3 paragraphs, 8 bullets, 5 placeholders, lowercase, required keywords, no banned keywords, 125 words, correct closing phrase).

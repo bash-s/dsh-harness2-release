@@ -1,0 +1,151 @@
+{
+  "key": 18,
+  "family": "ifevalx",
+  "question": "Explain how to cook a simple pasta dish.",
+  "prompt": "Explain how to cook a simple pasta dish. Your response must have 4 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] Do not include keywords ['art', 'example', 'nature', 'sort'] in the response. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word quiet. In your response, words with all capital letters should appear at least 7 times. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. At the end of your response, please explicitly add a postscript starting with P.S. Include keywords ['anchor', 'spoon', 'vase'] in the response. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Answer with at least 300 words.",
+  "instruction_id_list": [
+    "detectable_format:multiple_sections",
+    "keywords:forbidden_words",
+    "length_constraints:nth_paragraph_first_word",
+    "change_case:capital_word_frequency",
+    "detectable_content:number_placeholders",
+    "punctuation:no_comma",
+    "detectable_content:postscript",
+    "keywords:existence",
+    "detectable_format:number_bullet_lists",
+    "length_constraints:number_words"
+  ],
+  "kwargs": [
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 4
+    },
+    {
+      "forbidden_words": [
+        "art",
+        "example",
+        "sort",
+        "nature"
+      ]
+    },
+    {
+      "num_paragraphs": 5,
+      "nth_paragraph": 5,
+      "first_word": "quiet"
+    },
+    {
+      "capital_frequency": 7,
+      "capital_relation": "at least"
+    },
+    {
+      "num_placeholders": 3
+    },
+    {},
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "keywords": [
+        "vase",
+        "anchor",
+        "spoon"
+      ]
+    },
+    {
+      "num_bullets": 7
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "art",
+          "example",
+          "sort",
+          "nature"
+        ]
+      },
+      "text": "Do not include keywords ['art', 'example', 'nature', 'sort'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 5,
+        "nth_paragraph": 5,
+        "first_word": "quiet"
+      },
+      "text": "There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word quiet."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 7,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 7 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "vase",
+          "anchor",
+          "spoon"
+        ]
+      },
+      "text": "Include keywords ['anchor', 'spoon', 'vase'] in the response."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    }
+  ],
+  "task_id": "xte-18",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

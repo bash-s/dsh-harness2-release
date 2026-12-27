@@ -1,0 +1,153 @@
+{
+  "key": 15,
+  "family": "ifevalx",
+  "question": "Describe how a seed grows into a plant.",
+  "prompt": "Describe how a seed grows into a plant. Your response should contain at least 16 sentences. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word send. Answer with at least 350 words. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. Do not include keywords ['because', 'good', 'should', 'sometimes', 'the'] in the response. In your entire response, refrain from the use of any commas. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Include keywords ['lemon', 'nectar', 'zebra'] in the response.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "detectable_format:number_bullet_lists",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_words",
+    "startend:end_checker",
+    "keywords:forbidden_words",
+    "punctuation:no_comma",
+    "detectable_content:number_placeholders",
+    "detectable_format:multiple_sections",
+    "keywords:existence"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 16,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 8
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 1,
+      "first_word": "send"
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {
+      "forbidden_words": [
+        "sometimes",
+        "should",
+        "good",
+        "because",
+        "the"
+      ]
+    },
+    {},
+    {
+      "num_placeholders": 3
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    },
+    {
+      "keywords": [
+        "zebra",
+        "nectar",
+        "lemon"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 16,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 16 sentences."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 1,
+        "first_word": "send"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word send."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "sometimes",
+          "should",
+          "good",
+          "because",
+          "the"
+        ]
+      },
+      "text": "Do not include keywords ['because', 'good', 'should', 'sometimes', 'the'] in the response."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "zebra",
+          "nectar",
+          "lemon"
+        ]
+      },
+      "text": "Include keywords ['lemon', 'nectar', 'zebra'] in the response."
+    }
+  ],
+  "task_id": "xtr-15",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

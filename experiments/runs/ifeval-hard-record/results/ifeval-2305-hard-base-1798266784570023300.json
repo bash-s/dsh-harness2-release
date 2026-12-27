@@ -1,0 +1,25 @@
+{
+  "task_id": "ifeval-2305",
+  "label": "hard-base",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval-hard\\base",
+  "run_id": "ifeval-2305-hard-base-1798266784570023300",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval-hard\\executions\\ifeval-2305-hard-base-1798266784570023300",
+  "wall_s": 7.5,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true,
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 24,
+    "tool_calls": 3
+  }
+}

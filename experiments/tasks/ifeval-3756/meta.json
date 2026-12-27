@@ -1,0 +1,10 @@
+{
+  "key": 3756,
+  "instruction_id_list": [
+    "detectable_format:constrained_response"
+  ],
+  "prompt": "Is Pikachu one of the Avengers? Think out loud, then answer with one of the following options: ”My answer is yes.\", \"My answer is no.\", \"My answer is maybe.\"",
+  "kwargs": [
+    {}
+  ]
+}

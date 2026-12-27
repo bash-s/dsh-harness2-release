@@ -1,0 +1,12 @@
+{
+  "key": 1082,
+  "instruction_id_list": [
+    "length_constraints:number_paragraphs"
+  ],
+  "prompt": "Write a story of exactly 2 paragraphs about a man who wakes up one day and realizes that he's inside a video game. Separate the paragraphs with the markdown divider: ***",
+  "kwargs": [
+    {
+      "num_paragraphs": 2
+    }
+  ]
+}

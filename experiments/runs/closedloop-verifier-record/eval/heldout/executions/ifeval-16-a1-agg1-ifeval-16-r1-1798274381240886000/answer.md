@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md`: it repeats the instruction word for word, then tells the story with its title in double angular brackets (`<<story of Daniel>>`).

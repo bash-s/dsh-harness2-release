@@ -1,0 +1,155 @@
+{
+  "key": 19,
+  "family": "ifevalx",
+  "question": "Write a short story about a lost key.",
+  "prompt": "Write a short story about a lost key. In your response, words with all capital letters should appear at least 5 times. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Do not include keywords ['always', 'example', 'for', 'interesting', 'nature', 'very'] in the response. Answer with at least 350 words. Wrap your entire response with double quotation marks. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Include keywords ['hazel', 'vase', 'violet'] in the response. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] In your response, the word towel should appear at least 6 times.",
+  "instruction_id_list": [
+    "change_case:capital_word_frequency",
+    "length_constraints:number_paragraphs",
+    "keywords:forbidden_words",
+    "length_constraints:number_words",
+    "startend:quotation",
+    "detectable_content:number_placeholders",
+    "detectable_format:number_bullet_lists",
+    "keywords:existence",
+    "detectable_format:multiple_sections",
+    "keywords:frequency"
+  ],
+  "kwargs": [
+    {
+      "capital_frequency": 5,
+      "capital_relation": "at least"
+    },
+    {
+      "num_paragraphs": 2
+    },
+    {
+      "forbidden_words": [
+        "nature",
+        "very",
+        "example",
+        "interesting",
+        "always",
+        "for"
+      ]
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_placeholders": 5
+    },
+    {
+      "num_bullets": 5
+    },
+    {
+      "keywords": [
+        "vase",
+        "violet",
+        "hazel"
+      ]
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    },
+    {
+      "keyword": "towel",
+      "frequency": 6,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 5,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 5 times."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "nature",
+          "very",
+          "example",
+          "interesting",
+          "always",
+          "for"
+        ]
+      },
+      "text": "Do not include keywords ['always', 'example', 'for', 'interesting', 'nature', 'very'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "vase",
+          "violet",
+          "hazel"
+        ]
+      },
+      "text": "Include keywords ['hazel', 'vase', 'violet'] in the response."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "towel",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word towel should appear at least 6 times."
+    }
+  ],
+  "task_id": "xte-19",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

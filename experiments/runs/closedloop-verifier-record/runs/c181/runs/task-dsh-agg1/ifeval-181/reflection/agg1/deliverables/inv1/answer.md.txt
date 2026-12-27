@@ -1,0 +1,1 @@
+Done — wrote `answer.md` with a humorous obviously-fake alien invasion news article: exactly six paragraphs separated by double line breaks, with the second paragraph starting with "President".

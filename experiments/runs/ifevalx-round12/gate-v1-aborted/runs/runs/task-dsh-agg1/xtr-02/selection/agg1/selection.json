@@ -1,0 +1,23 @@
+{
+  "task_id": "xtr-02",
+  "mode": "agg",
+  "k": 1,
+  "chosen_id": "A",
+  "chosen_label": "base",
+  "chosen_run_id": "task-dsh-agg1/xtr-02/base1",
+  "chosen_is_base": true,
+  "why": "verification: the final rollout agg1 was ACCEPTED but its harness failed the adoption gate (adoption gate: xtr-29: candidate ACCEPTED; xtr-25: candidate REJECTED, base ACCEPTED; xtr-28: candidate ACCEPTED -- rejected, it broke xtr-25); the base harness is kept",
+  "id_map": {
+    "A": "base"
+  },
+  "dropped": [],
+  "n_candidates": 0,
+  "ok": true,
+  "fallback": false,
+  "error": "",
+  "usd": 0.0,
+  "experience": {},
+  "trivial": true,
+  "evidence": "deliverable",
+  "chosen_run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2x-20261226\\train\\runs\\executions\\task-dsh-agg1\\xtr-02\\base1"
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "ifeval-1954",
+  "label": "if1954-agg181-r3",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\ifeval-181-agg1",
+  "run_id": "ifeval-1954-if1954-agg181-r3-1798269287533314700",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval1954-eval-181harness\\executions\\ifeval-1954-if1954-agg181-r3-1798269287533314700",
+  "wall_s": 10.3,
+  "grader": {
+    "passed": false,
+    "follow_instruction_list": [
+      false
+    ],
+    "loose_follow_all": false,
+    "failed": [
+      "length_constraints:nth_paragraph_first_word"
+    ],
+    "score": 0.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 29,
+    "tool_calls": 4
+  }
+}

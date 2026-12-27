@@ -1,0 +1,15 @@
+[1/1] ifeval-2880-a1-agg1-ifeval-2880-r1-1798274192699725400: PASS (28.6s; failed=[])
+{
+  "task_id": "ifeval-2880",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\a1-agg1",
+  "label": "a1-agg1-ifeval-2880",
+  "passed": 1,
+  "total": 1,
+  "runs": [
+    {
+      "run_id": "ifeval-2880-a1-agg1-ifeval-2880-r1-1798274192699725400",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

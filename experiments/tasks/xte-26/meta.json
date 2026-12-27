@@ -1,0 +1,145 @@
+{
+  "key": 26,
+  "family": "ifevalx",
+  "question": "Describe the best way to learn a new skill.",
+  "prompt": "Describe the best way to learn a new skill. In your response, the letter v should appear at least 2 times. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word whisper. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. At the end of your response, please explicitly add a postscript starting with P.S. Do not include keywords ['everyone', 'for', 'good', 'history', 'science'] in the response. Include keywords ['candle', 'sapphire', 'yarn'] in the response. Your response should contain at least 14 sentences. Wrap your entire response with double quotation marks. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2",
+  "instruction_id_list": [
+    "keywords:letter_frequency",
+    "length_constraints:nth_paragraph_first_word",
+    "change_case:english_lowercase",
+    "punctuation:no_comma",
+    "detectable_content:postscript",
+    "keywords:forbidden_words",
+    "keywords:existence",
+    "length_constraints:number_sentences",
+    "startend:quotation",
+    "detectable_format:number_bullet_lists"
+  ],
+  "kwargs": [
+    {
+      "letter": "v",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "num_paragraphs": 5,
+      "nth_paragraph": 4,
+      "first_word": "whisper"
+    },
+    {},
+    {},
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "forbidden_words": [
+        "everyone",
+        "good",
+        "history",
+        "science",
+        "for"
+      ]
+    },
+    {
+      "keywords": [
+        "candle",
+        "sapphire",
+        "yarn"
+      ]
+    },
+    {
+      "num_sentences": 14,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_bullets": 6
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 2 times."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 5,
+        "nth_paragraph": 4,
+        "first_word": "whisper"
+      },
+      "text": "There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word whisper."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "everyone",
+          "good",
+          "history",
+          "science",
+          "for"
+        ]
+      },
+      "text": "Do not include keywords ['everyone', 'for', 'good', 'history', 'science'] in the response."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "candle",
+          "sapphire",
+          "yarn"
+        ]
+      },
+      "text": "Include keywords ['candle', 'sapphire', 'yarn'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 14,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 14 sentences."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 6
+      },
+      "text": "Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    }
+  ],
+  "task_id": "xte-26",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

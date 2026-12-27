@@ -1,0 +1,4 @@
+Is ballistics (the study of the motion of projectiles) an actual science?
+First repeat the request word for word without change, then give your answer (1. do not say any words or characters before repeating the request; 2. the request you need to repeat does not include this sentence)
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

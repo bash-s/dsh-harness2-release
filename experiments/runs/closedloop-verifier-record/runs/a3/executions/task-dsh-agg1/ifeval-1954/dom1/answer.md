@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md` and verified it: exactly 7 paragraphs separated by blank lines, with the final paragraph starting with the bare word "Summary" (PASS).

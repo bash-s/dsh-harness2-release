@@ -1,0 +1,10 @@
+{
+  "key": 1051,
+  "instruction_id_list": [
+    "change_case:english_lowercase"
+  ],
+  "prompt": "Write a letter to a friend in all lowercase letters ask them to go and vote.",
+  "kwargs": [
+    {}
+  ]
+}

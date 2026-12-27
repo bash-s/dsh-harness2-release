@@ -1,0 +1,226 @@
+[
+ {
+  "task_id": "xtr-05",
+  "task": "Write a short motivational message for someone starting a new job. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Answer with at least 250 words. Include keywords ['compass', 'pencil', 'quilt'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word signal. In your entire response, refrain from the use of any commas. In your response, the letter q should appear at least 5 times. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, words with all capital letters should appear less than 2 times. Do not include keywords ['hand', 'mind', 'never', 'should'] in the response.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-05/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-05/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-06",
+  "task": "Describe a typical day in the life of a baker. Do not include keywords ['also', 'best', 'really', 'things'] in the response. Include keywords ['cloud', 'rocket', 'unicorn'] in the response. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word orchard. In your response, the word mustard should appear at least 6 times. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear at least 4 times. In your entire response, refrain from the use of any commas. In your response, the letter k should appear at least 4 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-06/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-06/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-01",
+  "task": "Explain how a bill becomes law in a parliament. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word breeze. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, words with all capital letters should appear less than 1 times. Include keywords ['anchor', 'compass', 'pencil'] in the response. Your response should contain at least 13 sentences. Answer with at least 250 words. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-01/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-01/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-12",
+  "task": "Describe the water cycle. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['carpet', 'paper', 'walnut', 'willow'] in the response. Do not include keywords ['beautiful', 'big', 'idea', 'money'] in the response. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word ribbon. In your response, the word mirror should appear at least 8 times. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] In your response, the letter q should appear at least 4 times. In your entire response, refrain from the use of any commas.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-12/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-12/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-14",
+  "task": "Write a short travel guide for a coastal town. In your response, the letter f should appear at least 60 times. Wrap your entire response with double quotation marks. Include keywords ['quilt', 'sapphire', 'ticket', 'vase'] in the response. Answer with at least 300 words. In your entire response, refrain from the use of any commas. In your response, words with all capital letters should appear less than 1 times. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word quiet. In your response, the word beautiful should appear less than 3 times. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your response should contain at least 18 sentences.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-14/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-14/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-04",
+  "task": "Explain why teamwork matters in a project. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, words with all capital letters should appear less than 2 times. Answer with less than 120 words. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word elm. In your entire response, refrain from the use of any commas. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Include keywords ['jasmine', 'mirror', 'sapphire'] in the response. Do not include keywords ['anything', 'eye', 'nature', 'really'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-04/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-04/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-17",
+  "task": "Write a short introduction to a book about the ocean. In your response, the letter m should appear at least 60 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Do not include keywords ['art', 'great', 'idea', 'large'] in the response. The response must contain at least 5 placeholders represented by square brackets, such as [address]. In your response, the word jasmine should appear at least 6 times. Include keywords ['island', 'radish', 'towel', 'umbrella'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your response should contain at least 16 sentences. Answer with at least 250 words. At the end of your response, please explicitly add a postscript starting with P.S.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-17/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-17/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-11",
+  "task": "Write a short thank-you note to a volunteer. In your response, words with all capital letters should appear at least 6 times. In your response, the letter x should appear at least 4 times. Do not include keywords ['although', 'different', 'for', 'kind', 'large', 'still'] in the response. Your response should contain at least 21 sentences. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. In your response, the word meadow should appear at least 6 times. At the end of your response, please explicitly add a postscript starting with P.S. In your entire response, refrain from the use of any commas. Include keywords ['basket', 'jasmine', 'walnut'] in the response. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word story.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-11/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-11/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-08",
+  "task": "Write a short fairy tale about a brave mouse. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the word still should appear less than 3 times. In your response, the letter v should appear at least 5 times. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your response should contain at least 15 sentences. Answer with at least 250 words. Include keywords ['carpet', 'ember', 'violet'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word journey.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-08/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-08/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-03",
+  "task": "Describe your favorite meal and why you like it. Answer with at least 300 words. Your response should contain at least 15 sentences. In your response, the letter r should appear at least 150 times. Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear at least 5 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. Do not include keywords ['although', 'beautiful', 'best', 'everyone', 'nature'] in the response.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-03/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-03/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-13",
+  "task": "Explain what makes a good mystery novel. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Do not include keywords ['eye', 'kind', 'still', 'wonderful'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, the word jasmine should appear at least 4 times. Include keywords ['forest', 'lemon', 'mustard', 'parrot'] in the response. In your entire response, refrain from the use of any commas. In your response, the letter k should appear at least 3 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-13/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-13/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-07",
+  "task": "Explain how recycling helps the environment. Your response should contain at least 22 sentences. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your entire response, refrain from the use of any commas. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Include keywords ['gadget', 'jasmine', 'mirror'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Do not include keywords ['better', 'could', 'head', 'very'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word story. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-07/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-07/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-20",
+  "task": "Write a short motivational message for someone starting a new job. In your response, words with all capital letters should appear at least 3 times. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. Include keywords ['carpet', 'gadget', 'zebra'] in the response. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] The response must contain at least 4 placeholders represented by square brackets, such as [address]. Do not include keywords ['and', 'big', 'good', 'head', 'heart', 'very'] in the response. In your response, the letter j should appear at least 4 times. Your response should contain at least 18 sentences. In your response, the word meadow should appear at least 4 times. Wrap your entire response with double quotation marks.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-20/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-20/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-18",
+  "task": "Describe your favorite meal and why you like it. Do not include keywords ['beautiful', 'important', 'just', 'was', 'world'] in the response. Include keywords ['mustard', 'sapphire', 'towel', 'violet'] in the response. The response must contain at least 4 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word bridge. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the letter x should appear at least 2 times. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear at least 3 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-18/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-18/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-15",
+  "task": "Describe how a seed grows into a plant. Your response should contain at least 16 sentences. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word send. Answer with at least 350 words. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. Do not include keywords ['because', 'good', 'should', 'sometimes', 'the'] in the response. In your entire response, refrain from the use of any commas. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Include keywords ['lemon', 'nectar', 'zebra'] in the response.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-15/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-15/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-35",
+  "task": "Explain how a bill becomes law in a parliament. Do not include keywords ['everyone', 'great', 'idea', 'something'] in the response. In your response, the letter x should appear at least 5 times. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. Include keywords ['kitten', 'lantern', 'pocket'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. Your response should contain at least 16 sentences. Answer with at least 300 words. In your response, the word sapphire should appear at least 5 times. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-35/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-35/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-33",
+  "task": "Explain what makes a good mystery novel. In your response, the letter v should appear at least 5 times. Include keywords ['button', 'harbor', 'radish', 'spoon'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. At the end of your response, please explicitly add a postscript starting with P.P.S In your entire response, refrain from the use of any commas. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word story. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your response should contain at least 22 sentences. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. In your response, the word many should appear less than 2 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-33/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-33/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-26",
+  "task": "Describe a typical day in the life of a baker. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word breeze. Include keywords ['basket', 'cloud', 'lemon', 'yarn'] in the response. Highlight at least 2 sections in your answer with markdown, i.e. *highlighted section*. Your response should contain at least 14 sentences. The response must contain at least 5 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. Wrap your entire response with double quotation marks. At the end of your response, please explicitly add a postscript starting with P.P.S Do not include keywords ['for', 'goal', 'science', 'very', 'world'] in the response. In your response, the word hazel should appear at least 8 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-26/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-26/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-39",
+  "task": "Write a short motivational message for someone starting a new job. In your response, the letter j should appear at least 3 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. At the end of your response, please explicitly add a postscript starting with P.S. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your response should contain at least 15 sentences. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Do not include keywords ['art', 'nature', 'never', 'still', 'wonderful'] in the response. Include keywords ['cloud', 'feather', 'kettle'] in the response. In your response, the word lemon should appear at least 7 times. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word wind.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-39/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-39/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-36",
+  "task": "Write a short introduction to a book about the ocean. In your response, the letter j should appear at least 3 times. In your response, the word people should appear less than 3 times. Your response should contain at least 20 sentences. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] At the end of your response, please explicitly add a postscript starting with P.P.S In your entire response, refrain from the use of any commas. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word jasper. Include keywords ['feather', 'lemon', 'nectar', 'rocket'] in the response.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-36/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-36/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-23",
+  "task": "Describe your favorite meal and why you like it. Do not include keywords ['another', 'idea', 'important', 'sometimes', 'to'] in the response. In your response, the letter j should appear at least 2 times. At the end of your response, please explicitly add a postscript starting with P.S. In your response, words with all capital letters should appear less than 2 times. In your entire response, refrain from the use of any commas. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Include keywords ['silver', 'spoon', 'vase'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 5 paragraphs. Paragraphs are separated with the markdown divider: ***\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-23/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-23/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-32",
+  "task": "Describe the water cycle. Include keywords ['kettle', 'marble', 'quilt', 'stone'] in the response. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear less than 1 times. In your response, the word ember should appear at least 6 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Answer with at least 400 words. Do not include keywords ['anything', 'head', 'important', 'money', 'should'] in the response. Your response should contain at least 17 sentences.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-32/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-32/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-21",
+  "task": "Explain how a bill becomes law in a parliament. There should be 4 paragraphs. Paragraphs are separated with the markdown divider: *** In your entire response, refrain from the use of any commas. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your response, the word otter should appear at least 7 times. Include keywords ['basket', 'marble', 'silver'] in the response. Answer with at least 300 words. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. Do not include keywords ['beautiful', 'kind', 'question', 'very'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. The response must contain at least 5 placeholders represented by square brackets, such as [address].\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-21/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-21/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-31",
+  "task": "Write a short thank-you note to a volunteer. Your response must have 4 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your response should contain at least 16 sentences. Do not include keywords ['fact', 'little', 'money', 'something', 'things'] in the response. In your response, the word vase should appear at least 7 times. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 At the end of your response, please explicitly add a postscript starting with P.S. Include keywords ['anchor', 'kitten', 'napkin'] in the response. In your response, the letter q should appear at least 4 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-31/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-31/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-30",
+  "task": "Explain how to plan a small birthday party. In your response, words with all capital letters should appear less than 1 times. Include keywords ['napkin', 'paper', 'spoon'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Answer with at least 350 words. In your entire response, refrain from the use of any commas. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. In your response, the word people should appear less than 2 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-30/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-30/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-22",
+  "task": "Write a short introduction to a book about the ocean. Do not include keywords ['best', 'great', 'reason', 'something', 'sometimes'] in the response. In your entire response, refrain from the use of any commas. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['hazel', 'kitten', 'ticket', 'willow'] in the response. In your response, the letter q should appear at least 5 times. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your response, the word mirror should appear at least 8 times. Answer with at least 250 words. The response must contain at least 4 placeholders represented by square brackets, such as [address].\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-22/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-22/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-24",
+  "task": "Explain why teamwork matters in a project. In your response, the word carpet should appear at least 5 times. Include keywords ['harbor', 'parrot', 'yogurt'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word firms. Your response should contain at least 21 sentences. In your response, words with all capital letters should appear at least 3 times. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the letter j should appear at least 2 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-24/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-24/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-27",
+  "task": "Explain how recycling helps the environment. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] In your entire response, refrain from the use of any commas. Wrap your entire response with double quotation marks. At the end of your response, please explicitly add a postscript starting with P.S. In your response, words with all capital letters should appear at least 4 times. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word ribbon. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Answer with at least 400 words. Your response should contain at least 21 sentences.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-27/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-27/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-29",
+  "task": "Describe the sights and sounds of a busy market. In your response, the word might should appear less than 2 times. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] In your response, words with all capital letters should appear at least 4 times. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. The response must contain at least 4 placeholders represented by square brackets, such as [address]. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word compass. Include keywords ['ember', 'hazel', 'ticket'] in the response. In your entire response, refrain from the use of any commas. Your response should contain at least 17 sentences. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-29/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-29/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-25",
+  "task": "Write a short motivational message for someone starting a new job. Finish your response with this exact phrase Any other questions?. No other words should follow this phrase. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word hope. Your response should contain at least 19 sentences. In your response, words with all capital letters should appear less than 1 times. Include keywords ['glove', 'harbor', 'island'] in the response. Answer with at least 400 words.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-25/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-25/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-28",
+  "task": "Write a short fairy tale about a brave mouse. Your response should contain at least 17 sentences. In your response, the word parrot should appear at least 6 times. Answer with at least 350 words. Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word president. In your response, words with all capital letters should appear less than 1 times. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-28/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-28/grader.py",
+  "base_accepted": true
+ },
+ {
+  "task_id": "xtr-02",
+  "task": "Write a short introduction to a book about the ocean. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['forest', 'kettle', 'pencil', 'yogurt'] in the response. Do not include keywords ['example', 'fact', 'mind', 'still', 'was', 'wonderful'] in the response. In your entire response, refrain from the use of any commas. Your response should contain at least 20 sentences. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Answer with at least 300 words. Finish your response with this exact phrase Thanks for reading.. No other words should follow this phrase. In your response, the word unicorn should appear at least 6 times. The response must contain at least 5 placeholders represented by square brackets, such as [address].\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-02/workspace",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-02/grader.py",
+  "base_accepted": true
+ }
+]

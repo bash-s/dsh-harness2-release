@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-1954",
+  "label": "a1agg1-r1-r1",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\a1-agg1",
+  "run_id": "ifeval-1954-a1agg1-r1-r1-1798273558495177900",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\eval\\1954\\executions\\ifeval-1954-a1agg1-r1-r1-1798273558495177900",
+  "wall_s": 17.7,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 29,
+    "tool_calls": 4
+  }
+}

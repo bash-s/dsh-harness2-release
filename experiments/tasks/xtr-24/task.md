@@ -1,0 +1,5 @@
+Explain why teamwork matters in a project. In your response, the word carpet should appear at least 5 times. Include keywords ['harbor', 'parrot', 'yogurt'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 2 must start with word firms. Your response should contain at least 21 sentences. In your response, words with all capital letters should appear at least 3 times. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the letter j should appear at least 2 times.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

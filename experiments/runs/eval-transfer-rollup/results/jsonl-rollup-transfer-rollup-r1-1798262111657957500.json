@@ -1,0 +1,58 @@
+{
+  "task_id": "jsonl-rollup",
+  "label": "transfer-rollup-r1",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\csv-normalizer-agg1",
+  "run_id": "jsonl-rollup-transfer-rollup-r1-1798262111657957500",
+  "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-transfer-rollup\\executions\\jsonl-rollup-transfer-rollup-r1-1798262111657957500",
+  "wall_s": 64.1,
+  "grader": {
+    "passed": true,
+    "checks": 7,
+    "failed": [],
+    "details": [
+      {
+        "name": "rollup.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed duplicates/invalid/offset conversion",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "same instant tie across offsets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "round after summing exact minutes",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "all invalid except blanks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "tag union and sorted team",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 66,
+    "tool_calls": 14
+  }
+}

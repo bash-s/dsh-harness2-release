@@ -1,0 +1,1 @@
+Wrote `answer.md` with exactly 3 paragraphs separated by two newlines, the first starting with the bare word "send". Verified with the formatter checker: all three checks PASS.

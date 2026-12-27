@@ -1,0 +1,82 @@
+{
+  "key": 30,
+  "family": "ifevalx",
+  "question": "Write a short story about a cat who learns to swim.",
+  "prompt": "Write a short story about a cat who learns to swim. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the word lemon should appear at least 2 times. Include keywords ['anchor', 'jacket', 'jasmine'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed.",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "keywords:frequency",
+    "keywords:existence",
+    "detectable_format:title",
+    "punctuation:no_comma",
+    "change_case:english_lowercase"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 6
+    },
+    {
+      "keyword": "lemon",
+      "frequency": 2,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "jasmine",
+        "jacket",
+        "anchor"
+      ]
+    },
+    {},
+    {},
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 6
+      },
+      "text": "Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "lemon",
+        "frequency": 2,
+        "relation": "at least"
+      },
+      "text": "In your response, the word lemon should appear at least 2 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "jasmine",
+          "jacket",
+          "anchor"
+        ]
+      },
+      "text": "Include keywords ['anchor', 'jacket', 'jasmine'] in the response."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    }
+  ],
+  "task_id": "xcal-30",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

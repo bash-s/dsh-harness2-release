@@ -1,0 +1,153 @@
+{
+  "key": 12,
+  "family": "ifevalx",
+  "question": "Explain what clouds are made of.",
+  "prompt": "Explain what clouds are made of. Do not include keywords ['could', 'for', 'idea', 'might', 'still', 'when'] in the response. In your response, words with all capital letters should appear less than 1 times. Your response should contain at least 22 sentences. Include keywords ['forest', 'lemon', 'spoon'] in the response. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. The response must contain at least 4 placeholders represented by square brackets, such as [address]. In your response, the letter z should appear at least 2 times. In your entire response, refrain from the use of any commas. In your response, the word hazel should appear at least 6 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "change_case:capital_word_frequency",
+    "length_constraints:number_sentences",
+    "keywords:existence",
+    "detectable_format:number_highlighted_sections",
+    "detectable_content:number_placeholders",
+    "keywords:letter_frequency",
+    "punctuation:no_comma",
+    "keywords:frequency",
+    "detectable_format:title"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "could",
+        "might",
+        "when",
+        "still",
+        "idea",
+        "for"
+      ]
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "num_sentences": 22,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "forest",
+        "spoon",
+        "lemon"
+      ]
+    },
+    {
+      "num_highlights": 4
+    },
+    {
+      "num_placeholders": 4
+    },
+    {
+      "letter": "z",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {},
+    {
+      "keyword": "hazel",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "could",
+          "might",
+          "when",
+          "still",
+          "idea",
+          "for"
+        ]
+      },
+      "text": "Do not include keywords ['could', 'for', 'idea', 'might', 'still', 'when'] in the response."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 22,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 22 sentences."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "forest",
+          "spoon",
+          "lemon"
+        ]
+      },
+      "text": "Include keywords ['forest', 'lemon', 'spoon'] in the response."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 4
+      },
+      "text": "Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "z",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter z should appear at least 2 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "hazel",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word hazel should appear at least 6 times."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    }
+  ],
+  "task_id": "xte-12",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

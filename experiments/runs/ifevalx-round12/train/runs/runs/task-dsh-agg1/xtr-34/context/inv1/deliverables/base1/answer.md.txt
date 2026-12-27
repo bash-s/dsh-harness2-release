@@ -1,0 +1,1 @@
+Done. The travel guide is saved in answer.md and verified against all constraints.

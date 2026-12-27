@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md` with exactly 7 paragraphs separated by two newlines, and the final paragraph begins with the bare word "Summary". The format checker exits 0 with all three constraints passing.

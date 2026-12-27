@@ -1,0 +1,16 @@
+{
+  "task": "What are the uses of poppy seeds? Your answer should have exactly 7 paragraphs and the last paragraph must start with the word \"Summary\". Each paragraph should be separated by two new lines.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "task_id": "ifeval-1954",
+  "domain": "ifeval-1954-closedloop-a2",
+  "workspace": "E:/agent/harness2-bench/tasks/ifeval-1954/workspace",
+  "mode": "parallel",
+  "k": 1,
+  "timeout": 300,
+  "dsh_profile": "harness2",
+  "dsh_cli": "D:\\dsh\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "runs_root": "C:/Users/<user>/AppData/Local/Temp/h2verify-20261226/runs/a2",
+  "base_agents": "Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.\n",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2verify-20261226/verifier/tasks/ifeval-1954/grader.py",
+  "verify_timeout": 120,
+  "verifier_hint": false
+}

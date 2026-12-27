@@ -1,0 +1,145 @@
+{
+  "key": 4,
+  "family": "ifevalx",
+  "question": "Explain why teamwork matters in a project.",
+  "prompt": "Explain why teamwork matters in a project. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, words with all capital letters should appear less than 2 times. Answer with less than 120 words. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word elm. In your entire response, refrain from the use of any commas. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Include keywords ['jasmine', 'mirror', 'sapphire'] in the response. Do not include keywords ['anything', 'eye', 'nature', 'really'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "startend:end_checker",
+    "change_case:capital_word_frequency",
+    "length_constraints:number_words",
+    "length_constraints:nth_paragraph_first_word",
+    "punctuation:no_comma",
+    "detectable_content:number_placeholders",
+    "keywords:existence",
+    "keywords:forbidden_words",
+    "detectable_format:title"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 5
+    },
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {
+      "capital_frequency": 2,
+      "capital_relation": "less than"
+    },
+    {
+      "num_words": 120,
+      "relation": "less than"
+    },
+    {
+      "num_paragraphs": 5,
+      "nth_paragraph": 5,
+      "first_word": "elm"
+    },
+    {},
+    {
+      "num_placeholders": 4
+    },
+    {
+      "keywords": [
+        "jasmine",
+        "sapphire",
+        "mirror"
+      ]
+    },
+    {
+      "forbidden_words": [
+        "really",
+        "nature",
+        "anything",
+        "eye"
+      ]
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 2,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 2 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 120,
+        "relation": "less than"
+      },
+      "text": "Answer with less than 120 words."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 5,
+        "nth_paragraph": 5,
+        "first_word": "elm"
+      },
+      "text": "There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word elm."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "jasmine",
+          "sapphire",
+          "mirror"
+        ]
+      },
+      "text": "Include keywords ['jasmine', 'mirror', 'sapphire'] in the response."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "really",
+          "nature",
+          "anything",
+          "eye"
+        ]
+      },
+      "text": "Do not include keywords ['anything', 'eye', 'nature', 'really'] in the response."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    }
+  ],
+  "task_id": "xtr-04",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

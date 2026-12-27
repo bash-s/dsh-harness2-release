@@ -1,0 +1,36 @@
+{
+  "key": 6,
+  "family": "ifevalx",
+  "question": "Describe your ideal weekend.",
+  "prompt": "Describe your ideal weekend. In your entire response, refrain from the use of any commas. Your response should contain at least 12 sentences.",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_sentences": 12,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 12,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 12 sentences."
+    }
+  ],
+  "task_id": "xcal-06",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

@@ -1,0 +1,1 @@
+Done. I wrote `answer.md` with exactly 4 paragraphs separated by two newlines, starting the first paragraph with the word "firms", and verified it with the format checker (all checks pass).

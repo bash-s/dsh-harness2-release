@@ -1,0 +1,147 @@
+{
+  "key": 22,
+  "family": "ifevalx",
+  "question": "Write a short introduction to a book about the ocean.",
+  "prompt": "Write a short introduction to a book about the ocean. Do not include keywords ['best', 'great', 'reason', 'something', 'sometimes'] in the response. In your entire response, refrain from the use of any commas. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['hazel', 'kitten', 'ticket', 'willow'] in the response. In your response, the letter q should appear at least 5 times. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your response, the word mirror should appear at least 8 times. Answer with at least 250 words. The response must contain at least 4 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "punctuation:no_comma",
+    "detectable_format:title",
+    "keywords:existence",
+    "keywords:letter_frequency",
+    "detectable_format:number_bullet_lists",
+    "change_case:english_lowercase",
+    "keywords:frequency",
+    "length_constraints:number_words",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "something",
+        "sometimes",
+        "best",
+        "reason",
+        "great"
+      ]
+    },
+    {},
+    {},
+    {
+      "keywords": [
+        "ticket",
+        "hazel",
+        "kitten",
+        "willow"
+      ]
+    },
+    {
+      "letter": "q",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {
+      "num_bullets": 4
+    },
+    {},
+    {
+      "keyword": "mirror",
+      "frequency": 8,
+      "relation": "at least"
+    },
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 4
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "something",
+          "sometimes",
+          "best",
+          "reason",
+          "great"
+        ]
+      },
+      "text": "Do not include keywords ['best', 'great', 'reason', 'something', 'sometimes'] in the response."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "ticket",
+          "hazel",
+          "kitten",
+          "willow"
+        ]
+      },
+      "text": "Include keywords ['hazel', 'kitten', 'ticket', 'willow'] in the response."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "q",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter q should appear at least 5 times."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 4
+      },
+      "text": "Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "mirror",
+        "frequency": 8,
+        "relation": "at least"
+      },
+      "text": "In your response, the word mirror should appear at least 8 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xtr-22",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

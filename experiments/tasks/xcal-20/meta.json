@@ -1,0 +1,86 @@
+{
+  "key": 20,
+  "family": "ifevalx",
+  "question": "Explain why sleep matters for health.",
+  "prompt": "Explain why sleep matters for health. Answer with at least 120 words. Wrap your entire response with double quotation marks. At the end of your response, please explicitly add a postscript starting with P.S. In your entire response, refrain from the use of any commas. Do not include keywords ['still', 'things'] in the response. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word velvet.",
+  "instruction_id_list": [
+    "length_constraints:number_words",
+    "startend:quotation",
+    "detectable_content:postscript",
+    "punctuation:no_comma",
+    "keywords:forbidden_words",
+    "length_constraints:nth_paragraph_first_word"
+  ],
+  "kwargs": [
+    {
+      "num_words": 120,
+      "relation": "at least"
+    },
+    {},
+    {
+      "postscript_marker": "P.S."
+    },
+    {},
+    {
+      "forbidden_words": [
+        "still",
+        "things"
+      ]
+    },
+    {
+      "num_paragraphs": 4,
+      "nth_paragraph": 1,
+      "first_word": "velvet"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 120,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 120 words."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "still",
+          "things"
+        ]
+      },
+      "text": "Do not include keywords ['still', 'things'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 4,
+        "nth_paragraph": 1,
+        "first_word": "velvet"
+      },
+      "text": "There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word velvet."
+    }
+  ],
+  "task_id": "xcal-20",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

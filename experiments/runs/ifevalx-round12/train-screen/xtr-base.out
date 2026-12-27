@@ -1,0 +1,44 @@
+20 rollouts over 20 tasks, 3 at a time, harness=base
+PASS xtr-05     base-r1      55.2s 
+FAIL xtr-16     base-r1      72.9s change_case
+PASS xtr-06     base-r1      74.2s 
+PASS xtr-01     base-r1      49.1s 
+PASS xtr-12     base-r1      54.7s 
+PASS xtr-14     base-r1      57.5s 
+PASS xtr-04     base-r1      63.0s 
+PASS xtr-17     base-r1      62.8s 
+FAIL xtr-02     base-r1      79.9s change_case
+FAIL xtr-10     base-r1      57.6s startend
+PASS xtr-11     base-r1      54.9s 
+PASS xtr-08     base-r1      45.4s 
+FAIL xtr-09     base-r1      52.7s length_constraints; change_case
+PASS xtr-03     base-r1      39.7s 
+PASS xtr-13     base-r1      51.0s 
+PASS xtr-07     base-r1      52.7s 
+PASS xtr-20     base-r1      46.8s 
+FAIL xtr-19     base-r1      59.4s change_case
+PASS xtr-18     base-r1      50.2s 
+PASS xtr-15     base-r1      70.2s 
+
+15/20 rollouts passed (0 unknown)
+  xtr-01     1/1
+  xtr-02     0/1
+  xtr-03     1/1
+  xtr-04     1/1
+  xtr-05     1/1
+  xtr-06     1/1
+  xtr-07     1/1
+  xtr-08     1/1
+  xtr-09     0/1
+  xtr-10     0/1
+  xtr-11     1/1
+  xtr-12     1/1
+  xtr-13     1/1
+  xtr-14     1/1
+  xtr-15     1/1
+  xtr-16     0/1
+  xtr-17     1/1
+  xtr-18     1/1
+  xtr-19     0/1
+  xtr-20     1/1
+exit=0

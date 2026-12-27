@@ -1,0 +1,1 @@
+The response is saved to `answer.md` and every constraint passes the mechanical checker: title in double angle brackets, all four required keywords present, all forbidden words absent, zero commas, all lowercase, 356 words, 27 sentences, 7 uses of unicorn, 6 bracketed placeholders, and the closing phrase at the very end.

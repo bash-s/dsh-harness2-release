@@ -1,0 +1,1 @@
+Wrote the response to `answer.md` and verified it against all requirements: 3 sections, 444 words, 26 sentences, 184 lowercase r's, exactly 7 bullet points, 7 all-caps words, 4 placeholders, the required title, no forbidden keywords, and the exact closing phrase.

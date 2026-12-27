@@ -1,0 +1,161 @@
+{
+  "key": 11,
+  "family": "ifevalx",
+  "question": "Write a short thank-you note to a volunteer.",
+  "prompt": "Write a short thank-you note to a volunteer. In your response, words with all capital letters should appear at least 6 times. In your response, the letter x should appear at least 4 times. Do not include keywords ['although', 'different', 'for', 'kind', 'large', 'still'] in the response. Your response should contain at least 21 sentences. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. In your response, the word meadow should appear at least 6 times. At the end of your response, please explicitly add a postscript starting with P.S. In your entire response, refrain from the use of any commas. Include keywords ['basket', 'jasmine', 'walnut'] in the response. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word story.",
+  "instruction_id_list": [
+    "change_case:capital_word_frequency",
+    "keywords:letter_frequency",
+    "keywords:forbidden_words",
+    "length_constraints:number_sentences",
+    "detectable_format:number_highlighted_sections",
+    "keywords:frequency",
+    "detectable_content:postscript",
+    "punctuation:no_comma",
+    "keywords:existence",
+    "length_constraints:nth_paragraph_first_word"
+  ],
+  "kwargs": [
+    {
+      "capital_frequency": 6,
+      "capital_relation": "at least"
+    },
+    {
+      "letter": "x",
+      "let_frequency": 4,
+      "let_relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "kind",
+        "still",
+        "although",
+        "large",
+        "different",
+        "for"
+      ]
+    },
+    {
+      "num_sentences": 21,
+      "relation": "at least"
+    },
+    {
+      "num_highlights": 4
+    },
+    {
+      "keyword": "meadow",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {},
+    {
+      "keywords": [
+        "jasmine",
+        "basket",
+        "walnut"
+      ]
+    },
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 5,
+      "first_word": "story"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 6,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 6 times."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "x",
+        "let_frequency": 4,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter x should appear at least 4 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "kind",
+          "still",
+          "although",
+          "large",
+          "different",
+          "for"
+        ]
+      },
+      "text": "Do not include keywords ['although', 'different', 'for', 'kind', 'large', 'still'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 21,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 21 sentences."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 4
+      },
+      "text": "Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "meadow",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word meadow should appear at least 6 times."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "jasmine",
+          "basket",
+          "walnut"
+        ]
+      },
+      "text": "Include keywords ['basket', 'jasmine', 'walnut'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 5,
+        "first_word": "story"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word story."
+    }
+  ],
+  "task_id": "xtr-11",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

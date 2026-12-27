@@ -1,0 +1,153 @@
+{
+  "key": 12,
+  "family": "ifevalx",
+  "question": "Describe the water cycle.",
+  "prompt": "Describe the water cycle. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['carpet', 'paper', 'walnut', 'willow'] in the response. Do not include keywords ['beautiful', 'big', 'idea', 'money'] in the response. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word ribbon. In your response, the word mirror should appear at least 8 times. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] In your response, the letter q should appear at least 4 times. In your entire response, refrain from the use of any commas.",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "detectable_content:number_placeholders",
+    "detectable_format:title",
+    "keywords:existence",
+    "keywords:forbidden_words",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:frequency",
+    "detectable_format:multiple_sections",
+    "keywords:letter_frequency",
+    "punctuation:no_comma"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 8
+    },
+    {
+      "num_placeholders": 4
+    },
+    {},
+    {
+      "keywords": [
+        "willow",
+        "carpet",
+        "walnut",
+        "paper"
+      ]
+    },
+    {
+      "forbidden_words": [
+        "money",
+        "big",
+        "idea",
+        "beautiful"
+      ]
+    },
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 1,
+      "first_word": "ribbon"
+    },
+    {
+      "keyword": "mirror",
+      "frequency": 8,
+      "relation": "at least"
+    },
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 2
+    },
+    {
+      "letter": "q",
+      "let_frequency": 4,
+      "let_relation": "at least"
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "willow",
+          "carpet",
+          "walnut",
+          "paper"
+        ]
+      },
+      "text": "Include keywords ['carpet', 'paper', 'walnut', 'willow'] in the response."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "money",
+          "big",
+          "idea",
+          "beautiful"
+        ]
+      },
+      "text": "Do not include keywords ['beautiful', 'big', 'idea', 'money'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 1,
+        "first_word": "ribbon"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word ribbon."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "mirror",
+        "frequency": 8,
+        "relation": "at least"
+      },
+      "text": "In your response, the word mirror should appear at least 8 times."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "q",
+        "let_frequency": 4,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter q should appear at least 4 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    }
+  ],
+  "task_id": "xtr-12",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

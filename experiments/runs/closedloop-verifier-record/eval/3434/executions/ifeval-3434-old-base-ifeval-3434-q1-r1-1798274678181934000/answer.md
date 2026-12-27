@@ -1,0 +1,1 @@
+Wrote the essay to `answer.md`: three lowercase paragraphs separated by two newlines each, with paragraph 2 starting with "jasper" (kept lowercase to satisfy the all-lowercase requirement).

@@ -1,0 +1,1 @@
+The response has been written to `answer.md` in the workspace root. It contains 4 sections, 7 paragraphs, exactly 4 markdown bullet points, 5 bracketed placeholders, 5 all-caps words, 442 words, 48 sentence segments, no commas, and ends with a P.S. inside the required double-quotation wrapper. The constrained-writing checker reports all checks passed.

@@ -1,0 +1,96 @@
+{
+  "key": 35,
+  "family": "ifevalx",
+  "question": "Explain why sleep matters for health.",
+  "prompt": "Explain why sleep matters for health. In your response, words with all capital letters should appear less than 2 times. Do not include keywords ['basically', 'best', 'when'] in the response. Your response should contain at least 11 sentences. Wrap your entire response with double quotation marks. In your response, the letter q should appear at least 2 times. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "change_case:capital_word_frequency",
+    "keywords:forbidden_words",
+    "length_constraints:number_sentences",
+    "startend:quotation",
+    "keywords:letter_frequency",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {
+      "capital_frequency": 2,
+      "capital_relation": "less than"
+    },
+    {
+      "forbidden_words": [
+        "basically",
+        "best",
+        "when"
+      ]
+    },
+    {
+      "num_sentences": 11,
+      "relation": "at least"
+    },
+    {},
+    {
+      "letter": "q",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 2,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 2 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "basically",
+          "best",
+          "when"
+        ]
+      },
+      "text": "Do not include keywords ['basically', 'best', 'when'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 11,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 11 sentences."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "q",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter q should appear at least 2 times."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xcal-35",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

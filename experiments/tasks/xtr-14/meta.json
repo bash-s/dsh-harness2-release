@@ -1,0 +1,147 @@
+{
+  "key": 14,
+  "family": "ifevalx",
+  "question": "Write a short travel guide for a coastal town.",
+  "prompt": "Write a short travel guide for a coastal town. In your response, the letter f should appear at least 60 times. Wrap your entire response with double quotation marks. Include keywords ['quilt', 'sapphire', 'ticket', 'vase'] in the response. Answer with at least 300 words. In your entire response, refrain from the use of any commas. In your response, words with all capital letters should appear less than 1 times. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word quiet. In your response, the word beautiful should appear less than 3 times. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your response should contain at least 18 sentences.",
+  "instruction_id_list": [
+    "keywords:letter_frequency",
+    "startend:quotation",
+    "keywords:existence",
+    "length_constraints:number_words",
+    "punctuation:no_comma",
+    "change_case:capital_word_frequency",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:frequency",
+    "detectable_format:number_bullet_lists",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "letter": "f",
+      "let_frequency": 60,
+      "let_relation": "at least"
+    },
+    {},
+    {
+      "keywords": [
+        "sapphire",
+        "vase",
+        "ticket",
+        "quilt"
+      ]
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {},
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 4,
+      "first_word": "quiet"
+    },
+    {
+      "keyword": "beautiful",
+      "frequency": 3,
+      "relation": "less than"
+    },
+    {
+      "num_bullets": 8
+    },
+    {
+      "num_sentences": 18,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "f",
+        "let_frequency": 60,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter f should appear at least 60 times."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "sapphire",
+          "vase",
+          "ticket",
+          "quilt"
+        ]
+      },
+      "text": "Include keywords ['quilt', 'sapphire', 'ticket', 'vase'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 4,
+        "first_word": "quiet"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word quiet."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "beautiful",
+        "frequency": 3,
+        "relation": "less than"
+      },
+      "text": "In your response, the word beautiful should appear less than 3 times."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 18,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 18 sentences."
+    }
+  ],
+  "task_id": "xtr-14",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

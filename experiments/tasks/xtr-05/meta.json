@@ -1,0 +1,149 @@
+{
+  "key": 5,
+  "family": "ifevalx",
+  "question": "Write a short motivational message for someone starting a new job.",
+  "prompt": "Write a short motivational message for someone starting a new job. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Answer with at least 250 words. Include keywords ['compass', 'pencil', 'quilt'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word signal. In your entire response, refrain from the use of any commas. In your response, the letter q should appear at least 5 times. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, words with all capital letters should appear less than 2 times. Do not include keywords ['hand', 'mind', 'never', 'should'] in the response.",
+  "instruction_id_list": [
+    "detectable_format:title",
+    "length_constraints:number_words",
+    "keywords:existence",
+    "detectable_content:postscript",
+    "length_constraints:nth_paragraph_first_word",
+    "punctuation:no_comma",
+    "keywords:letter_frequency",
+    "detectable_content:number_placeholders",
+    "change_case:capital_word_frequency",
+    "keywords:forbidden_words"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "pencil",
+        "quilt",
+        "compass"
+      ]
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 1,
+      "first_word": "signal"
+    },
+    {},
+    {
+      "letter": "q",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "capital_frequency": 2,
+      "capital_relation": "less than"
+    },
+    {
+      "forbidden_words": [
+        "hand",
+        "never",
+        "should",
+        "mind"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "pencil",
+          "quilt",
+          "compass"
+        ]
+      },
+      "text": "Include keywords ['compass', 'pencil', 'quilt'] in the response."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 1,
+        "first_word": "signal"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word signal."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "q",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter q should appear at least 5 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 2,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 2 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "hand",
+          "never",
+          "should",
+          "mind"
+        ]
+      },
+      "text": "Do not include keywords ['hand', 'mind', 'never', 'should'] in the response."
+    }
+  ],
+  "task_id": "xtr-05",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

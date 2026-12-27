@@ -1,0 +1,1 @@
+Written `answer.md` with a lowercase three-paragraph essay on first names, two-newline separations, paragraph 2 starting with `jasper`. Verified with the format checker (all PASS) and confirmed no uppercase letters.

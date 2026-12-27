@@ -1,0 +1,139 @@
+{
+  "key": 1,
+  "family": "ifevalx",
+  "question": "Explain how a bill becomes law in a parliament.",
+  "prompt": "Explain how a bill becomes law in a parliament. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word breeze. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, words with all capital letters should appear less than 1 times. Include keywords ['anchor', 'compass', 'pencil'] in the response. Your response should contain at least 13 sentences. Answer with at least 250 words. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_format:title",
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "change_case:capital_word_frequency",
+    "keywords:existence",
+    "length_constraints:number_sentences",
+    "length_constraints:number_words",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 6
+    },
+    {
+      "num_paragraphs": 5,
+      "nth_paragraph": 5,
+      "first_word": "breeze"
+    },
+    {},
+    {},
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "keywords": [
+        "anchor",
+        "pencil",
+        "compass"
+      ]
+    },
+    {
+      "num_sentences": 13,
+      "relation": "at least"
+    },
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 6
+      },
+      "text": "Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 5,
+        "nth_paragraph": 5,
+        "first_word": "breeze"
+      },
+      "text": "There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word breeze."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "anchor",
+          "pencil",
+          "compass"
+        ]
+      },
+      "text": "Include keywords ['anchor', 'compass', 'pencil'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 13,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 13 sentences."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xtr-01",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

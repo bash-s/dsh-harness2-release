@@ -1,0 +1,3 @@
+Implemented `normalize.py` at the workspace root according to `SPEC.md`.
+
+Verification note: executing the self-test runner was blocked because the Windows sandbox could not grant write permissions to the workspace (`SetNamedSecurityInfoW` Win32 error 5, `grantWrite(...)`), and the unconfined repair/escalation had no available approval channel. The implementation was reviewed statically, and the workspace contains only the original files plus `normalize.py`.

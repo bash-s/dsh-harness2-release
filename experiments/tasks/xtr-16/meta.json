@@ -1,0 +1,149 @@
+{
+  "key": 16,
+  "family": "ifevalx",
+  "question": "Explain how a bill becomes law in a parliament.",
+  "prompt": "Explain how a bill becomes law in a parliament. Include keywords ['harbor', 'island', 'pencil'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word morning. Do not include keywords ['example', 'head', 'mind', 'problem'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the word sapphire should appear at least 4 times. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. In your response, words with all capital letters should appear less than 1 times. Answer with at least 350 words.",
+  "instruction_id_list": [
+    "keywords:existence",
+    "detectable_format:title",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:forbidden_words",
+    "detectable_content:postscript",
+    "keywords:frequency",
+    "detectable_content:number_placeholders",
+    "punctuation:no_comma",
+    "change_case:capital_word_frequency",
+    "length_constraints:number_words"
+  ],
+  "kwargs": [
+    {
+      "keywords": [
+        "island",
+        "harbor",
+        "pencil"
+      ]
+    },
+    {},
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 5,
+      "first_word": "morning"
+    },
+    {
+      "forbidden_words": [
+        "problem",
+        "example",
+        "mind",
+        "head"
+      ]
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "keyword": "sapphire",
+      "frequency": 4,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 3
+    },
+    {},
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "island",
+          "harbor",
+          "pencil"
+        ]
+      },
+      "text": "Include keywords ['harbor', 'island', 'pencil'] in the response."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 5,
+        "first_word": "morning"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 5 must start with word morning."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "problem",
+          "example",
+          "mind",
+          "head"
+        ]
+      },
+      "text": "Do not include keywords ['example', 'head', 'mind', 'problem'] in the response."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "sapphire",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word sapphire should appear at least 4 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    }
+  ],
+  "task_id": "xtr-16",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

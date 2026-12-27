@@ -1,0 +1,1 @@
+Done. The thank-you note has been saved to `answer.md` and verified against all requirements (4 sections, 16+ sentences, 3+ bracketed placeholders, 6 bullet points, 7+ uses of "vase", required keywords/letter, no forbidden keywords, title in double angle brackets, and a final P.S.).

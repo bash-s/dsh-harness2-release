@@ -1,0 +1,145 @@
+{
+  "key": 37,
+  "family": "ifevalx",
+  "question": "Describe your favorite meal and why you like it.",
+  "prompt": "Describe your favorite meal and why you like it. Wrap your entire response with double quotation marks. Finish your response with this exact phrase Thanks for reading.. No other words should follow this phrase. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Include keywords ['engine', 'yarn', 'yogurt'] in the response. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] In your response, the word really should appear less than 3 times. In your response, words with all capital letters should appear at least 3 times. Your response should contain at least 20 sentences. In your response, the letter z should appear at least 3 times.",
+  "instruction_id_list": [
+    "startend:quotation",
+    "startend:end_checker",
+    "detectable_format:number_bullet_lists",
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "detectable_format:multiple_sections",
+    "keywords:frequency",
+    "change_case:capital_word_frequency",
+    "length_constraints:number_sentences",
+    "keywords:letter_frequency"
+  ],
+  "kwargs": [
+    {},
+    {
+      "end_phrase": "Thanks for reading."
+    },
+    {
+      "num_bullets": 7
+    },
+    {
+      "keywords": [
+        "engine",
+        "yogurt",
+        "yarn"
+      ]
+    },
+    {
+      "num_placeholders": 5
+    },
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 2
+    },
+    {
+      "keyword": "really",
+      "frequency": 3,
+      "relation": "less than"
+    },
+    {
+      "capital_frequency": 3,
+      "capital_relation": "at least"
+    },
+    {
+      "num_sentences": 20,
+      "relation": "at least"
+    },
+    {
+      "letter": "z",
+      "let_frequency": 3,
+      "let_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Thanks for reading."
+      },
+      "text": "Finish your response with this exact phrase Thanks for reading.. No other words should follow this phrase."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "engine",
+          "yogurt",
+          "yarn"
+        ]
+      },
+      "text": "Include keywords ['engine', 'yarn', 'yogurt'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "really",
+        "frequency": 3,
+        "relation": "less than"
+      },
+      "text": "In your response, the word really should appear less than 3 times."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 3,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 3 times."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 20,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 20 sentences."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "z",
+        "let_frequency": 3,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter z should appear at least 3 times."
+    }
+  ],
+  "task_id": "xtr-37",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

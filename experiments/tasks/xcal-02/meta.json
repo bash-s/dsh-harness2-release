@@ -1,0 +1,49 @@
+{
+  "key": 2,
+  "family": "ifevalx",
+  "question": "Explain how a bicycle works to a ten-year-old.",
+  "prompt": "Explain how a bicycle works to a ten-year-old. Answer with at least 200 words. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your response should contain at least 8 sentences.",
+  "instruction_id_list": [
+    "length_constraints:number_words",
+    "detectable_format:title",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "num_words": 200,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_sentences": 8,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 200,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 200 words."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 8,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 8 sentences."
+    }
+  ],
+  "task_id": "xcal-02",
+  "split": "xcal",
+  "n_constraints": 3,
+  "seed": 100
+}

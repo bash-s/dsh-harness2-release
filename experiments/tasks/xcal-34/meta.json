@@ -1,0 +1,85 @@
+{
+  "key": 34,
+  "family": "ifevalx",
+  "question": "Write a brief story about a lighthouse keeper who finds a message in a bottle.",
+  "prompt": "Write a brief story about a lighthouse keeper who finds a message in a bottle. The response must contain at least 2 placeholders represented by square brackets, such as [address]. Highlight at least 1 sections in your answer with markdown, i.e. *highlighted section*. Include keywords ['compass', 'gadget', 'radish'] in the response. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word quiet. Your response should contain at least 8 sentences.",
+  "instruction_id_list": [
+    "detectable_content:number_placeholders",
+    "detectable_format:number_highlighted_sections",
+    "keywords:existence",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "num_placeholders": 2
+    },
+    {
+      "num_highlights": 1
+    },
+    {
+      "keywords": [
+        "gadget",
+        "radish",
+        "compass"
+      ]
+    },
+    {
+      "num_paragraphs": 4,
+      "nth_paragraph": 4,
+      "first_word": "quiet"
+    },
+    {
+      "num_sentences": 8,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 2
+      },
+      "text": "The response must contain at least 2 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 1
+      },
+      "text": "Highlight at least 1 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "gadget",
+          "radish",
+          "compass"
+        ]
+      },
+      "text": "Include keywords ['compass', 'gadget', 'radish'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 4,
+        "nth_paragraph": 4,
+        "first_word": "quiet"
+      },
+      "text": "There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word quiet."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 8,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 8 sentences."
+    }
+  ],
+  "task_id": "xcal-34",
+  "split": "xcal",
+  "n_constraints": 5,
+  "seed": 100
+}

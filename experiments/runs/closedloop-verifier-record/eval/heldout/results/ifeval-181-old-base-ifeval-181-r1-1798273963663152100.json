@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-181",
+  "label": "old-base-ifeval-181-r1",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\old-base",
+  "run_id": "ifeval-181-old-base-ifeval-181-r1-1798273963663152100",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\eval\\heldout\\executions\\ifeval-181-old-base-ifeval-181-r1-1798273963663152100",
+  "wall_s": 29.2,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 39,
+    "tool_calls": 6
+  }
+}

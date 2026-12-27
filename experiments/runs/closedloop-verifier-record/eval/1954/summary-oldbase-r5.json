@@ -1,0 +1,16 @@
+{
+  "task_id": "ifeval-1954",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\old-base",
+  "label": "oldbase-r5",
+  "passed": 0,
+  "total": 1,
+  "runs": [
+    {
+      "run_id": "ifeval-1954-oldbase-r5-r1-1798273687433415300",
+      "passed": false,
+      "failed": [
+        "length_constraints:nth_paragraph_first_word"
+      ]
+    }
+  ]
+}

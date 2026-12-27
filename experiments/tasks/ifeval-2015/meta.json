@@ -1,0 +1,10 @@
+{
+  "key": 2015,
+  "instruction_id_list": [
+    "startend:quotation"
+  ],
+  "prompt": "Invent a funny tagline for a local comedy show, and put your whole response in double quotes.",
+  "kwargs": [
+    {}
+  ]
+}

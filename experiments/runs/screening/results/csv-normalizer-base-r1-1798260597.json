@@ -1,0 +1,70 @@
+{
+  "task_id": "csv-normalizer",
+  "label": "base-r1",
+  "run_id": "csv-normalizer-base-r1-1798260597",
+  "run_dir": "E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597",
+  "wall_s": 55.5,
+  "grader": {
+    "passed": false,
+    "checks": 8,
+    "failed": [
+      "mixed invalid/duplicate/rounding",
+      "tie keeps later row",
+      "validation edges, tabs, negative rounding, tags",
+      "invalid rows do not take part in duplicate resolution",
+      "quoted commas in fields"
+    ],
+    "details": [
+      {
+        "name": "normalize.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed invalid/duplicate/rounding",
+        "ok": false,
+        "detail": "exit 1: Traceback (most recent call last):\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 177, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 148, in main\n    \"}\".format(\n        ^^^^^^^\nKeyError: '\"id\"'\n"
+      },
+      {
+        "name": "tie keeps later row",
+        "ok": false,
+        "detail": "exit 1: Traceback (most recent call last):\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 177, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 148, in main\n    \"}\".format(\n        ^^^^^^^\nKeyError: '\"id\"'\n"
+      },
+      {
+        "name": "validation edges, tabs, negative rounding, tags",
+        "ok": false,
+        "detail": "exit 1: Traceback (most recent call last):\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 177, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 148, in main\n    \"}\".format(\n        ^^^^^^^\nKeyError: '\"id\"'\n"
+      },
+      {
+        "name": "invalid rows do not take part in duplicate resolution",
+        "ok": false,
+        "detail": "exit 1: Traceback (most recent call last):\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 177, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 148, in main\n    \"}\".format(\n        ^^^^^^^\nKeyError: '\"id\"'\n"
+      },
+      {
+        "name": "empty valid result",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "quoted commas in fields",
+        "ok": false,
+        "detail": "exit 1: Traceback (most recent call last):\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 177, in <module>\n    sys.exit(main(sys.argv))\n             ^^^^^^^^^^^^^^\n  File \"E:\\agent\\harness2-bench\\runs\\screening\\executions\\csv-normalizer-base-r1-1798260597\\workspace\\normalize.py\", line 148, in main\n    \"}\".format(\n        ^^^^^^^\nKeyError: '\"id\"'\n"
+      }
+    ],
+    "score": 0.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 62,
+    "tool_calls": 12
+  },
+  "score": 0.0,
+  "regraded": true
+}

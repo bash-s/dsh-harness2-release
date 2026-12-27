@@ -1,0 +1,151 @@
+{
+  "key": 17,
+  "family": "ifevalx",
+  "question": "Write a short introduction to a book about the ocean.",
+  "prompt": "Write a short introduction to a book about the ocean. In your response, the letter m should appear at least 60 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Do not include keywords ['art', 'great', 'idea', 'large'] in the response. The response must contain at least 5 placeholders represented by square brackets, such as [address]. In your response, the word jasmine should appear at least 6 times. Include keywords ['island', 'radish', 'towel', 'umbrella'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your response should contain at least 16 sentences. Answer with at least 250 words. At the end of your response, please explicitly add a postscript starting with P.S.",
+  "instruction_id_list": [
+    "keywords:letter_frequency",
+    "detectable_format:title",
+    "keywords:forbidden_words",
+    "detectable_content:number_placeholders",
+    "keywords:frequency",
+    "keywords:existence",
+    "change_case:english_lowercase",
+    "length_constraints:number_sentences",
+    "length_constraints:number_words",
+    "detectable_content:postscript"
+  ],
+  "kwargs": [
+    {
+      "letter": "m",
+      "let_frequency": 60,
+      "let_relation": "at least"
+    },
+    {},
+    {
+      "forbidden_words": [
+        "great",
+        "large",
+        "idea",
+        "art"
+      ]
+    },
+    {
+      "num_placeholders": 5
+    },
+    {
+      "keyword": "jasmine",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "umbrella",
+        "radish",
+        "island",
+        "towel"
+      ]
+    },
+    {},
+    {
+      "num_sentences": 16,
+      "relation": "at least"
+    },
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "postscript_marker": "P.S."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "m",
+        "let_frequency": 60,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter m should appear at least 60 times."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "great",
+          "large",
+          "idea",
+          "art"
+        ]
+      },
+      "text": "Do not include keywords ['art', 'great', 'idea', 'large'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "jasmine",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word jasmine should appear at least 6 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "umbrella",
+          "radish",
+          "island",
+          "towel"
+        ]
+      },
+      "text": "Include keywords ['island', 'radish', 'towel', 'umbrella'] in the response."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 16,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 16 sentences."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    }
+  ],
+  "task_id": "xtr-17",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

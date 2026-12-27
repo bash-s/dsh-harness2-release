@@ -1,0 +1,166 @@
+[
+  {
+    "name": "mixed duplicates/invalid/offset conversion",
+    "lines": [
+      "{\"id\": \"E-1\", \"team\": \" Platform \", \"kind\": \"bug\", \"at\": \"2026-01-02T23:30:00-05:00\", \"minutes\": 30.125, \"tags\": [\"Prod\", \" urgent \"]}",
+      "{\"id\": \"E-2\", \"team\": \"platform\", \"kind\": \"feat\", \"at\": \"2026-01-02T10:00:00Z\", \"minutes\": 12.5, \"tags\": [\"ui\"]}",
+      "{\"id\": \"E-3\", \"team\": \"platform\", \"kind\": \"wow\", \"at\": \"2026-01-03T01:00:00Z\", \"minutes\": 5}",
+      "{\"id\": \"E-1\", \"team\": \"platform\", \"kind\": \"chore\", \"at\": \"2026-01-01T00:00:00Z\", \"minutes\": 100, \"tags\": [\"old\"]}",
+      "{\"id\": \"E-4\", \"team\": \"OPS \", \"kind\": \"feat\", \"at\": \"2026-01-02T23:59:59-02:00\", \"minutes\": 7.005, \"tags\": [\"A\", \"a\", \" \"]}",
+      "{not json",
+      "{\"id\": \"E-5\", \"team\": \"ops\", \"kind\": \"bug\", \"at\": \"2026-01-03T02:00:00+01:00\", \"minutes\": 0, \"tags\": []}",
+      "{\"id\": \"E-6\", \"team\": \"ops\", \"kind\": \"chore\", \"at\": \"2026-01-03T01:00:00Z\", \"minutes\": 10}",
+      "",
+      "{\"id\": \"E-7\", \"team\": \"ops\", \"kind\": \"bug\", \"at\": \"2026-01-03T01:00:00Z\", \"minutes\": -1}",
+      "{\"id\": \"E-8\", \"team\": \"ops\", \"kind\": \"bug\", \"at\": \"not-a-time\", \"minutes\": 1}",
+      "{\"id\": \"E-9\", \"team\": \"ops\", \"kind\": \"feat\", \"at\": \"2026-01-03T01:00:00Z\", \"minutes\": true}",
+      "{\"id\": \"E-10\", \"team\": \"ops\", \"kind\": \" chore \", \"at\": \"2026-01-03T01:00:00Z\", \"minutes\": 2.345, \"tags\": [\"x\"]}",
+      "{\"id\": \"E-2\", \"team\": \"platform\", \"kind\": \"chore\", \"at\": \"2026-01-02T10:00:00Z\", \"minutes\": 5, \"tags\": [\"second\"]}",
+      "[1, 2]",
+      "null"
+    ],
+    "expected": {
+      "generated_by": "rollup-v1",
+      "teams": [
+        {
+          "team": "ops",
+          "events": 4,
+          "total_minutes": 19.35,
+          "kind_counts": {
+            "bug": 1,
+            "feat": 1,
+            "chore": 2
+          },
+          "latest_at": "2026-01-03T01:59:59Z",
+          "tags": [
+            "a",
+            "x"
+          ]
+        },
+        {
+          "team": "platform",
+          "events": 2,
+          "total_minutes": 105.0,
+          "kind_counts": {
+            "bug": 0,
+            "feat": 0,
+            "chore": 2
+          },
+          "latest_at": "2026-01-02T10:00:00Z",
+          "tags": [
+            "old",
+            "second"
+          ]
+        }
+      ],
+      "invalid_lines": 7,
+      "dropped_duplicates": 2
+    }
+  },
+  {
+    "name": "same instant tie across offsets",
+    "lines": [
+      "{\"id\": \"X-1\", \"team\": \"Data\", \"kind\": \"bug\", \"at\": \"2026-02-01T00:00:00Z\", \"minutes\": 1, \"tags\": [\"a\"]}",
+      "{\"id\": \"X-1\", \"team\": \"data\", \"kind\": \"feat\", \"at\": \"2026-02-01T01:00:00+01:00\", \"minutes\": 2, \"tags\": [\"b\"]}",
+      "{\"id\": \"X-2\", \"team\": \"DATA\", \"kind\": \" Chore \", \"at\": \"2026-01-31T23:00:00-02:00\", \"minutes\": 0.005, \"tags\": []}"
+    ],
+    "expected": {
+      "generated_by": "rollup-v1",
+      "teams": [
+        {
+          "team": "data",
+          "events": 2,
+          "total_minutes": 2.01,
+          "kind_counts": {
+            "bug": 0,
+            "feat": 1,
+            "chore": 1
+          },
+          "latest_at": "2026-02-01T01:00:00Z",
+          "tags": [
+            "b"
+          ]
+        }
+      ],
+      "invalid_lines": 0,
+      "dropped_duplicates": 1
+    }
+  },
+  {
+    "name": "round after summing exact minutes",
+    "lines": [
+      "{\"id\": \"R-1\", \"team\": \"Money\", \"kind\": \"feat\", \"at\": \"2026-03-01T00:00:00Z\", \"minutes\": 1.005, \"tags\": []}",
+      "{\"id\": \"R-2\", \"team\": \"money\", \"kind\": \"bug\", \"at\": \"2026-03-01T00:00:01Z\", \"minutes\": 1.005, \"tags\": []}",
+      "{\"id\": \"R-3\", \"team\": \"money\", \"kind\": \"feat\", \"at\": \"2026-03-01T00:00:02Z\", \"minutes\": 0.001, \"tags\": [\"z\"]}"
+    ],
+    "expected": {
+      "generated_by": "rollup-v1",
+      "teams": [
+        {
+          "team": "money",
+          "events": 3,
+          "total_minutes": 2.01,
+          "kind_counts": {
+            "bug": 1,
+            "feat": 2,
+            "chore": 0
+          },
+          "latest_at": "2026-03-01T00:00:02Z",
+          "tags": [
+            "z"
+          ]
+        }
+      ],
+      "invalid_lines": 0,
+      "dropped_duplicates": 0
+    }
+  },
+  {
+    "name": "all invalid except blanks",
+    "lines": [
+      "{",
+      "[]",
+      "{\"team\": \"x\", \"kind\": \"bug\", \"at\": \"2026-01-01T00:00:00Z\", \"minutes\": 1}",
+      "{\"id\": \"A-1\", \"kind\": \"bug\", \"at\": \"2026-01-01T00:00:00Z\", \"minutes\": 1}",
+      "{\"id\": \"A-2\", \"team\": \"x\", \"kind\": \"bug\", \"at\": \"2026-01-01T00:00:00Z\", \"minutes\": \"5\"}",
+      "{\"id\":\"A-3\",\"team\":\"x\",\"kind\":\"bug\",\"at\":\"2026-01-01T00:00:00Z\",\"minutes\": Infinity}",
+      "   "
+    ],
+    "expected": {
+      "generated_by": "rollup-v1",
+      "teams": [],
+      "invalid_lines": 6,
+      "dropped_duplicates": 0
+    }
+  },
+  {
+    "name": "tag union and sorted team",
+    "lines": [
+      "{\"id\": \"T-1\", \"team\": \"Team A\", \"kind\": \"bug\", \"at\": \"2026-04-01T00:00:00Z\", \"minutes\": 1, \"tags\": [\"Beta\", \"alpha\", \"ALPHA\", \" \"]}",
+      "{\"id\": \"T-2\", \"team\": \"team a\", \"kind\": \"feat\", \"at\": \"2026-04-01T01:00:00Z\", \"minutes\": 2, \"tags\": [\"gamma\", \"beta\"]}"
+    ],
+    "expected": {
+      "generated_by": "rollup-v1",
+      "teams": [
+        {
+          "team": "team a",
+          "events": 2,
+          "total_minutes": 3.0,
+          "kind_counts": {
+            "bug": 1,
+            "feat": 1,
+            "chore": 0
+          },
+          "latest_at": "2026-04-01T01:00:00Z",
+          "tags": [
+            "alpha",
+            "beta",
+            "gamma"
+          ]
+        }
+      ],
+      "invalid_lines": 0,
+      "dropped_duplicates": 0
+    }
+  }
+]

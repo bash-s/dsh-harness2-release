@@ -1,0 +1,1 @@
+Created `answer.md` with the requested three-paragraph essay and verified the formatting with the bundled checker.

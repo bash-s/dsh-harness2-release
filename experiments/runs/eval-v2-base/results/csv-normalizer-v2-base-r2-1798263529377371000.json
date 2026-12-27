@@ -1,0 +1,87 @@
+{
+  "task_id": "csv-normalizer",
+  "label": "v2-base-r2",
+  "harness_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-base\\base",
+  "run_id": "csv-normalizer-v2-base-r2-1798263529377371000",
+  "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-base\\executions\\csv-normalizer-v2-base-r2-1798263529377371000",
+  "wall_s": 39.1,
+  "grader": {
+    "passed": false,
+    "checks": 12,
+    "failed": [
+      "blank lines before the header",
+      "scientific notation score is a finite decimal",
+      "large finite decimal accepted without crashing"
+    ],
+    "details": [
+      {
+        "name": "normalize.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed invalid/duplicate/rounding",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "tie keeps later row",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "validation edges, tabs, negative rounding, tags",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "invalid rows do not take part in duplicate resolution",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "empty valid result",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "quoted commas in fields",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "blank lines before the header",
+        "ok": false,
+        "detail": "got {\"records\": [{\"id\": \"AB-040\", \"name\": \"Alice\", \"email\": \"alice@example.com\", \"score\": 1.0, \"tags\": \"x\"}], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+      },
+      {
+        "name": "comma-only record is invalid, not a blank line",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "scientific notation score is a finite decimal",
+        "ok": false,
+        "detail": "got {\"records\": [], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+      },
+      {
+        "name": "large finite decimal accepted without crashing",
+        "ok": false,
+        "detail": ""
+      }
+    ],
+    "score": 0.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 53,
+    "tool_calls": 9
+  }
+}

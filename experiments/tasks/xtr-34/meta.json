@@ -1,0 +1,145 @@
+{
+  "key": 34,
+  "family": "ifevalx",
+  "question": "Write a short travel guide for a coastal town.",
+  "prompt": "Write a short travel guide for a coastal town. In your entire response, refrain from the use of any commas. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Do not include keywords ['basically', 'big', 'hand', 'might'] in the response. Answer with at least 250 words. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word journey. In your response, words with all capital letters should appear less than 1 times. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 At the end of your response, please explicitly add a postscript starting with P.P.S Your response should contain at least 20 sentences. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "detectable_content:number_placeholders",
+    "keywords:forbidden_words",
+    "length_constraints:number_words",
+    "length_constraints:nth_paragraph_first_word",
+    "change_case:capital_word_frequency",
+    "detectable_format:number_bullet_lists",
+    "detectable_content:postscript",
+    "length_constraints:number_sentences",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_placeholders": 4
+    },
+    {
+      "forbidden_words": [
+        "big",
+        "might",
+        "hand",
+        "basically"
+      ]
+    },
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 2,
+      "first_word": "journey"
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "num_bullets": 7
+    },
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {
+      "num_sentences": 20,
+      "relation": "at least"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "big",
+          "might",
+          "hand",
+          "basically"
+        ]
+      },
+      "text": "Do not include keywords ['basically', 'big', 'hand', 'might'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 2,
+        "first_word": "journey"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word journey."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 20,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 20 sentences."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xtr-34",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

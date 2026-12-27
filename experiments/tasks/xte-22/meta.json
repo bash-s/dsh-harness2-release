@@ -1,0 +1,149 @@
+{
+  "key": 22,
+  "family": "ifevalx",
+  "question": "Write a short advertisement for a local bakery.",
+  "prompt": "Write a short advertisement for a local bakery. Do not include keywords ['better', 'everyone', 'great', 'science', 'should'] in the response. Answer with at least 300 words. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 The response must contain at least 3 placeholders represented by square brackets, such as [address]. Include keywords ['dolphin', 'lemon', 'otter', 'rocket'] in the response. Your response should contain at least 18 sentences. In your response, the letter v should appear at least 5 times. Finish your response with this exact phrase Any other questions?. No other words should follow this phrase.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "length_constraints:number_words",
+    "change_case:english_lowercase",
+    "detectable_format:title",
+    "detectable_format:number_bullet_lists",
+    "detectable_content:number_placeholders",
+    "keywords:existence",
+    "length_constraints:number_sentences",
+    "keywords:letter_frequency",
+    "startend:end_checker"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "science",
+        "should",
+        "everyone",
+        "great",
+        "better"
+      ]
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {},
+    {},
+    {
+      "num_bullets": 8
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "keywords": [
+        "otter",
+        "rocket",
+        "lemon",
+        "dolphin"
+      ]
+    },
+    {
+      "num_sentences": 18,
+      "relation": "at least"
+    },
+    {
+      "letter": "v",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {
+      "end_phrase": "Any other questions?"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "science",
+          "should",
+          "everyone",
+          "great",
+          "better"
+        ]
+      },
+      "text": "Do not include keywords ['better', 'everyone', 'great', 'science', 'should'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "otter",
+          "rocket",
+          "lemon",
+          "dolphin"
+        ]
+      },
+      "text": "Include keywords ['dolphin', 'lemon', 'otter', 'rocket'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 18,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 18 sentences."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 5 times."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Any other questions?"
+      },
+      "text": "Finish your response with this exact phrase Any other questions?. No other words should follow this phrase."
+    }
+  ],
+  "task_id": "xte-22",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

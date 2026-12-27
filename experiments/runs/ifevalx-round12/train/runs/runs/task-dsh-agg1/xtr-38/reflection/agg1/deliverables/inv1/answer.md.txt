@@ -1,0 +1,1 @@
+The response has been written to `answer.md` in the workspace root and verified against all constraints: the checker reports that all extracted checks passed, and the checker exited with code 0.

@@ -1,0 +1,11 @@
+{
+ "passed": true,
+ "failed": [],
+ "n_passed": 10,
+ "n_criteria": 10,
+ "notes": [],
+ "error": "",
+ "wall_s": 1.6,
+ "verifier": "grader.py",
+ "verifier_sha1": "3158e8a314aff59aef6b86e51d096d1f5f0eaf57"
+}

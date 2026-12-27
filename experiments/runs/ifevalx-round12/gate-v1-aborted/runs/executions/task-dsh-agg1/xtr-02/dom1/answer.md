@@ -1,0 +1,1 @@
+The response has been written to `answer.md` and verified against all constraints: all lowercase, no commas, no excluded keywords, 27 sentences, 363 words, 8 occurrences of "unicorn", 7 bracketed placeholders, the required title delimiters, and the exact closing phrase.

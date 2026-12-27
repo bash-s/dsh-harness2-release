@@ -1,0 +1,13 @@
+{
+ "passed": false,
+ "failed": [
+  "detectable_format:multiple_sections: Your response must have 4 sections. Mark the beginning of each section with Section X, such as: Section 1 [content of section 1] Section 2 [content of section 2]"
+ ],
+ "n_passed": 9,
+ "n_criteria": 10,
+ "notes": [],
+ "error": "",
+ "wall_s": 0.5,
+ "verifier": "grader.py",
+ "verifier_sha1": "51bfc35ebfbe73f6671107b02702ea790feb948c"
+}

@@ -1,0 +1,1 @@
+Done. The motivational message has been written to `answer.md` and verified against all requirements (6 paragraphs and 6 bullets; 5 bracketed placeholders; a double-angular-bracket title; no commas; no all-caps words; keywords glove/harbor/island included; paragraph 6 begins with "hope"; 463 words; 44 sentences; ends exactly with "Any other questions?").

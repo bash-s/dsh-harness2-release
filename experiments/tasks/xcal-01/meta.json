@@ -1,0 +1,46 @@
+{
+  "key": 1,
+  "family": "ifevalx",
+  "question": "Write a short blog post about the history of tea.",
+  "prompt": "Write a short blog post about the history of tea. Include keywords ['pencil', 'quilt'] in the response. Your response should contain at least 5 sentences.",
+  "instruction_id_list": [
+    "keywords:existence",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "keywords": [
+        "pencil",
+        "quilt"
+      ]
+    },
+    {
+      "num_sentences": 5,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "pencil",
+          "quilt"
+        ]
+      },
+      "text": "Include keywords ['pencil', 'quilt'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 5,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 5 sentences."
+    }
+  ],
+  "task_id": "xcal-01",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

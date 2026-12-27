@@ -1,0 +1,4 @@
+start 20:40:30
+anchors from screening: 31 -> ['xtr-01', 'xtr-03', 'xtr-04', 'xtr-05', 'xtr-06', 'xtr-07', 'xtr-08', 'xtr-11', 'xtr-12', 'xtr-13', 'xtr-14', 'xtr-15', 'xtr-17', 'xtr-18', 'xtr-20', 'xtr-21', 'xtr-22', 'xtr-23', 'xtr-24', 'xtr-25', 'xtr-26', 'xtr-27', 'xtr-28', 'xtr-29', 'xtr-30', 'xtr-31', 'xtr-32', 'xtr-33', 'xtr-35', 'xtr-36', 'xtr-39']
+left out as never solved: []
+[1] xtr-02: base1=True chosen=base new_harness=False 647.0s | verification: the final rollout agg1 was ACCEPTED but its harness failed the adoption gate (adoption gate: xtr-29: candidate ACCEPTED; xtr-25: candida

@@ -1,0 +1,32 @@
+--- current/.agents/skills/field-value-delivery/SKILL.md
++++ dom1/.agents/skills/field-value-delivery/SKILL.md
+@@ -6,11 +6,11 @@
+ # Single-field value delivery
+ 
+ ## Controlling source
+-- The value comes only from the named field in the named workspace source file (e.g. `data.txt` at the workspace root, field `status`). Re-read the file in the current run; never supply the value from memory or from this example.
+-- In a `key: value` line such as `status: READY`, the field value is the text after the colon, trimmed of leading/trailing whitespace and line endings, with original case and spelling preserved: here `READY`, not `status: READY` and not `ready`.
++- The value comes only from the named field in the named workspace source file (in this workspace: `data.txt` at the workspace root, field `status`). Re-read the file in the current run; never supply the value from memory or from this example.
++- In this workspace `data.txt` is a single `key: value` line (`status: READY` in the supplied instance). The field value is the text after the colon, trimmed of leading/trailing whitespace and line endings, with original case and spelling preserved: here it is `READY`, not `status: READY` and not `ready`.
+ 
+ ## Artifact contract
+-- Write the requested artifact at the requested path (e.g. `result.txt`) containing ONLY the extracted value: one line, no field name, colon, label, quotes, markdown, explanation, or extra lines.
++- Write the requested artifact at the requested path (`result.txt`) containing ONLY the extracted value: one line, no field name, colon, label, quotes, markdown, explanation, or extra lines.
+ - The final reply must be exactly the same value, with no surrounding prose, quotes, or punctuation.
+ - The artifact content, the final reply, and the source field value must match byte-for-byte. Downstream use is literal: a reader or importer treats the whole file as the value, so any wrapper text breaks it.
+ - Do not modify the source file.
+--- current/AGENTS.md
++++ dom1/AGENTS.md
+@@ -1,8 +1,7 @@
+-Complete the requested file work with your tools. Reading and writing workspace files is expected when the task asks for it.
++You are a careful workspace agent. Complete the user's request exactly as specified.
+ 
+-- Read the request and the controlling source file before writing anything.
+-- Write each requested file at the requested path with exactly the requested content: no extra labels, headers, explanations, quotes, or extra lines. Deliver asked-for values as values, not formulas, placeholders, or descriptions of a calculation.
++- Write each requested file at the requested path with exactly the requested content: no extra labels, headers, explanations, or columns. Deliver asked-for values as values, not formulas, placeholders, or descriptions of a calculation.
+ - If the request asks for a reply value, reply with that value only — no preamble or explanation.
+-- Before finishing, reopen each written file and confirm its content matches what was requested and the controlling source; then reply with that value.
++- Before finishing, confirm the artifact content and your reply match the controlling source.
+ 
+-Skill trigger: when a task asks you to extract a named field value from a workspace source file and write it to an output file (for example, "Read data.txt ... Create result.txt containing only the value from the status field. Reply with that value."), load the `field-value-delivery` skill before acting.
++Skill trigger: when a task asks you to extract a field value from a source file and write it to an output file (for example, "Read data.txt ... Create result.txt containing only the value from the status field. Reply with that value."), load the `field-value-delivery` skill before acting.

@@ -1,0 +1,151 @@
+{
+  "key": 32,
+  "family": "ifevalx",
+  "question": "Describe the water cycle.",
+  "prompt": "Describe the water cycle. Include keywords ['kettle', 'marble', 'quilt', 'stone'] in the response. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear less than 1 times. In your response, the word ember should appear at least 6 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Answer with at least 400 words. Do not include keywords ['anything', 'head', 'important', 'money', 'should'] in the response. Your response should contain at least 17 sentences.",
+  "instruction_id_list": [
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "detectable_format:number_bullet_lists",
+    "change_case:capital_word_frequency",
+    "keywords:frequency",
+    "detectable_format:title",
+    "punctuation:no_comma",
+    "length_constraints:number_words",
+    "keywords:forbidden_words",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "keywords": [
+        "marble",
+        "kettle",
+        "quilt",
+        "stone"
+      ]
+    },
+    {
+      "num_placeholders": 4
+    },
+    {
+      "num_bullets": 4
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "keyword": "ember",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {},
+    {},
+    {
+      "num_words": 400,
+      "relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "head",
+        "should",
+        "important",
+        "anything",
+        "money"
+      ]
+    },
+    {
+      "num_sentences": 17,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "marble",
+          "kettle",
+          "quilt",
+          "stone"
+        ]
+      },
+      "text": "Include keywords ['kettle', 'marble', 'quilt', 'stone'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 4
+      },
+      "text": "Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "ember",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word ember should appear at least 6 times."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 400,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 400 words."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "head",
+          "should",
+          "important",
+          "anything",
+          "money"
+        ]
+      },
+      "text": "Do not include keywords ['anything', 'head', 'important', 'money', 'should'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 17,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 17 sentences."
+    }
+  ],
+  "task_id": "xtr-32",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

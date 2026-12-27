@@ -1,0 +1,25 @@
+{
+  "task_id": "ifeval-3434",
+  "label": "old-base-ifeval-3434-q3-r1",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\old-base",
+  "run_id": "ifeval-3434-old-base-ifeval-3434-q3-r1-1798274755798421100",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\eval\\3434\\executions\\ifeval-3434-old-base-ifeval-3434-q3-r1-1798274755798421100",
+  "wall_s": 10.5,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true,
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 23,
+    "tool_calls": 3
+  }
+}

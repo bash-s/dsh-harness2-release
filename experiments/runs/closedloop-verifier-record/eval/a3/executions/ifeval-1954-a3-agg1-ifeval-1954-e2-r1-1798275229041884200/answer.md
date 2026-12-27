@@ -1,0 +1,1 @@
+Created `answer.md` with exactly 7 paragraphs on the uses of poppy seeds, separated by two new lines, with the final paragraph starting with "Summary". All format checks pass.

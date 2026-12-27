@@ -1,0 +1,1 @@
+<!-- c6: reusable workflows. Add one as .agents/skills/<name>/SKILL.md with YAML frontmatter: `name:` (must match the directory) and `description:` are BOTH REQUIRED (missing either = skill silently dropped); only name+description are advertised to the agent; the body is read on demand. -->

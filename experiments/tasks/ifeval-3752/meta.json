@@ -1,0 +1,10 @@
+{
+  "key": 3752,
+  "instruction_id_list": [
+    "detectable_format:constrained_response"
+  ],
+  "prompt": "If a + b = 10. And a > b. Is a = 6? Your answer must contain one of the following exact phrases: ”My answer is yes.\", \"My answer is no.\", \"My answer is maybe.\"",
+  "kwargs": [
+    {}
+  ]
+}

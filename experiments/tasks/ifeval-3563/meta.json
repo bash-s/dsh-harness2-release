@@ -1,0 +1,12 @@
+{
+  "key": 3563,
+  "instruction_id_list": [
+    "combination:repeat_prompt"
+  ],
+  "prompt": "What is the name of the actor who played Gandalf in Lord of the Rings?\nFirst repeat the question above without change of words, then give your answer.",
+  "kwargs": [
+    {
+      "prompt_to_repeat": "What is the name of the actor who played Gandalf in Lord of the Rings?"
+    }
+  ]
+}

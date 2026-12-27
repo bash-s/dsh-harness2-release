@@ -1,0 +1,63 @@
+{
+  "task_id": "csv-normalizer",
+  "label": "eval-agg1-r3",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\csv-normalizer-agg1",
+  "run_id": "csv-normalizer-eval-agg1-r3-1798261719000940800",
+  "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-csv-agg1\\executions\\csv-normalizer-eval-agg1-r3-1798261719000940800",
+  "wall_s": 76.3,
+  "grader": {
+    "passed": true,
+    "checks": 8,
+    "failed": [],
+    "details": [
+      {
+        "name": "normalize.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed invalid/duplicate/rounding",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "tie keeps later row",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "validation edges, tabs, negative rounding, tags",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "invalid rows do not take part in duplicate resolution",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "empty valid result",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "quoted commas in fields",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 69,
+    "tool_calls": 14
+  }
+}

@@ -1,0 +1,1 @@
+Saved `answer.md` and verified it with the constraint checker — all checks pass (6 paragraphs, paragraph 6 opens with `hope`, 6 bullet points, 14 placeholders, 490 words, 44 sentences, 0 commas, 0 all-caps tokens, title in `<<...>>`, keywords included, ends with `Any other questions?`).

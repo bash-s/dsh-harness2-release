@@ -1,0 +1,11 @@
+<<small birthday party plan>>
+
+Section 1
+Pick a simple theme and a short guest list for the celebration. Choose a date and a start time that fit the [preferred day] and send a friendly note to each guest with the [address] of the gathering. Keep the group small so the host can talk with everyone. Set a clear budget and decide how much to spend on food and decorations. One good plan also names a helper who can watch the door and greet visitors. Avoid scheduling conflicts by checking the calendar before the invitations go out. Choose a color scheme that feels warm and cheerful. Buy paper plates and a pack of napkin for the table and a sturdy spoon for each dessert. Write a short checklist so nothing is forgotten. Confirm the headcount two days before the party. Plan a simple activity such as a card game or a photo corner. Keep the mood relaxed and let the event stay small.
+
+Section 2
+Plan the menu around easy dishes that travel well. One small cake and a bowl of fruit are enough for a modest party. Use paper cups and a clean napkin beside each plate and place a spoon with the cake so guests can serve themselves. Prepare drinks in a large pitcher and keep water on the table. Ask a friend to bring a speaker for music at a low volume. Set a schedule for the afternoon with a welcome window and a cake time. Leave room for a short toast and a group photo. Keep the food simple and avoid dishes that need constant attention. Label any items that contain nuts so guests can choose safely. Arrange a small table for gifts and a tidy spot for coats. Store extra supplies in a basket so the host can restock quickly.
+
+***
+Section 3
+Think through logistics and a gentle clean up plan. Send a reminder with the [party date] and the [guest count] so the host can buy the right amount of supplies. Pack a small cleanup kit with a trash bag and a spare napkin and a few paper towels. Place a spoon and a paper plate in a take home bag for any child who needs a snack later. Set a firm end time so the host can tidy the room without rushing. After the party count the gifts and note who sent each one for thank you messages. Return borrowed dishes and fold the extra table covers. This calm plan makes a small birthday party feel warm and memorable. Have a great day ahead.

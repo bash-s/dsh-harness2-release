@@ -1,0 +1,147 @@
+{
+  "key": 2,
+  "family": "ifevalx",
+  "question": "Write a short introduction to a book about the ocean.",
+  "prompt": "Write a short introduction to a book about the ocean. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Include keywords ['forest', 'kettle', 'pencil', 'yogurt'] in the response. Do not include keywords ['example', 'fact', 'mind', 'still', 'was', 'wonderful'] in the response. In your entire response, refrain from the use of any commas. Your response should contain at least 20 sentences. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Answer with at least 300 words. Finish your response with this exact phrase Thanks for reading.. No other words should follow this phrase. In your response, the word unicorn should appear at least 6 times. The response must contain at least 5 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "detectable_format:title",
+    "keywords:existence",
+    "keywords:forbidden_words",
+    "punctuation:no_comma",
+    "length_constraints:number_sentences",
+    "change_case:english_lowercase",
+    "length_constraints:number_words",
+    "startend:end_checker",
+    "keywords:frequency",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {},
+    {
+      "keywords": [
+        "kettle",
+        "yogurt",
+        "pencil",
+        "forest"
+      ]
+    },
+    {
+      "forbidden_words": [
+        "fact",
+        "example",
+        "mind",
+        "wonderful",
+        "still",
+        "was"
+      ]
+    },
+    {},
+    {
+      "num_sentences": 20,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {
+      "end_phrase": "Thanks for reading."
+    },
+    {
+      "keyword": "unicorn",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 5
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "kettle",
+          "yogurt",
+          "pencil",
+          "forest"
+        ]
+      },
+      "text": "Include keywords ['forest', 'kettle', 'pencil', 'yogurt'] in the response."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "fact",
+          "example",
+          "mind",
+          "wonderful",
+          "still",
+          "was"
+        ]
+      },
+      "text": "Do not include keywords ['example', 'fact', 'mind', 'still', 'was', 'wonderful'] in the response."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 20,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 20 sentences."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Thanks for reading."
+      },
+      "text": "Finish your response with this exact phrase Thanks for reading.. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "unicorn",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word unicorn should appear at least 6 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xtr-02",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

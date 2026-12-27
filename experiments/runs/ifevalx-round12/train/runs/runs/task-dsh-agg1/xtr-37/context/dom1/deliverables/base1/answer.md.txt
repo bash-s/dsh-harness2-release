@@ -1,0 +1,1 @@
+Completed. The response has been written to `answer.md` and verified against all requirements.

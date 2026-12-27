@@ -1,0 +1,15 @@
+{
+  "key": 1580,
+  "instruction_id_list": [
+    "keywords:forbidden_words"
+  ],
+  "prompt": "Write a story for kids about how a person learns to ride a bike. Do not include 'can' and 'ride' in your response.",
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "can",
+        "ride"
+      ]
+    }
+  ]
+}

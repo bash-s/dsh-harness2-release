@@ -1,0 +1,1 @@
+Done. I wrote `answer.md` with seven paragraphs on the uses of poppy seeds, separated by two newlines, with the final paragraph starting with "Summary". The format checker passes all constraints.

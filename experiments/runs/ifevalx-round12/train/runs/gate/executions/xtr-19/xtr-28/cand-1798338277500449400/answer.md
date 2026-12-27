@@ -1,0 +1,1 @@
+Wrote the complete response to `answer.md` and verified it with the constraint checker: all checks pass (3 paragraphs and 3 sections, 405 words, 38 sentences, 15 occurrences of “parrot”, exactly 5 bullet points, 9 distinct placeholders, required title and opening word, zero uppercase-only tokens, and zero commas).

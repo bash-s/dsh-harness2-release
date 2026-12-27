@@ -1,0 +1,149 @@
+{
+  "key": 1,
+  "family": "ifevalx",
+  "question": "Write a short profile of an imaginary athlete.",
+  "prompt": "Write a short profile of an imaginary athlete. Do not include keywords ['about', 'better', 'everyone', 'wonderful', 'world'] in the response. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. Answer with at least 350 words. Your response should contain at least 14 sentences. In your entire response, refrain from the use of any commas. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Wrap your entire response with double quotation marks. Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] In your response, the word harbor should appear at least 4 times. Include keywords ['carpet', 'glove', 'sapphire'] in the response.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "startend:end_checker",
+    "length_constraints:number_words",
+    "length_constraints:number_sentences",
+    "punctuation:no_comma",
+    "detectable_content:number_placeholders",
+    "startend:quotation",
+    "detectable_format:multiple_sections",
+    "keywords:frequency",
+    "keywords:existence"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "better",
+        "world",
+        "everyone",
+        "wonderful",
+        "about"
+      ]
+    },
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {
+      "num_sentences": 14,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_placeholders": 3
+    },
+    {},
+    {
+      "section_spliter": "Section",
+      "num_sections": 3
+    },
+    {
+      "keyword": "harbor",
+      "frequency": 4,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "carpet",
+        "glove",
+        "sapphire"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "better",
+          "world",
+          "everyone",
+          "wonderful",
+          "about"
+        ]
+      },
+      "text": "Do not include keywords ['about', 'better', 'everyone', 'wonderful', 'world'] in the response."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 14,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 14 sentences."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 3
+      },
+      "text": "Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "harbor",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word harbor should appear at least 4 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "carpet",
+          "glove",
+          "sapphire"
+        ]
+      },
+      "text": "Include keywords ['carpet', 'glove', 'sapphire'] in the response."
+    }
+  ],
+  "task_id": "xte-01",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

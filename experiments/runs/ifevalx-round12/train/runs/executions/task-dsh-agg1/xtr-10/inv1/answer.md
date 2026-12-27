@@ -1,0 +1,1 @@
+Created `answer.md` with a 7-paragraph party-planning response wrapped in double quotation marks. All constraints verified by the bundled checker: 44 sentences, 6 highlights, 13 all-caps tokens, 22 lowercase v's, zero commas, zero "going", all four keywords included, paragraph 7 opening with "breeze", and the required closing phrase inside the quote wrapper.

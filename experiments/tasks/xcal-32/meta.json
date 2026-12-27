@@ -1,0 +1,47 @@
+{
+  "key": 32,
+  "family": "ifevalx",
+  "question": "Explain how a bicycle works to a ten-year-old.",
+  "prompt": "Explain how a bicycle works to a ten-year-old. In your entire response, refrain from the use of any commas. At the end of your response, please explicitly add a postscript starting with P.P.S Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "detectable_content:postscript",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {},
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xcal-32",
+  "split": "xcal",
+  "n_constraints": 3,
+  "seed": 100
+}

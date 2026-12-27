@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md` and verified it satisfies the constraints: exactly 7 paragraphs, separated by blank lines, with the final paragraph starting with the word "Summary".

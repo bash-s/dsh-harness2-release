@@ -1,0 +1,1 @@
+Created `answer.md` in the workspace root with the full response and verified it with the constrained-writing checker: all checks pass (4 sections, 7 paragraphs, paragraph 3 starting with "ribbon", exactly 4 bullets, no commas, quote-wrapped, P.S. postscript, 6 all-caps tokens, 5 placeholders, 503 words, 38 sentence segments).

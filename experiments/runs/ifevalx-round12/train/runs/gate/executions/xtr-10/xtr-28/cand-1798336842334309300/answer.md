@@ -1,0 +1,1 @@
+The task is complete and verified. `answer.md` contains the three-section fairy tale about a brave mouse, with all constraints passing the checker (459 words, 31 sentences, 11 mentions of parrot, 3 paragraphs, 5 bullet points, 8 distinct placeholders, 0 commas, 0 all-caps words, and the title in double angular brackets).

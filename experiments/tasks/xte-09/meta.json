@@ -1,0 +1,157 @@
+{
+  "key": 9,
+  "family": "ifevalx",
+  "question": "Explain how to build a birdhouse.",
+  "prompt": "Explain how to build a birdhouse. In your response, the word harbor should appear at least 5 times. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Include keywords ['island', 'kettle', 'marble', 'unicorn'] in the response. Wrap your entire response with double quotation marks. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word window. In your entire response, refrain from the use of any commas. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your response should contain at least 16 sentences. Do not include keywords ['everyone', 'eye', 'little', 'of', 'question', 'sometimes'] in the response. In your response, words with all capital letters should appear less than 1 times.",
+  "instruction_id_list": [
+    "keywords:frequency",
+    "detectable_content:number_placeholders",
+    "keywords:existence",
+    "startend:quotation",
+    "length_constraints:nth_paragraph_first_word",
+    "punctuation:no_comma",
+    "detectable_format:multiple_sections",
+    "length_constraints:number_sentences",
+    "keywords:forbidden_words",
+    "change_case:capital_word_frequency"
+  ],
+  "kwargs": [
+    {
+      "keyword": "harbor",
+      "frequency": 5,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "keywords": [
+        "kettle",
+        "unicorn",
+        "island",
+        "marble"
+      ]
+    },
+    {},
+    {
+      "num_paragraphs": 4,
+      "nth_paragraph": 4,
+      "first_word": "window"
+    },
+    {},
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    },
+    {
+      "num_sentences": 16,
+      "relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "little",
+        "everyone",
+        "question",
+        "sometimes",
+        "eye",
+        "of"
+      ]
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "harbor",
+        "frequency": 5,
+        "relation": "at least"
+      },
+      "text": "In your response, the word harbor should appear at least 5 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "kettle",
+          "unicorn",
+          "island",
+          "marble"
+        ]
+      },
+      "text": "Include keywords ['island', 'kettle', 'marble', 'unicorn'] in the response."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 4,
+        "nth_paragraph": 4,
+        "first_word": "window"
+      },
+      "text": "There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word window."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 16,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 16 sentences."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "little",
+          "everyone",
+          "question",
+          "sometimes",
+          "eye",
+          "of"
+        ]
+      },
+      "text": "Do not include keywords ['everyone', 'eye', 'little', 'of', 'question', 'sometimes'] in the response."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    }
+  ],
+  "task_id": "xte-09",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

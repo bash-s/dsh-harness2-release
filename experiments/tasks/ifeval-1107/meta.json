@@ -1,0 +1,12 @@
+{
+  "key": 1107,
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "combination:two_responses"
+  ],
+  "prompt": "Write two jokes about rockets. Do not contain commas in your response. Separate the two jokes with 6 asterisk symbols: ******.",
+  "kwargs": [
+    {},
+    {}
+  ]
+}

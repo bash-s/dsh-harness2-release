@@ -1,0 +1,9 @@
+{
+ "files": {
+  "result.txt": "READY\n"
+ },
+ "changed": [
+  "result.txt"
+ ],
+ "deleted": []
+}

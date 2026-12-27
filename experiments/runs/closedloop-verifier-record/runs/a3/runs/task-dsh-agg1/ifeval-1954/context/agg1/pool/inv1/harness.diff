@@ -1,0 +1,240 @@
+--- current/.agents/skills/format-check/SKILL.md
++++ inv1/.agents/skills/format-check/SKILL.md
+@@ -0,0 +1,62 @@
++---
++name: format-check
++description: Run before finishing when TASK.md constrains the response format (paragraph, sentence or word counts, required opening or first words, required or forbidden strings, exact casing, punctuation or paragraph separators). Re-opens the delivered file and mechanically verifies every explicit constraint with the bundled check_text_constraints.py helper.
++---
++
++# Format self-check
++
++Trigger: TASK.md contains any explicit constraint on the shape, length, wording or
++formatting of the written response, or names the file whose content is evaluated
++(for example "exactly 7 paragraphs", "the last paragraph must start with the word
++'Summary'", "Each paragraph should be separated by two new lines", "no commas",
++"at most 100 words"). Run this before replying or declaring the task done.
++
++A successful write call does not establish that the file satisfies the task. The
++file content is the deliverable; the chat confirmation is not.
++
++## Procedure
++
++1. Read TASK.md again. Turn every explicit constraint into one checklist item,
++   quoted verbatim, and note the exact output path TASK.md names (for this task
++   family: `answer.md` in the workspace root).
++2. Write the deliverable.
++3. Re-open the delivered file from disk and verify each checklist item
++   mechanically. Use the bundled helper for text constraints:
++
++   ```
++   python .agents/skills/format-check/scripts/check_text_constraints.py answer.md --paragraphs 7 --first-word 7=Summary
++   ```
++
++   The helper prints `PASS`/`FAIL` with the observed value for each check and
++   exits 1 if any check fails. It never modifies the file. Options:
++   `--paragraphs N`, `--separator blank|asterisks`, `--first-word N=WORD`
++   (1-based paragraph; repeatable), `--min-words N`, `--max-words N`,
++   `--contains TEXT` (repeatable), `--forbidden TEXT` (repeatable).
++   Pass only the constraints TASK.md actually states.
++4. For a constraint the helper has no flag for (exact casing, a required heading,
++   a specific number of sentences, JSON validity, etc.), check it with a short
++   Python one-liner on the file read from disk and print the observed value.
++5. If any check fails, fix the file and re-run the helper until every check
++   passes.
++
++## Close calls that decide whether the file passes
++
++- "starts with the word X", "the first word is X", "begins with X" means the
++  paragraph's first whitespace-delimited token must equal X exactly. Do not glue
++  punctuation to X: `Summary:` or `Summary.` makes the token `Summary:` and does
++  not start with the word `Summary`. Write `Summary` followed by a space and
++  then the rest of the sentence. Quotation marks in TASK.md around a required
++  word are delimiters, not characters to reproduce.
++- Satisfy all constraints at once. If the task also requires all lowercase, the
++  required word itself is lowercased (`summary ...`); if the task fixes the
++  word's casing (`Summary`), keep that casing. Apply the task's case, punctuation
++  and quoting rules to the required word itself rather than reproducing the
++  prompt's spelling at the cost of another constraint.
++- Follow the separator TASK.md names. "two new lines" means `\n\n` (exactly one
++  blank line) between paragraphs: no single-newline separators, no triple
++  newline, no blank line before the first paragraph, and at most one trailing
++  newline after the last paragraph.
++- Count paragraphs only after splitting on the named separator; a blank line at
++  the start or end is an extra empty paragraph.
++- When the task says the file content is evaluated, every format constraint
++  applies to the file, not to the chat reply.
+--- current/.agents/skills/format-check/scripts/check_text_constraints.py
++++ inv1/.agents/skills/format-check/scripts/check_text_constraints.py
+@@ -0,0 +1,166 @@
++#!/usr/bin/env python3
++"""Mechanically verify explicit text-format constraints on a delivered file.
++
++Usage:
++    python check_text_constraints.py FILE [options]
++
++Options:
++    --paragraphs N              require exactly N paragraphs
++    --separator blank|asterisks paragraph separator: blank = two newlines
++                                (\\n\\n), asterisks = *** (default: blank)
++    --first-word N=WORD         paragraph N (1-based) must start with WORD as
++                                its exact first whitespace-delimited token;
++                                repeatable
++    --min-words N               minimum whitespace-delimited word count
++    --max-words N               maximum whitespace-delimited word count
++    --contains TEXT             file must contain TEXT (case-sensitive,
++                                repeatable)
++    --forbidden TEXT            file must not contain TEXT (case-sensitive,
++                                repeatable)
++
++Output: one PASS/FAIL line per check with the observed value, then a summary.
++Exit status: 0 if every check passes, 1 if any check fails, 2 for bad arguments
++or an unreadable file. The file is only read, never modified.
++"""
++
++import argparse
++import sys
++
++
++def parse_first_word(spec):
++    if "=" not in spec:
++        raise ValueError(f"expected N=WORD, got {spec!r}")
++    n_text, word = spec.split("=", 1)
++    try:
++        n = int(n_text)
++    except ValueError:
++        raise ValueError(f"paragraph number is not an integer in {spec!r}")
++    if n < 1 or not word:
++        raise ValueError(f"expected N>=1 and a non-empty WORD in {spec!r}")
++    return n, word
++
++
++def main():
++    parser = argparse.ArgumentParser(
++        description="Check a delivered text file against explicit format constraints."
++    )
++    parser.add_argument("file", help="delivered file to read and check")
++    parser.add_argument("--paragraphs", type=int, default=None,
++                        help="required paragraph count")
++    parser.add_argument("--separator", choices=["blank", "asterisks"],
++                        default="blank",
++                        help="paragraph separator: blank = two newlines, "
++                             "asterisks = *** (default: blank)")
++    parser.add_argument("--first-word", action="append", default=[],
++                        metavar="N=WORD",
++                        help="paragraph N (1-based) must start with WORD as "
++                             "its exact first token; repeatable")
++    parser.add_argument("--min-words", type=int, default=None)
++    parser.add_argument("--max-words", type=int, default=None)
++    parser.add_argument("--contains", action="append", default=[],
++                        metavar="TEXT", help="required substring; repeatable")
++    parser.add_argument("--forbidden", action="append", default=[],
++                        metavar="TEXT", help="forbidden substring; repeatable")
++    args = parser.parse_args()
++
++    try:
++        specs = [parse_first_word(s) for s in args.first_word]
++    except ValueError as exc:
++        print(f"BAD ARGUMENT --first-word: {exc}", file=sys.stderr)
++        return 2
++
++    try:
++        with open(args.file, "r", encoding="utf-8-sig") as handle:
++            raw = handle.read()
++    except OSError as exc:
++        print(f"FAIL read file: {exc}")
++        return 1
++
++    text = raw.replace("\r\n", "\n").replace("\r", "\n")
++    results = []
++
++    def record(ok, name, detail):
++        results.append(ok)
++        print(("PASS " if ok else "FAIL ") + name + ": " + detail)
++
++    # Build the paragraph list according to the separator the task names.
++    if args.separator == "blank":
++        if text.startswith("\n"):
++            record(False, "paragraph structure",
++                   "file begins with a blank line; an empty first paragraph is counted")
++        trailing_newlines = len(text) - len(text.rstrip("\n"))
++        trimmed = text.rstrip("\n")
++        if trailing_newlines > 1:
++            record(False, "paragraph structure",
++                   f"file ends with {trailing_newlines} newlines; an extra blank "
++                   "line creates an empty trailing paragraph")
++        if "\n\n\n" in trimmed:
++            index = trimmed.find("\n\n\n")
++            record(False, "paragraph structure",
++                   f"more than two consecutive newlines near character {index}; "
++                   "separate paragraphs with exactly one blank line")
++        parts = trimmed.split("\n\n")
++    else:
++        trimmed = text.strip("\n")
++        if "****" in trimmed:
++            record(False, "paragraph structure",
++                   "found more than three consecutive asterisks")
++        parts = trimmed.split("***")
++
++    if args.paragraphs is not None:
++        empty = [i + 1 for i, part in enumerate(parts) if not part.strip()]
++        ok = len(parts) == args.paragraphs and not empty
++        detail = f"expected {args.paragraphs}; found {len(parts)}"
++        if empty:
++            detail += f"; empty paragraph block(s) at position(s) {empty}"
++        record(ok, "paragraph count", detail)
++
++    for n, word in specs:
++        if n > len(parts):
++            record(False, f"paragraph {n} first word",
++                   f"expected exact first token '{word}'; paragraph {n} does not "
++                   f"exist (found {len(parts)} paragraphs)")
++            continue
++        tokens = parts[n - 1].strip().split()
++        actual = tokens[0] if tokens else ""
++        ok = actual == word
++        detail = f"expected exact first token '{word}'; observed '{actual}'"
++        if not ok and actual.rstrip(".,;:!?\"'`()[]") == word:
++            detail += (f" (punctuation is attached to the required word; write "
++                       f"'{word}' followed by a space)")
++        record(ok, f"paragraph {n} first word", detail)
++
++    if args.min_words is not None or args.max_words is not None:
++        count = len(text.split())
++        if args.min_words is not None:
++            record(count >= args.min_words, "minimum word count",
++                   f"expected >= {args.min_words}; observed {count}")
++        if args.max_words is not None:
++            record(count <= args.max_words, "maximum word count",
++                   f"expected <= {args.max_words}; observed {count}")
++
++    for needle in args.contains:
++        count = text.count(needle)
++        record(count > 0, "required text",
++               f"expected text {needle!r}; observed {count} occurrence(s)")
++
++    for needle in args.forbidden:
++        count = text.count(needle)
++        record(count == 0, "forbidden text",
++               f"forbids text {needle!r}; observed {count} occurrence(s)")
++
++    if not results:
++        print("No constraints given; nothing checked.")
++        return 0
++
++    passed = sum(results)
++    total = len(results)
++    if passed == total:
++        print(f"ALL CHECKS PASSED ({passed}/{total})")
++        return 0
++    print(f"FAILED {total - passed} of {total} check(s)")
++    return 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1 +1,3 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
++
++Before finishing, re-open each delivered file and check it against every explicit constraint in TASK.md. If TASK.md constrains the response's format (paragraph/sentence/word counts, a required opening or first word, required or forbidden strings, exact casing or separators), run the `format-check` skill first.

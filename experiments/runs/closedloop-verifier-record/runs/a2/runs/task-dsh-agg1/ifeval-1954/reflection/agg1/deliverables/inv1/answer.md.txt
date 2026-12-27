@@ -1,0 +1,1 @@
+The checker passed. `answer.md` contains exactly 7 paragraphs separated by two newlines, with the final paragraph beginning with the bare word "Summary" — covering poppy seeds' culinary, oil, nutritional, traditional-medicine, and cultural uses.

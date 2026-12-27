@@ -1,0 +1,33 @@
+[1/4] csv-normalizer-eval-agg1-r1-1798261563678836100: PASS (73.0s; failed=[])
+[2/4] csv-normalizer-eval-agg1-r2-1798261637458279400: PASS (80.8s; failed=[])
+[3/4] csv-normalizer-eval-agg1-r3-1798261719000940800: PASS (76.3s; failed=[])
+[4/4] csv-normalizer-eval-agg1-r4-1798261796037162000: PASS (50.5s; failed=[])
+{
+  "task_id": "csv-normalizer",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\csv-normalizer-agg1",
+  "label": "eval-agg1",
+  "passed": 4,
+  "total": 4,
+  "runs": [
+    {
+      "run_id": "csv-normalizer-eval-agg1-r1-1798261563678836100",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "csv-normalizer-eval-agg1-r2-1798261637458279400",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "csv-normalizer-eval-agg1-r3-1798261719000940800",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "csv-normalizer-eval-agg1-r4-1798261796037162000",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

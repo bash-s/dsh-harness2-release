@@ -1,0 +1,1 @@
+Done. I wrote `answer.md` with exactly 7 paragraphs separated by two new lines, and the final paragraph starts with the bare word "Summary"; the format checker reports PASS on all constraints.

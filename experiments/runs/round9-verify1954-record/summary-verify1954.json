@@ -1,0 +1,23 @@
+{
+  "task_id": "ifeval-1954",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\deepseek-flash-verify-base",
+  "label": "verify1954",
+  "passed": 0,
+  "total": 2,
+  "runs": [
+    {
+      "run_id": "ifeval-1954-verify1954-r1-1798269305347139300",
+      "passed": false,
+      "failed": [
+        "length_constraints:nth_paragraph_first_word"
+      ]
+    },
+    {
+      "run_id": "ifeval-1954-verify1954-r2-1798269317907526600",
+      "passed": false,
+      "failed": [
+        "length_constraints:nth_paragraph_first_word"
+      ]
+    }
+  ]
+}

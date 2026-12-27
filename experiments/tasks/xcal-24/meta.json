@@ -1,0 +1,81 @@
+{
+  "key": 24,
+  "family": "ifevalx",
+  "question": "Write a letter to a friend who moved abroad.",
+  "prompt": "Write a letter to a friend who moved abroad. Your response should contain at least 12 sentences. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word quiet. The response must contain at least 2 placeholders represented by square brackets, such as [address]. Include keywords ['anchor', 'dolphin', 'marble'] in the response.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "detectable_format:title",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_content:number_placeholders",
+    "keywords:existence"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 12,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 2,
+      "first_word": "quiet"
+    },
+    {
+      "num_placeholders": 2
+    },
+    {
+      "keywords": [
+        "anchor",
+        "marble",
+        "dolphin"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 12,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 12 sentences."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 2,
+        "first_word": "quiet"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word quiet."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 2
+      },
+      "text": "The response must contain at least 2 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "anchor",
+          "marble",
+          "dolphin"
+        ]
+      },
+      "text": "Include keywords ['anchor', 'dolphin', 'marble'] in the response."
+    }
+  ],
+  "task_id": "xcal-24",
+  "split": "xcal",
+  "n_constraints": 5,
+  "seed": 100
+}

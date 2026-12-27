@@ -1,0 +1,40 @@
+{
+  "key": 31,
+  "family": "ifevalx",
+  "question": "Write a short blog post about the history of tea.",
+  "prompt": "Write a short blog post about the history of tea. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. Your response should contain at least 11 sentences.",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "num_sentences": 11,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 11,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 11 sentences."
+    }
+  ],
+  "task_id": "xcal-31",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

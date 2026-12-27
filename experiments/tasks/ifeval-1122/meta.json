@@ -1,0 +1,16 @@
+{
+  "key": 1122,
+  "instruction_id_list": [
+    "change_case:english_lowercase",
+    "keywords:letter_frequency"
+  ],
+  "prompt": "make a tweet for playboy's twitter account without using capital letters. Include at least 4 hashtags, starting with '#'",
+  "kwargs": [
+    {},
+    {
+      "let_relation": "at least",
+      "letter": "#",
+      "let_frequency": 4
+    }
+  ]
+}

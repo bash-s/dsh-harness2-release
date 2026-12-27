@@ -1,0 +1,58 @@
+{
+  "key": 8,
+  "family": "ifevalx",
+  "question": "Explain how rainbows form.",
+  "prompt": "Explain how rainbows form. In your entire response, refrain from the use of any commas. Answer with less than 250 words. Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*.",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "length_constraints:number_words",
+    "detectable_format:number_bullet_lists",
+    "detectable_format:number_highlighted_sections"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_words": 250,
+      "relation": "less than"
+    },
+    {
+      "num_bullets": 3
+    },
+    {
+      "num_highlights": 3
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "less than"
+      },
+      "text": "Answer with less than 250 words."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 3
+      },
+      "text": "Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 3
+      },
+      "text": "Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*."
+    }
+  ],
+  "task_id": "xcal-08",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

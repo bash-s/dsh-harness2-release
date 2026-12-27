@@ -1,0 +1,1 @@
+Created `answer.md` with the fairy tale and verified all constraints: 7 paragraphs separated by double newlines, exactly 5 bullet points, all lowercase, no commas, no “still”, 55 occurrences of “v”, 6 bracketed placeholders, 35 sentences, 396 words, all required keywords included, and paragraph 4 begins with “journey”.

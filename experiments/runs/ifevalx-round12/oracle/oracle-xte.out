@@ -1,0 +1,34 @@
+30 tasks to solve, 3 at a time, up to 3 attempts each
+PASS xte-01     attempt 1    33.2s 
+PASS xte-03     attempt 1    36.5s 
+PASS xte-02     attempt 1    58.5s 
+PASS xte-04     attempt 1    49.0s 
+PASS xte-05     attempt 1    46.8s 
+PASS xte-06     attempt 1    44.8s 
+PASS xte-07     attempt 1    44.8s 
+PASS xte-08     attempt 1    58.6s 
+PASS xte-10     attempt 1    48.2s 
+PASS xte-09     attempt 1    73.9s 
+PASS xte-11     attempt 1    41.2s 
+PASS xte-13     attempt 1    36.0s 
+PASS xte-12     attempt 1    38.9s 
+PASS xte-14     attempt 1    37.2s 
+PASS xte-16     attempt 1    42.0s 
+PASS xte-17     attempt 1    37.1s 
+PASS xte-15     attempt 1    47.9s 
+PASS xte-19     attempt 1    41.9s 
+PASS xte-18     attempt 1    49.0s 
+PASS xte-20     attempt 1    46.4s 
+PASS xte-23     attempt 1    37.7s 
+PASS xte-22     attempt 1    40.1s 
+PASS xte-21     attempt 1    53.3s 
+PASS xte-25     attempt 1    34.1s 
+PASS xte-24     attempt 1    48.6s 
+PASS xte-26     attempt 1    41.7s 
+PASS xte-27     attempt 1    43.1s 
+PASS xte-29     attempt 1    33.8s 
+PASS xte-28     attempt 1    48.0s 
+PASS xte-30     attempt 1    38.1s 
+
+solved 30 of 30; unsolved: []
+exit=0

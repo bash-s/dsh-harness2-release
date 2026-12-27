@@ -1,0 +1,92 @@
+{
+  "key": 40,
+  "family": "ifevalx",
+  "question": "Describe the process of making bread at home.",
+  "prompt": "Describe the process of making bread at home. Your response should contain at least 8 sentences. Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 The response must contain at least 3 placeholders represented by square brackets, such as [address]. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word story. In your response, the word paper should appear at least 4 times. Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "detectable_format:number_bullet_lists",
+    "detectable_content:number_placeholders",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:frequency",
+    "detectable_format:number_highlighted_sections"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 8,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 3
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 3,
+      "first_word": "story"
+    },
+    {
+      "keyword": "paper",
+      "frequency": 4,
+      "relation": "at least"
+    },
+    {
+      "num_highlights": 3
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 8,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 8 sentences."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 3
+      },
+      "text": "Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 3,
+        "first_word": "story"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word story."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "paper",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word paper should appear at least 4 times."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 3
+      },
+      "text": "Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*."
+    }
+  ],
+  "task_id": "xcal-40",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

@@ -1,0 +1,1 @@
+Done — `answer.md` contains the fake news article with exactly six paragraphs separated by double line breaks, and the second paragraph begins with "President".

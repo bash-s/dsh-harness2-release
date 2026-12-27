@@ -1,0 +1,66 @@
+{
+  "key": 18,
+  "family": "ifevalx",
+  "question": "Describe a memorable trip to the mountains.",
+  "prompt": "Describe a memorable trip to the mountains. Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*. Wrap your entire response with double quotation marks. Include keywords ['hammer', 'mustard', 'rocket'] in the response. Your response should contain at least 10 sentences.",
+  "instruction_id_list": [
+    "detectable_format:number_highlighted_sections",
+    "startend:quotation",
+    "keywords:existence",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "num_highlights": 3
+    },
+    {},
+    {
+      "keywords": [
+        "mustard",
+        "rocket",
+        "hammer"
+      ]
+    },
+    {
+      "num_sentences": 10,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 3
+      },
+      "text": "Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "mustard",
+          "rocket",
+          "hammer"
+        ]
+      },
+      "text": "Include keywords ['hammer', 'mustard', 'rocket'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 10,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 10 sentences."
+    }
+  ],
+  "task_id": "xcal-18",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

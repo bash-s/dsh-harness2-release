@@ -1,0 +1,1 @@
+Task complete. `answer.md` was written and verified with the constrained-writing checker: all checks passed (no commas, 2 sections, 3 paragraphs, paragraph 1 starts with `breeze`, 31 sentences, 5 bullet points, 5+ placeholders, 0 all-caps words, `v` appears 28 times, banned keywords absent, and a postscript starting with `P.S.`).

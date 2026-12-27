@@ -1,0 +1,149 @@
+{
+  "key": 40,
+  "family": "ifevalx",
+  "question": "Describe a typical day in the life of a baker.",
+  "prompt": "Describe a typical day in the life of a baker. Do not include keywords ['could', 'kind', 'might', 'usually'] in the response. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Wrap your entire response with double quotation marks. Answer with at least 250 words. At the end of your response, please explicitly add a postscript starting with P.P.S In your entire response, refrain from the use of any commas. Your response should contain at least 18 sentences. Include keywords ['nectar', 'paper', 'parrot'] in the response. In your response, words with all capital letters should appear less than 1 times. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word jasper.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "detectable_format:multiple_sections",
+    "startend:quotation",
+    "length_constraints:number_words",
+    "detectable_content:postscript",
+    "punctuation:no_comma",
+    "length_constraints:number_sentences",
+    "keywords:existence",
+    "change_case:capital_word_frequency",
+    "length_constraints:nth_paragraph_first_word"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "kind",
+        "usually",
+        "could",
+        "might"
+      ]
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    },
+    {},
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {},
+    {
+      "num_sentences": 18,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "paper",
+        "nectar",
+        "parrot"
+      ]
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 3,
+      "first_word": "jasper"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "kind",
+          "usually",
+          "could",
+          "might"
+        ]
+      },
+      "text": "Do not include keywords ['could', 'kind', 'might', 'usually'] in the response."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 18,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 18 sentences."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "paper",
+          "nectar",
+          "parrot"
+        ]
+      },
+      "text": "Include keywords ['nectar', 'paper', 'parrot'] in the response."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 3,
+        "first_word": "jasper"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word jasper."
+    }
+  ],
+  "task_id": "xtr-40",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

@@ -1,0 +1,12 @@
+{
+  "key": 1246,
+  "instruction_id_list": [
+    "detectable_content:postscript"
+  ],
+  "prompt": "Write me a template for a product description in the form of a poem and end it with a post script starting with P.P.S",
+  "kwargs": [
+    {
+      "postscript_marker": "P.P.S"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "task_id": "xtr-40",
+  "domain": "ifevalx-train",
+  "k": 1,
+  "seed": null,
+  "status": "ok",
+  "inputs": "9a4a000df7ff02e0",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "task-dsh-agg1/xtr-40/base1",
+      "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2x-20261226\\train\\runs\\executions\\task-dsh-agg1\\xtr-40\\base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "xtr-40",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Change 1 \u2014 context/harness/AGENTS.md: added an always-on trigger naming the `constrained-writing` skill and its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`), made every FAIL line a blocking fix-and-rerun, and added the clash rule that a required postscript prefix under an all-caps limit stays literal but is glued to a lowercase-containing first word (`P.P.S.This ...` / `P.P.S.book ...`, never standalone `P.P.S` or `P.P.S. This`). Motivation: base1 noted the all-caps/postscript collision in its thinking (base1.md:33, 66), its first ad-hoc check printed `allcaps tokens (regex \\b[A-Z]+\\b): [A A A A A A P P S]` (base1.md:124), its later check with a length>1 heuristic printed `allcaps words len>1: []` (base1.md:169), it concluded the standalone `P.P.S.` was safe, shipped `... P.P.S. The baker sets an alarm ...` in the last paragraph (base1.md:196, deliverables/base1/workspace__answer.md:11), and the verifier REJECTED it on `change_case:capital_word_frequency` (base1.md:1-2) \u2014 the only failed check.\n\nChange 2 \u2014 new context/harness/.agents/skills/constrained-writing/SKILL.md: on-demand procedure with a constraint-to-mechanical-test ledger, the exact all-caps test (whitespace token `isupper()` True; standalone `P.P.S`/`P.P.S.`, sentence-initial `A`/`I`, acronyms and uppercase bracket labels all count; multi-letter `[A-Z]{2,}` and length>1 heuristics miss `P.P.S.`, the exact trap base1 fell into at base1.md:169), the glue resolution, the artifact contract, and workspace-verified facts for this task: TASK.md's baker task, 6 `\\n\\n`-separated paragraphs with paragraph 3's first token `jasper`, 2 section markers, double-quote wrapper, >=250 words / >=18 sentences, no commas, required `nectar`/`paper`/`parrot`, banned `could`/`kind`/`might`/`usually` (whole word and substring), zero `isupper()` tokens, deliverable `answer.md`; it also records base1's verified 6-block layout (`\"Section 1`, prose, `jasper` block 3, `Section 2` block 4, prose, prose ending with the glued postscript plus closing quote) so the quote, section, paragraph-count and paragraph-3 rules all hold at once.\n\nChange 3 \u2014 new context/harness/.agents/skills/constrained-writing/scripts/check_constraints.py: deterministic checker that parses TASK.md's constraints (min words/sentences, sections, literal `\\n\\n` paragraph count, nth-paragraph first word, postscript prefix, `capital_word_frequency`, no commas, include/exclude keywords, quote wrapper, answer filename, plus the rest of the family) and prints one PASS/FAIL line per rule, exiting 0 only when all pass. Its all-caps check counts whitespace tokens whose `isupper()` is True and its FAIL detail names the glue fix. Mechanically verified on copies of this workspace's task and artifacts: on base1's delivered response it reports exactly the `capital_word_frequency` failure with offending token `['P.P.S.']` (plus the filename mismatch only because the test copy was renamed) and exits 1; on the same response with `P.P.S.` glued to `P.P.S.The` it reports every check PASS with exit 0; on a mutated copy it additionally catches sentence-initial `A`, a comma, a banned-keyword hit and a missing required keyword. `scripts/README.md` and `.agents/skills/README.md` were left untouched.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "- `context/harness/AGENTS.md`: added the `constrained-writing` trigger that names the skill and its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`), makes every FAIL a blocking fix-and-rerun, adds the satisfy-all-constraints rule with the glued postscript form (`P.P.S.Tomorrow ...`, never standalone `P.P.S.` / `P.P.S. This` / `P.P.S.A`), and sharpens the paragraph-opening rule to the exact first token of its `\\n\\n` block. Motivated by `context/rollouts/base1.md`: the run noticed that `P.P.S` was all-caps and assumed the checker treated it as fine (line 33), its hand-rolled regex check found `[A A A A A A P P S]` (line 124), its later check used a `len>1` heuristic and reported `allcaps words len>1: []` (lines 169-177), its final check reported `allcaps(len>1): 0` (line 214), and it shipped `... P.P.S. The baker ...` (trajectory lines 186-219); the verifier rejected the delivered file on `change_case:capital_word_frequency` (base1.md:1-2).\n- `context/harness/.agents/skills/constrained-writing/SKILL.md`: new on-demand skill turning each constraint into a mechanical test; it states the exact all-caps test (`token.isupper()` on whitespace tokens, `less than 1` means zero, a `[A-Z]{2,}` regex misses `P.P.S.` and sentence-initial `A`), the clash resolution (glue the first postscript word to the required prefix with no space and a lowercase letter, keeping it in the last paragraph), the artifact contract, and the workspace facts verified here (baker task: 6 `\\n\\n` blocks with paragraph 3 opening on the exact token `jasper`; 2 section markers; quote wrapper with the opening quote allowed directly before `\"Section 1`; zero commas; zero `could`/`kind`/`might`/`usually` as whole words and substrings; `nectar`/`paper`/`parrot` present; at least 250 words and 18 sentences; postscript starting `P.P.S.` at the end). Motivated by base1 delivering an answer that passed every other constraint and failed only the standalone `P.P.S.` token (base1.md:1-2, 104-127, 149-177, 201-218).\n- `context/harness/.agents/skills/constrained-writing/scripts/check_constraints.py`: new deterministic checker that parses TASK.md, prints one PASS/FAIL line per extracted rule, and exits nonzero on any failure. It counts all-caps as whitespace tokens where `w.isupper()` is True and names the glue fix, accepts the opening quote before `Section 1`, checks literal `\\n\\n` paragraph blocks and paragraph 3's first token, section markers, comma count, banned keywords as whole word plus substring, included keywords, quote wrapper, and requires the postscript in the last block. Motivated by base1's hand-rolled check printing raw counts as neutral data while shipping the violating artifact (base1.md:104-127, 149-177, 205-219). Replaying the checker on the base1 answer fails only `capital_word_frequency` with `['P.P.S.']`; replaying it on the glued version passes every extracted check.",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "revised -> context/harness/AGENTS.md -> merged the inv1 and dom1 always-on text (broad constraint-family trigger naming `constrained-writing` and its bundled checker, blocking FAIL rule, satisfy-all-constraints clash rule with the glued postscript prefix `P.P.S.This ...`/`P.P.S.book ...` and the anti-single-capital `P.P.S.A` clause, sharpened `\\n\\n`-block opening-word rule). Evidence: base1 REJECTED only on `change_case:capital_word_frequency` after printing `allcaps tokens (regex \\b[A-Z]+\\b): [A A A A A A P P S]` (base1.md:124), re-checking with a length>1 heuristic and getting `allcaps words len>1: []` (base1.md:169), then shipping `... P.P.S. The baker ...` (base1.md:196); both candidates were ACCEPTED (inv1.md:1, dom1.md:1) after drafting with the glued postscript and running the checker. No rollout with this edit produced nothing: inv1 and dom1 both delivered accepted `answer.md` files.\nrevised -> context/harness/.agents/skills/constrained-writing/SKILL.md -> merged inv1's broader on-demand procedure (bullets, placeholders, letter/word frequency, title brackets, closing-phrase clash rule, PowerShell fallback) with dom1's explicit 6-block layout skeleton and quote-wrapper/no-comma/verified-facts wording. Evidence: both accepted runs loaded the skill before drafting and restated its all-caps = `token.isupper()` test and the glued-postscript resolution in their plans (inv1.md:69, 93-120; dom1.md:79-88, 322-356); base1 had no skill, hand-rolled its own check, and its `allcaps words len>1` heuristic missed the standalone `P.P.S.` token (base1.md:169, 214), which is the exact trap the skill's counting rules and layout block name.\nrevised -> context/harness/.agents/skills/constrained-writing/scripts/check_constraints.py -> merged the inv1 checker body with dom1's last-`\\n\\n`-block-scoped postscript check and last-block detail (the inv1 form searched the whole file), keeping the inv1-strict docstring note on the glued lowercase word. Evidence: dom1's first checker run printed `FAIL capital_word_frequency: 2 whitespace token(s) ... ['A', 'A']` with exit 1 and the run edited `A neighbor`/`A delivery` to `One ...` and re-ran to all PASS exit 0 (dom1.md:391, 405-448); inv1's single run was all PASS (inv1.md:145-182). Replaying the composed checker on this workspace's TASK.md gives exactly FAIL `capital_word_frequency: ['P.P.S.']` (plus a rename-only filename line) exit 1 on base1's delivered answer and all PASS exit 0 on both accepted answers (base1.md:1-2, inv1 produced.md, dom1 produced.md).\nkept -> context/harness/.agents/skills/README.md and context/harness/scripts/README.md -> unchanged; neither candidate touched them in this round and no rollout (base1, inv1, dom1) read or referenced either file, so no evidence supports editing them.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "xtr-40",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 3,
+        "expected_P": 3,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "xtr-40",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "task-dsh-agg1/xtr-40/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28: candidate ACCEPTED",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {
+        "cue": "A writing task puts a global style limit on the whole response and also requires a literal string that itself trips that limit (a postscript prefix under an all-caps cap, a closing phrase under an all-lowercase rule), and the agent is expected to verify its own delivered file before finishing.",
+        "lesson": "In the always-on AGENTS.md trigger and the constrained-writing skill plus its bundled checker, resolve any literal-versus-global-style clash by transforming the required literal rather than exempting it (keep it present, apply the task's own style rule to it, e.g. glue a required postscript prefix to a lowercase-containing first word), and encode each constraint in the checker with the exact predicate the task states (all-caps = whitespace token `isupper()`), never a multi-letter regex or length heuristic, with every FAIL blocking the final answer until the file is fixed and the checker exits 0.",
+        "evidence": "The edit rows for AGENTS.md, .agents/skills/constrained-writing/SKILL.md and .agents/skills/constrained-writing/scripts/check_constraints.py. Execution contrast: base1, with none of the three, printed `allcaps words len>1: []` (base1.md:169, 214) and shipped `... P.P.S. The baker ...` (base1.md:196), and was REJECTED on `capital_word_frequency` (base1.md:1-2); all three candidate rollouts carrying the package loaded the skill on their first action (inv1.md:19, dom1.md:19, agg1.md:19), drafted the glued postscript before the checker ran (inv1.md:63-119, dom1.md:81-83, agg1.md:68-126) and were ACCEPTED, and dom1's checker named the two residual `A` tokens and drove the fix to exit 0 (dom1.md:391, 405-448). All three edit rows are confounded because every candidate added the trigger, skill and checker together and there is one rollout per candidate, so the lesson is narrowed to this package-level operation that the record does show.",
+        "confidence": "medium \u2014 the rejected-versus-accepted contrast is repeated across three candidate rollouts and the failure mechanism is explicit in base1's own trajectory, but no rollout isolates the skill rule, the all-caps predicate in the checker, or the always-on trigger from one another, and dom1 had already noticed its `A` tokens before the checker printed the FAIL.",
+        "edits": "component: AGENTS.md\ncandidates: inv1, dom1, agg1\nchange: Replaced the two-paragraph base (generic \"verify before final answer\" plus the paragraph-opening punctuation rule) with four paragraphs: an always-on trigger that names the constrained-writing skill and the exact checker command `python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`, requires reading the skill before drafting, and makes every FAIL line a blocking fix-and-rerun until exit 0; a satisfy-all-constraints-at-once clause that resolves the required-postscript-vs-all-caps clash by gluing the required prefix to its first word with no space and a lowercase-containing word (`P.P.S.This ...` / `P.P.S.book ...`, never standalone `P.P.S`/`P.P.S.`, never `P.P.S. This`, never `P.P.S.A`); a verification paragraph pointing at the bundled checker; and a paragraph-opening rule. Forms tried: inv1 kept the base's one-sentence paragraph-opening rule and worded the glue rule as \"glued to the postscript's first word\" naming only a standalone `P.P.S`; dom1 and agg1 extended the paragraph rule to the first whitespace token of its `\\n\\n` block plus \"keep the stated number of `\\n\\n` blocks\"; dom1 used `P.P.S.Tomorrow` as the glue example while agg1 kept `P.P.S.This`.\nobserved: base1 had no trigger and never loaded a skill or a checker; it self-verified with hand-written PowerShell and shipped `... P.P.S. The baker ...` (base1.md:196; deliverables/base1/workspace__answer.md), which the verifier REJECTED on `change_case:capital_word_frequency` (base1.md:1-2). All three candidate harnesses carry this trigger, and all three runs invoked `skill(constrained-writing)` immediately after reading TASK.md (inv1.md:18-19, dom1.md:18-19, agg1.md:18-19) and ran the bundled checker before replying (inv1.md:144, dom1.md:365/410, agg1.md:168); all three artifacts were ACCEPTED. The inv1-versus-dom1/agg1 difference in the paragraph-opening clause produced no observable difference: every run used the 6-block layout with `jasper` as block 3's first token. The trigger's contribution is not separable from the skill body and checker that every candidate added at the same time.\nverdict: confounded\n\ncomponent: .agents/skills/constrained-writing/SKILL.md\ncandidates: inv1, dom1, agg1\nchange: New on-demand skill turning each constraint family into a mechanical test: a constraint ledger, counting rules fixing word/paragraph/section/postscript/quote-wrapper semantics, the exact all-caps predicate (`token.isupper()` on whitespace tokens; standalone `P.P.S`, `P.P.S.`, `P.S.`, sentence-initial `A`/`I`, acronyms and uppercase bracket labels all count; explicitly not `[A-Z]{2,}` or a \"length > 1\" heuristic), a clash-resolution section stating that all constraints must hold and that a required literal is transformed (glued postscript prefix) rather than exempted, an artifact contract, the workspace's verified facts with a verified 6-block layout, and a verify-before-replying procedure. Forms tried: inv1 omits the \"exactly N `\\n\\n` blocks\" bullet and the letter/word-frequency, title, bullet and placeholder rules, and its layout paragraph is looser; dom1 trims the family list and description and adds a recap of the observed base failure (`... P.P.S. The baker ...`) with the `P.P.S.Tomorrow` example; agg1 keeps the union of both (identical to context/harness).\nobserved: Every run that had the skill restated the exact predicate and the glue resolution in its plan before any checker execution and drafted the postscript glued: inv1.md:63-119 (`... P.P.S.This baker sets ...`), agg1.md:68-126 (`P.P.S.This baker sets her alarm ...`), dom1.md:81-83 and 352-354 (`... P.P.S.The smell ...`), all accepted. base1, with the base harness and no skill, deliberated the identical collision (base1.md:33, 66), decided `P.P.S` was safe because a \"length>1\" or regex heuristic misses it, and shipped the standalone token (base1.md:196), rejected. The skill's explicit warning against sentence-initial `A` (dom1.md:57) did not stop dom1 from drafting two `A ...` sentences (dom1.md:358); the bundled checker flagged them (dom1.md:391) and the run rewrote them to `One ...` (dom1.md:405-408). The families trimmed out of inv1/dom1 (bullets, placeholders, title, letter/word frequency, closing phrase) were never exercised by this task, so their presence or absence made no observable difference.\nverdict: confounded\n\ncomponent: .agents/skills/constrained-writing/scripts/check_constraints.py\ncandidates: inv1, dom1, agg1\nchange: New deterministic checker parsing TASK.md and printing one PASS/FAIL line per extracted rule with exit 0 only when all pass: checks answer filename, word count, sentence segments, section marker lines (a leading opening quote `\"Section 1` allowed), literal `\\n\\n` block count and CR characters, block-N first token, all-caps as whitespace tokens where `w.isupper()` is True (FAIL detail names the offending tokens and gives the glue fix), letter/word frequency, bullet count, postscript prefix, lowercase, commas, title brackets, include keywords, exclude keywords as whole word AND case-insensitive substring, markdown highlights, quote wrapper and required closing phrase. Forms tried: inv1's postscript check searches the prefix anywhere in the whole stripped text after a sentence end and its docstring omits the \"Postscript rule\" paragraph; dom1/agg1 scope the postscript check to the last `\\n\\n` block; dom1's docstring drops the \"length > 1 heuristic\" phrase; the checking logic of dom1 and agg1 is otherwise the same.\nobserved: inv1.md:145-182 and agg1.md:168-206 each show one checker run printing all PASS and exit 0. dom1.md:366-404 shows the checker print `FAIL capital_word_frequency: 2 whitespace token(s) with word.isupper() True: ['A', 'A']` with exit 1 and the exact offending tokens, after which dom1.md:405-448 shows the two sentences edited to `One ...` and the re-run all PASS exit 0. base1 had no checker: its hand-written PowerShell first printed `allcaps tokens (regex \\b[A-Z]+\\b): [A A A A A A P P S]` (base1.md:124), then used `allcaps words len>1: []` (base1.md:169, 214) and concluded zero all-caps words while the shipped file still contained the standalone `P.P.S.` token (base1.md:196); rejected on that check (base1.md:1-2). The inv1 whole-text versus dom1/agg1 last-block scoping of the postscript check never diverged (all postscripts sit in block 6); the checker's independent contribution is not isolated because dom1.md:364 already names the two `A` tokens in the agent's thinking before the checker runs.\nverdict: confounded\n\ncomponent: .agents/skills/README.md\ncandidates: inv1, dom1, agg1\nchange: Unchanged one-line framework placeholder comment (`<!-- c6: reusable workflows ... -->`); byte-identical in all three candidate harnesses and not edited by any candidate (absent from base_harness).\nobserved: No rollout read or referenced it.\nverdict: no observed effect\n\ncomponent: scripts/README.md\ncandidates: inv1, dom1, agg1\nchange: Unchanged one-line placeholder comment (`<!-- c7: deterministic helpers ... -->`); byte-identical in all three candidate harnesses and not edited by any candidate (absent from base_harness).\nobserved: No rollout read or referenced it; the checker lives under .agents/skills/constrained-writing/scripts/, not scripts/.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-12-27T03:15:48.438602+00:00",
+      "chosen_run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2x-20261226\\train\\runs\\executions\\task-dsh-agg1\\xtr-40\\agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "94cc1330bf7bc501"
+    }
+  },
+  "errors": []
+}

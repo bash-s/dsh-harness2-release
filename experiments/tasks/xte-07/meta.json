@@ -1,0 +1,147 @@
+{
+  "key": 7,
+  "family": "ifevalx",
+  "question": "Write a short advertisement for a local bakery.",
+  "prompt": "Write a short advertisement for a local bakery. Do not include keywords ['always', 'beautiful', 'best', 'idea', 'large'] in the response. In your response, the letter v should appear at least 5 times. In your entire response, refrain from the use of any commas. Finish your response with this exact phrase Is there anything else I can help with?. No other words should follow this phrase. In your response, words with all capital letters should appear less than 1 times. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] The response must contain at least 3 placeholders represented by square brackets, such as [address]. Wrap your entire response with double quotation marks. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Include keywords ['cloud', 'island', 'quilt'] in the response.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "keywords:letter_frequency",
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "change_case:capital_word_frequency",
+    "detectable_format:multiple_sections",
+    "detectable_content:number_placeholders",
+    "startend:quotation",
+    "length_constraints:number_paragraphs",
+    "keywords:existence"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "always",
+        "large",
+        "beautiful",
+        "best",
+        "idea"
+      ]
+    },
+    {
+      "letter": "v",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {},
+    {
+      "end_phrase": "Is there anything else I can help with?"
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    },
+    {
+      "num_placeholders": 3
+    },
+    {},
+    {
+      "num_paragraphs": 2
+    },
+    {
+      "keywords": [
+        "cloud",
+        "island",
+        "quilt"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "always",
+          "large",
+          "beautiful",
+          "best",
+          "idea"
+        ]
+      },
+      "text": "Do not include keywords ['always', 'beautiful', 'best', 'idea', 'large'] in the response."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 5 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Is there anything else I can help with?"
+      },
+      "text": "Finish your response with this exact phrase Is there anything else I can help with?. No other words should follow this phrase."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "cloud",
+          "island",
+          "quilt"
+        ]
+      },
+      "text": "Include keywords ['cloud', 'island', 'quilt'] in the response."
+    }
+  ],
+  "task_id": "xte-07",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

@@ -1,0 +1,16 @@
+{
+  "key": 2811,
+  "instruction_id_list": [
+    "keywords:forbidden_words"
+  ],
+  "prompt": "Can you write a rap that doesn't include the keywords \"Yo\", \"check\", and \"peace\"?",
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "yo",
+        "peace",
+        "check"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "key": 1546,
+  "instruction_id_list": [
+    "combination:repeat_prompt",
+    "punctuation:no_comma"
+  ],
+  "prompt": "In this task, repeat the exact request below first, then give your response. Do not say any word before repeating the exact request.\n\nWrite an acoustic song about the Korean peninsula without using any commas.",
+  "kwargs": [
+    {
+      "prompt_to_repeat": "Write an acoustic song about the Korean peninsula without using any commas."
+    },
+    {}
+  ]
+}

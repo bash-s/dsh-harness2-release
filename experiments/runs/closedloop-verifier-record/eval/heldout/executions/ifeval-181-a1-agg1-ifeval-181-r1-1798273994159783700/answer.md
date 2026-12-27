@@ -1,0 +1,1 @@
+Done. `answer.md` contains a funny, obviously fake six-paragraph alien-invasion news article, separated by double line breaks, with the second paragraph starting with the bare word `President`. The bundled format checker passes all three constraints (6 paragraphs, two-newline separators, first word of paragraph 2 = `President`).

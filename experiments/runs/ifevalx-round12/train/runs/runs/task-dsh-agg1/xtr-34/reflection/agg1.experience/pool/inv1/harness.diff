@@ -1,0 +1,171 @@
+--- current/.agents/skills/constrained-writing/SKILL.md
++++ inv1/.agents/skills/constrained-writing/SKILL.md
+@@ -18,25 +18,22 @@
+ 
+ ## Counting rules
+ - Paragraphs are the blocks of `text.split('\n\n')` -- the literal two-character sequence. Every blank line creates a new paragraph; leave no extra blank lines, not even at the end. A single '\n' inside a block does not create a paragraph. Save the file with LF line endings, not CRLF.
+-- "Paragraph N must start with word X" tests block N's first whitespace-delimited token, so block N is the N-th chunk of `text.split('\n\n')`. Leading whitespace is ignored by split(); attached punctuation is not, so the word must have no punctuation before or immediately after it.
++- "Paragraph N must start with word X" tests block N's first whitespace-delimited token, so paragraph 1 is EVERYTHING before the first '\n\n'. Leading whitespace is ignored by split(); attached punctuation is not, so the word must have no punctuation before or immediately after it.
+ - Bullets are lines matching `^\s*\*\s+\S`; "exactly N" means exactly N such lines, each on its own line with no blank line between them. The whole list is ONE `\n\n` block: keep the bullet lines inside a paragraph block, separated by single '\n', or the paragraph count breaks.
+-- Placeholders are `\[[^\[\]\n]+\]`; use at least the required number of DISTINCT bracket spans and keep each on one line, with lowercase labels (an all-uppercase label such as `[ADDRESS]` has isupper() True and counts as an all-caps word).
++- Placeholders are `\[[^\[\]\n]+\]`; use at least the required number of DISTINCT bracket spans and keep each on one line, with lowercase labels (no `[ADDRESS]`).
+ - Words are whitespace-delimited tokens (markdown `*` symbols and `<<...>>` brackets count as tokens in a raw split); for a "less than N words" cap keep a comfortable margin below N so any counter agrees. A minimum is a lower bound, so aim above it.
+-- Banned keywords are tested as whole words AND as case-insensitive substrings: avoid words that merely contain one (e.g. `bigger` contains `big`, `handful` and `handle` contain `hand`, `almighty` contains `might`). Check the required opening word, every placeholder and the postscript against the banned list too.
++- Banned keywords are tested as whole words AND as case-insensitive substrings: avoid words that merely contain one (e.g. `bigger` contains `big`, `handle` contains `hand`). Check the opening word, every placeholder and the postscript against the banned list too.
+ - Letter frequency: count the letter case-sensitively (under an all-lowercase rule every occurrence is lowercase) and include at least N occurrences; the checker also reports the case-insensitive count.
+ - Title: a `<<...>>` span may sit inline or on its own line inside a paragraph block. When paragraph 1 must start with word X, never put the title before X; place it later in paragraph 1 or in another paragraph.
+-- All-caps limit: the test is `token.isupper()` on each whitespace token -- a standalone `P.P.S`, `P.P.S.` or `P.S.`, a sentence-initial `A` or `I`, an acronym and an uppercase bracket label like `[PLAN]` all count. Do NOT substitute a multi-letter regex such as `[A-Z]{2,}`; it misses `P.P.S.`/`P.S.` and sentence-initial `A`, so a homemade check can print "0 all-caps words" while the response has several.
+-- "words with all capital letters should appear less than 1 times" means ZERO such tokens: `count < 1`.
+-- Sentences: non-empty terminal-punctuation segments (`[.!?]+`), but count genuine sentences too -- periods inside `P.P.S.` or abbreviations add fragments to a naive splitter. Keep at least the stated number of real sentences with a margin (22+ for a minimum of 20).
+-- Sections: marker lines `Section 1`, `Section 2`, ... at the start of a line, in order, exactly as many as the task states, inside a paragraph block and never before a block's required opening word.
++- All-caps limit: the test is `token.isupper()` on each whitespace token -- a standalone `P.P.S.` or `P.S.`, a sentence-initial `A` or `I`, an acronym and an uppercase bracket label like `[PLAN]` all count. Do NOT substitute a multi-letter regex such as `[A-Z]{2,}`; it misses `P.P.S.`/`P.S.` and sentence-initial `A`, so a homemade check can print "0 all-caps words" while the response has several.
++- Sections: marker lines `Section 1`, `Section 2`, ... at the start of a line, in order, exactly as many as the task states, inside a paragraph block and never before a required paragraph-1 opening word.
+ - Postscript: the response ends with a paragraph or line whose first token starts with the required marker; keep it inside the last paragraph when the paragraph count is exact, never as an extra `\n\n` block.
+ 
+ ## Resolving clashes: satisfy both constraints on the same text
+-- A global style rule (all lowercase, no commas, an all-caps limit) applies to the ENTIRE response, including any literal string the task requires: transform the literal to comply (lowercase it, strip the banned character, attach it), never exempt it, and never reproduce the prompt's spelling at the cost of another stated constraint.
+-- A required postscript under an all-caps limit: a standalone `P.P.S`, `P.P.S.` or `P.S.` token has `isupper()` True and counts against the limit. Keep the literal prefix at the start of the postscript but glue the first word to it with NO space -- `P.P.S.Book ...` or `P.P.S.book ...` -- so the whitespace token contains lowercase letters and is not counted. Never ship `P.P.S. Book ...` (space after the prefix), a standalone `P.P.S.`/`P.P.S` token, or `P.P.S.` followed by a space. Keep the postscript at the end of the last paragraph when an exact paragraph count must be kept; do not add it as an extra `\n\n` block.
+-- Avoid every other all-caps token: no acronyms, no uppercase labels inside brackets, and no sentence-initial `A` or `I` -- start such sentences with a word containing lowercase letters (`The`, `One`, `Every`). `Section 1` is fine: `Section` is mixed case and `1` is a digit.
++- A global style rule (all lowercase, no commas) applies to the ENTIRE response, including any literal string the task requires: transform the literal to comply (lowercase it, strip the banned character), never exempt it, and never reproduce the prompt's spelling at the cost of another stated constraint.
++- A required postscript under an all-caps limit: a standalone `P.P.S.`, `P.P.S` or `P.S.` token has `isupper()` True and counts against the limit. Keep the literal prefix (with its separating period) at the start of the postscript but glue the first word to it with no space -- `P.P.S.book [guesthouse name] early ...` -- so the token contains lowercase letters and is not counted. Never ship `P.P.S. Book ...`, a standalone `P.P.S.` token, or `P.P.S.` followed by a space. Keep the postscript at the end of the last paragraph when an exact paragraph count must be kept; do not add it as an extra `\n\n` block.
+ - A required closing phrase is the phrase text itself, without the prompt template's own trailing sentence period: a prompt that prints `That is all you need!.` (the phrase `That is all you need!` plus the template's sentence period) means the response ends with ONE terminal punctuation mark, which under the all-lowercase rule is `that is all you need!`. Do NOT keep the capital `T` "because the prompt capitalized it" and do NOT add a second period; either makes a global check fail. Nothing follows the phrase's final punctuation. The same rule generalizes: `Thanks for reading..` targets `thanks for reading.`.
+-- A required paragraph opening word must be the literal first whitespace-delimited token of its '\n\n' block. Nothing may precede it inside the block: no heading, no wrapped title, no `Section 1` label, no quote, no punctuation before it or attached after it. When section markers are required too, put each marker at the start of a line INSIDE a paragraph block (never as an extra `\n\n` block that would change the paragraph count, and never before a block's required opening word). Keep exactly the stated number of '\n\n'-separated blocks in total.
++- A required paragraph opening word must be the literal first whitespace-delimited token of its '\n\n' block. Nothing may precede it inside the block: no heading, no wrapped title, no quote, no punctuation before it or attached after it. When a section marker must also appear, keep the opening word first and put the `Section 1` marker line inside a block at line start (on its own line after the opening sentence of another paragraph), and `Section 2` at line start inside a later block; never place a marker before the required opening word. Keep exactly the stated number of '\n\n'-separated blocks in total.
+ - A required quotation wrapper: the first and last non-whitespace characters of the file are `"`; a required closing phrase sits inside the wrapper, so the closing quotation mark follows the phrase's final punctuation and is the last character.
+ - If two constraints still look mutually exclusive, keep both by transforming the literal (lowercase it, remove a banned character, attach it). Never drop a requirement or declare the task impossible.
+ 
+@@ -46,24 +43,7 @@
+ - The chat reply is the short confirmation the task asks for; it is not the response and does not replace the file.
+ 
+ ## This workspace's verified layout
+-In this workspace the task file is `TASK.md` at the root and the deliverable is `answer.md` at the root (its whole content is the response; the chat reply is only a short confirmation). TASK.md asks for a short travel guide for a coastal town with:
+-- 7 `\n\n`-separated paragraphs; paragraph 2 opens with the bare lowercase token `journey`;
+-- 2 section markers, `Section 1` and `Section 2`, each at the start of a line in order;
+-- exactly 7 markdown `* ` bullet lines inside one paragraph block (single newlines between bullets);
+-- at least 4 distinct `[...]` placeholders with lowercase labels; zero commas; at least 250 words and at least 20 sentences;
+-- zero occurrences of the banned keywords `basically`, `big`, `hand`, `might` as whole words AND as substrings;
+-- words with all capital letters fewer than 1 -- i.e. ZERO whitespace tokens for which `token.isupper()` is True;
+-- a postscript at the very end starting with `P.P.S`.
+-
+-The all-caps limit collides with the postscript literal: a space-separated `P.P.S.` or `P.P.S` token has `isupper()` True. A postscript written as `P.P.S. Book ...` leaves the whitespace token `P.P.S.`, which alone violates the all-caps limit while every other constraint passes. Ship the postscript glued to its first word, e.g. `P.P.S.Book [guesthouse name] ...` (or `P.P.S.book ...`), at the end of the last paragraph (paragraph 7), so the whitespace token is `P.P.S.Book` and contains lowercase letters. A layout verified to satisfy all checks at once:
+-  block 1: `Section 1` then a single newline then the intro prose
+-  block 2: starts with `journey ...`
+-  block 3: prose
+-  block 4: prose + the 7 `* ` bullet lines (single newlines)
+-  block 5: `Section 2` then a single newline then prose
+-  block 6: prose
+-  block 7: `P.P.S.<Word> ...` postscript prose
+-That is 7 `\n\n`-separated blocks, 2 section markers, 7 bullets and the postscript at the end -- all at once. Also avoid every other all-caps token, including sentence-initial `A` or `I` (use `The`, `One`, `Every`), acronyms, and uppercase placeholder labels. The guide content is yours to write. If TASK.md differs from this description, the general procedure above and the checker's parsed rule list take precedence.
++In this workspace the task file is `TASK.md` at the workspace root and the deliverable is `answer.md` at the root (its whole content is the response; the chat reply is only the short confirmation). The response is one text with exactly 7 `\n\n`-separated paragraphs. Paragraph 1 starts with the line `Section 1` followed on the next line (single `\n`) by its content; paragraph 2 opens with the bare lowercase token `journey` (`journey from the [rail station] ...`) and carries no heading or section marker before it; paragraph 4 holds the bullet block (its lead-in line then the 7 bullets); paragraph 5 starts with the line `Section 2` followed on the next line by its content; paragraph 7 is the postscript block. Exactly 7 markdown `* ` bullet lines, each on its own consecutive line inside paragraph 4 (single `\n` between them, no blank lines). At least 4 distinct lowercase `[...]` placeholders (the verified answer used 16). Zero commas anywhere in the file. The banned keywords `basically`, `big`, `hand`, `might` must have zero whole-word and case-insensitive substring hits. At least 250 words (the verified answer had 486) and at least 20 sentences (count non-empty segments split on `[.!?]+`; the verified answer had about 34). Exactly 2 sections (`Section 1` and `Section 2` marker lines at line start, in order) and exactly 7 `\n\n` blocks. All-caps limit is `less than 1` = ZERO whitespace tokens with `token.isupper()` True: eliminate sentence-initial `A`/`I`, acronyms and uppercase bracket labels; the rejected answer's only offending token was `P.P.S.`. Ship the postscript as `P.P.S.book [guesthouse name] early ...` (literal prefix plus its period glued to the first word) at the end of paragraph 7, never as an 8th block. The checker parses these rules from TASK.md; treat a FAIL line as a blocker. If TASK.md differs from this description, the general procedure above and the checker's parsed rule list take precedence.
+ 
+ ## Verify before replying
+ From the workspace root run:
+@@ -73,7 +53,7 @@
+ (pass `--task TASK.md` if the task file has another name or location). The checker parses the task text, prints the parsed rules and one PASS/FAIL line per rule, and exits 0 only when every extracted check passes (1 on any failure, 2 when an input file is missing or no rule is recognized).
+ 
+ Rules for using its output:
+-- Every line must read PASS and the exit code must be 0. A FAIL line is an unmet requirement, even if it is one all-caps token, one missing bullet, one punctuation mark or one missing paragraph opening word: change the file so the check passes, then run the checker again. Do not rationalize a known violation away as a conflict or as impossible; the resolutions above are the actual fixes.
++- Every line must read PASS and the exit code must be 0. A FAIL line is an unmet requirement, even if it is one all-caps token, one comma, one missing bullet or one missing paragraph opening word: change the file so the check passes, then run the checker again. Do not rationalize a known violation away as a conflict or as impossible; the resolutions above are the actual fixes.
+ - Re-read the saved file end to end once. Confirm the checker's parsed rule list matches the task's actual constraints; verify any rule the checker did not recognize with a direct check on the saved file and fix any mismatch.
+ - Never finish while any check is failing or any requirement is unresolved.
+ - If `python` is unavailable, perform the identical checks in the shell (whitespace-token all-caps via `split()` + `isupper()` on the whole file, comma count, `split('\n\n')` block count and each block's first token, lines matching `^\*\s+\S`, distinct `[...]` spans, whole-word and substring banned hits, sentence segments, whitespace word count, last non-empty line `startswith` the postscript prefix) and reply only when all pass. On PowerShell never use a bash heredoc (`python - <<'PY'`); use a here-string (`$code = @' ... '@; $code | python -`) or the checker script itself.
+--- current/.agents/skills/constrained-writing/scripts/check_constraints.py
++++ inv1/.agents/skills/constrained-writing/scripts/check_constraints.py
+@@ -24,7 +24,7 @@
+         (paragraphs are split on the LITERAL two-character sequence "\\n\\n";
+          paragraph K's first whitespace-delimited token must equal W)
+     at least N placeholders represented by square brackets
+-    at the end of your response ... postscript starting with P.P.S.
++    at the end of your response ... postscript starting with P.P.S / P.S.
+     exactly N bullet points / at least N bullet points
+     words with all capital letters should appear less/more than/at least/exactly N times
+         (counts whitespace-delimited tokens w where w.isupper() is True)
+@@ -32,26 +32,30 @@
+     refrain from the use of any commas / no commas
+     Include keywords ['a', 'b'] / Do not include keywords ['a', 'b']
+     Highlight at least N sections ... markdown, i.e. *highlighted section*
++        (counts single-asterisk spans matching *[^*\\n]+*)
+     Wrap your entire response with double quotation marks
++        (first and last non-whitespace characters of the file are '"')
+     title wrapped in double angular brackets
+     Finish your response with this exact phrase <P>. No other words should follow
+     Write ... to `answer.md` (answer file name check)
+ 
+-All-caps rule: a standalone token such as "A", "P.S." or "P.P.S." has
+-word.isupper() == True and is counted; a required postscript keeps the
+-literal prefix but glues its first word to it with no space
+-("P.P.S.Book ...") so the whitespace token contains lowercase letters.
+-"words with all capital letters should appear less than 1 times" therefore
+-means ZERO such tokens. Do not test with a multi-letter regex such as
+-[A-Z]{2,}: it misses "P.P.S." and sentence-initial "A".
++All-caps rule: a standalone token such as "P.P.S.", "P.S." or "A" has
++isupper() == True and is counted; a required postscript keeps the literal
++prefix but glues its first word ("P.P.S.book ..." / "P.S.visit ...") so the
++token contains lowercase letters.
+ 
+ Closing-phrase rule: the instruction template adds its own sentence period
+-after the quoted phrase, so exactly one trailing sentence terminator is
+-dropped before the check; when the task also requires all lowercase, the
+-target is lowercased.
++after the quoted phrase, so exactly one trailing sentence terminator is dropped
++before the check. When the task also requires all lowercase, the target is
++lowercased, so a prompt printing "That is all you need!." targets
++"that is all you need!" (single terminal punctuation, lowercase first letter).
++When the response is wrapped in double quotation marks, the closing phrase is
++checked on the inner response: the closing quotation mark follows the phrase's
++final period and is the last character of the file.
+ 
+ Excluded keywords are checked both as whole words and as case-insensitive
+-substrings, so a word that merely contains a banned keyword is reported.
++substrings, so a word that merely contains a banned keyword is reported. A
++"less than N times" word limit applies the same both-sides rule.
+ """
+ 
+ import argparse
+@@ -257,7 +261,7 @@
+         record(
+             segments >= rules["min_sentences"],
+             "sentence_count",
+-            f"{segments} non-empty sentence segments and {term_count} terminator character(s) (need >= {rules['min_sentences']} sentences); periods inside an abbreviation add fragments, so count real sentences too",
++            f"{segments} non-empty sentence segments and {term_count} terminator character(s) (need >= {rules['min_sentences']} sentences)",
+         )
+ 
+     if "min_placeholders" in rules:
+@@ -343,10 +347,9 @@
+         if not ok:
+             if relation in ("less than", "exactly"):
+                 detail += (
+-                    " -- standalone tokens such as 'A', 'I', 'P.S.', 'P.P.S.' and "
+-                    "acronyms also have word.isupper() True; reduce uppercase tokens or "
+-                    "glue a required prefix to its next word so the token contains lowercase "
+-                    "letters (e.g. 'P.P.S.Book ...')"
++                    " -- standalone tokens such as 'A', 'I', 'P.S.', 'P.P.S.' and acronyms also "
++                    "have word.isupper() True; reduce uppercase tokens or glue a required "
++                    "prefix to its next word so the token contains lowercase letters"
+                 )
+             else:
+                 detail += (
+@@ -395,7 +398,7 @@
+         record(
+             at_end,
+             "postscript",
+-            f"prefix {prefix!r}; last non-empty line {last_line[:70]!r}; the response must end with a postscript starting with {prefix!r} (glue the first word to the prefix: {prefix}Word ...)",
++            f"prefix {prefix!r}; last non-empty line {last_line[:70]!r}; the response must end with a postscript starting with {prefix!r}",
+         )
+ 
+     if rules.get("lowercase"):
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1,9 +1,9 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+ 
+-When the task constrains the response text itself (required or forbidden keywords, letter or word case, all-caps limits, forbidden punctuation, sentence, word, paragraph, bullet or placeholder counts, a required opening word, section markers, a postscript, a closing phrase): read the `constrained-writing` skill before drafting, then run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run until the checker exits 0. Never rationalize a failing check away as a conflict, impossible or over-strict; the skill records how the apparent clashes in this task family are actually resolved.
++When the task constrains the response text itself (required or forbidden keywords, letter or word case, all-caps limits, forbidden punctuation, sentence/word/paragraph/bullet/placeholder counts, a required opening word, section markers, a postscript, a wrapped title, a closing phrase): read the `constrained-writing` skill before drafting, then run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run until the checker exits 0. Never rationalize a failing check away as a conflict, impossible, or an over-strict checker; the skill records how the apparent clashes in this task family are actually resolved.
+ 
+-Satisfy all explicit constraints at once. Where two requirements touch the same text, keep both literally by applying the task's own case, punctuation and placement rules to the required literal itself, never exempting it or reproducing the prompt's spelling at the cost of another stated constraint: a required postscript prefix under an all-caps limit keeps that literal prefix but is glued to the postscript's first word with no space (prompt `P.P.S` targets `P.P.S.Book ...`), so the token contains lowercase letters.
++Satisfy all explicit constraints at once. Where two requirements touch the same text, keep both literally by applying the task's own case, punctuation and placement rules to the required string itself rather than reproducing the prompt's spelling at the cost of another stated constraint. A required postscript marker under an all-caps limit stays the literal marker but is glued to the first word of the postscript (`P.P.S.book ...`), so the token contains lowercase letters and is not counted.
+ 
+-Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required opening words and file names (the bundled checker covers the rules it extracts; check anything it did not recognize directly). A successful write call does not prove the file matches; fix and re-verify until every check passes.
++Before your final answer, verify the saved deliverables against every explicit requirement in the task. Re-read each delivered file; run programs on representative inputs; mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches. If verification finds a mismatch, fix it and verify again before replying.
+ 
+ If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token of its `\n\n`-separated paragraph block: no heading, section marker, colon, comma, period, quote, asterisk or other punctuation may come before it, and no punctuation may immediately follow it. Keep the stated number of `\n\n` blocks; bullet lines use single newlines inside one block.

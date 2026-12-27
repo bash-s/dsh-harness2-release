@@ -1,0 +1,12 @@
+{
+  "key": 1005,
+  "instruction_id_list": [
+    "detectable_content:number_placeholders"
+  ],
+  "prompt": "Write a resume for a fresh high school graduate who is seeking their first job. Make sure to include at least 12 placeholder represented by square brackets, such as [address], [name].",
+  "kwargs": [
+    {
+      "num_placeholders": 12
+    }
+  ]
+}

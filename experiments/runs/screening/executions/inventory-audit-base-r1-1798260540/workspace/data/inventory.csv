@@ -1,0 +1,9 @@
+sku,name,stock,unit_price_cents,reorder_level,active
+SKU-100,"Hex bolt, M6",8,25,5,yes
+SKU-101,Wing nut,2,10,4,yes
+SKU-102,Washer,0,3,10,yes
+SKU-103,Old gasket,7,12,3,no
+SKU-104,Spring,20,7,5,yes
+SKU-105,Rivet,5,4,5,yes
+SKU-106,Bracket,12,150,10,yes
+SKU-107,Cable tie,1,9,3,yes

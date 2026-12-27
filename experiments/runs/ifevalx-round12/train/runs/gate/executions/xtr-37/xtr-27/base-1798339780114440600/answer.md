@@ -1,0 +1,1 @@
+Created `answer.md` in the workspace and verified it: 7 paragraphs, 4 sections, exactly 4 markdown bullet points, 9 bracketed placeholders, 524 words, 43 sentence endings, 7 all-caps words, no commas, paragraph 3 begins with "ribbon", a P.S. appears at the end, and the whole response is wrapped in double quotation marks.

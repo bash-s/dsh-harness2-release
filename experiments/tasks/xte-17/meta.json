@@ -1,0 +1,153 @@
+{
+  "key": 17,
+  "family": "ifevalx",
+  "question": "Describe the pros and cons of working from home.",
+  "prompt": "Describe the pros and cons of working from home. Your response should contain at least 15 sentences. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Include keywords ['pencil', 'vase', 'zebra'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. At the end of your response, please explicitly add a postscript starting with P.P.S In your response, the word kitten should appear at least 4 times. Do not include keywords ['hand', 'important', 'kind', 'wonderful'] in the response. In your response, the letter q should appear at least 5 times. Wrap your entire response with double quotation marks. Answer with at least 250 words.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "detectable_format:number_bullet_lists",
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "detectable_content:postscript",
+    "keywords:frequency",
+    "keywords:forbidden_words",
+    "keywords:letter_frequency",
+    "startend:quotation",
+    "length_constraints:number_words"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 15,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 7
+    },
+    {
+      "keywords": [
+        "pencil",
+        "vase",
+        "zebra"
+      ]
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {
+      "keyword": "kitten",
+      "frequency": 4,
+      "relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "wonderful",
+        "important",
+        "hand",
+        "kind"
+      ]
+    },
+    {
+      "letter": "q",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {},
+    {
+      "num_words": 250,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 15,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 15 sentences."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "pencil",
+          "vase",
+          "zebra"
+        ]
+      },
+      "text": "Include keywords ['pencil', 'vase', 'zebra'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "kitten",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word kitten should appear at least 4 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "wonderful",
+          "important",
+          "hand",
+          "kind"
+        ]
+      },
+      "text": "Do not include keywords ['hand', 'important', 'kind', 'wonderful'] in the response."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "q",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter q should appear at least 5 times."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    }
+  ],
+  "task_id": "xte-17",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

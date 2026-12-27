@@ -1,0 +1,124 @@
+90 rollouts over 30 tasks, 3 at a time, harness=C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/adopted/xtr-02-agg1
+PASS xte-15     first-r3     40.9s 
+PASS xte-26     first-r3     52.9s 
+FAIL xte-01     first-r1     77.9s startend
+PASS xte-11     first-r3     28.2s 
+FAIL xte-03     first-r1     73.2s startend
+FAIL xte-07     first-r2     37.4s change_case
+PASS xte-06     first-r1     55.6s 
+PASS xte-11     first-r2     34.1s 
+PASS xte-08     first-r1     42.1s 
+PASS xte-27     first-r3     46.4s 
+FAIL xte-10     first-r1     44.9s startend
+PASS xte-14     first-r3     47.3s 
+FAIL xte-02     first-r2     54.9s change_case
+PASS xte-05     first-r3     30.5s 
+PASS xte-12     first-r3     89.2s 
+PASS xte-21     first-r3     88.9s 
+PASS xte-08     first-r2     46.7s 
+PASS xte-06     first-r3     45.2s 
+PASS xte-04     first-r1     64.4s 
+PASS xte-28     first-r2     55.7s 
+FAIL xte-10     first-r3     66.6s startend
+PASS xte-13     first-r3     36.8s 
+PASS xte-27     first-r2     36.5s 
+PASS xte-24     first-r2     27.2s 
+PASS xte-09     first-r2     69.3s 
+PASS xte-03     first-r3     59.2s 
+PASS xte-18     first-r1     46.5s 
+PASS xte-23     first-r1     39.1s 
+PASS xte-26     first-r2     43.9s 
+PASS xte-25     first-r2     52.6s 
+PASS xte-22     first-r2     33.3s 
+PASS xte-05     first-r1     34.0s 
+PASS xte-21     first-r2     72.4s 
+PASS xte-16     first-r2     39.3s 
+PASS xte-12     first-r1     56.1s 
+PASS xte-27     first-r1     44.2s 
+PASS xte-14     first-r2     32.3s 
+PASS xte-29     first-r1     36.2s 
+PASS xte-24     first-r3     34.8s 
+PASS xte-29     first-r3     37.9s 
+PASS xte-15     first-r2     42.9s 
+PASS xte-21     first-r1     72.1s 
+PASS xte-20     first-r1     49.7s 
+PASS xte-11     first-r1     28.9s 
+PASS xte-17     first-r2     30.4s 
+PASS xte-02     first-r3     71.9s 
+PASS xte-25     first-r3     42.3s 
+PASS xte-18     first-r2     32.8s 
+PASS xte-07     first-r3    105.5s 
+PASS xte-24     first-r1     48.5s 
+FAIL xte-07     first-r1     92.6s change_case
+PASS xte-28     first-r3     53.5s 
+PASS xte-13     first-r1     37.3s 
+PASS xte-20     first-r3     46.5s 
+PASS xte-25     first-r1     51.1s 
+PASS xte-16     first-r3     74.1s 
+PASS xte-29     first-r2     59.0s 
+PASS xte-15     first-r1     39.6s 
+PASS xte-08     first-r3     36.3s 
+PASS xte-04     first-r3     62.8s 
+PASS xte-23     first-r3     32.5s 
+PASS xte-17     first-r3     37.6s 
+PASS xte-30     first-r3    111.0s 
+PASS xte-09     first-r3     77.1s 
+PASS xte-03     first-r2     68.1s 
+PASS xte-28     first-r1     45.1s 
+PASS xte-22     first-r3     39.6s 
+PASS xte-19     first-r2     52.8s 
+PASS xte-30     first-r1     36.2s 
+PASS xte-22     first-r1     32.7s 
+PASS xte-18     first-r3     53.2s 
+PASS xte-05     first-r2     48.2s 
+PASS xte-02     first-r1     52.3s 
+PASS xte-20     first-r2     52.1s 
+PASS xte-30     first-r2    115.8s 
+PASS xte-10     first-r2     70.3s 
+PASS xte-19     first-r3     56.1s 
+PASS xte-01     first-r2     88.7s 
+PASS xte-12     first-r2     67.3s 
+PASS xte-09     first-r1     66.1s 
+PASS xte-06     first-r2     39.1s 
+PASS xte-23     first-r2     36.9s 
+PASS xte-16     first-r1     63.5s 
+PASS xte-17     first-r1     38.6s 
+PASS xte-14     first-r1     49.7s 
+PASS xte-26     first-r1     60.1s 
+PASS xte-19     first-r1     66.4s 
+PASS xte-13     first-r2     32.5s 
+PASS xte-04     first-r2     50.8s 
+PASS xte-01     first-r3     70.0s 
+
+83/90 rollouts passed (0 unknown)
+  xte-01     2/3
+  xte-02     2/3
+  xte-03     2/3
+  xte-04     3/3
+  xte-05     3/3
+  xte-06     3/3
+  xte-07     1/3
+  xte-08     3/3
+  xte-09     3/3
+  xte-10     1/3
+  xte-11     3/3
+  xte-12     3/3
+  xte-13     3/3
+  xte-14     3/3
+  xte-15     3/3
+  xte-16     3/3
+  xte-17     3/3
+  xte-18     3/3
+  xte-19     3/3
+  xte-20     3/3
+  xte-21     3/3
+  xte-22     3/3
+  xte-23     3/3
+  xte-24     3/3
+  xte-25     3/3
+  xte-26     3/3
+  xte-27     3/3
+  xte-28     3/3
+  xte-29     3/3
+  xte-30     3/3
+exit=0 at 10:06:36

@@ -1,0 +1,1 @@
+Wrote `answer.md` with exactly 7 paragraphs separated by two newlines, with the final paragraph beginning with the bare word "Summary"; the format checker passes all checks.

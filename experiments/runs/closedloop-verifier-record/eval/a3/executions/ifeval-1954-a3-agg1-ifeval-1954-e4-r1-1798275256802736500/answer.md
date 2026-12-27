@@ -1,0 +1,1 @@
+Created `answer.md` with exactly 7 paragraphs separated by blank lines, and the final paragraph starts with "Summary". Constraint checks pass.

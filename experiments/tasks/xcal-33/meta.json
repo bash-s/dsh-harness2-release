@@ -1,0 +1,62 @@
+{
+  "key": 33,
+  "family": "ifevalx",
+  "question": "Describe a memorable trip to the mountains.",
+  "prompt": "Describe a memorable trip to the mountains. In your response, words with all capital letters should appear less than 2 times. In your response, the letter j should appear at least 3 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 5 paragraphs. Paragraphs are separated with the markdown divider: ***",
+  "instruction_id_list": [
+    "change_case:capital_word_frequency",
+    "keywords:letter_frequency",
+    "detectable_format:title",
+    "length_constraints:number_paragraphs"
+  ],
+  "kwargs": [
+    {
+      "capital_frequency": 2,
+      "capital_relation": "less than"
+    },
+    {
+      "letter": "j",
+      "let_frequency": 3,
+      "let_relation": "at least"
+    },
+    {},
+    {
+      "num_paragraphs": 5
+    }
+  ],
+  "constraints": [
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 2,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 2 times."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "j",
+        "let_frequency": 3,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter j should appear at least 3 times."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 5
+      },
+      "text": "There should be 5 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    }
+  ],
+  "task_id": "xcal-33",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

@@ -1,0 +1,82 @@
+39 rollouts over 39 tasks, 3 at a time, harness=base
+FAIL xhc-13     base-r1      25.7s change_case
+PASS xhc-06     base-r1      46.6s 
+PASS xhc-35     base-r1      56.9s 
+PASS xhc-16     base-r1      17.7s 
+FAIL xhc-20     base-r1      40.7s change_case
+FAIL xhc-31     base-r1      23.0s change_case
+PASS xhc-22     base-r1      28.0s 
+FAIL xhc-11     base-r1      39.2s detectable_format; startend
+PASS xhc-09     base-r1      26.7s 
+PASS xhc-12     base-r1      34.5s 
+PASS xhc-39     base-r1      46.6s 
+PASS xhc-01     base-r1      28.5s 
+PASS xhc-29     base-r1      20.1s 
+PASS xhc-19     base-r1      14.1s 
+FAIL xhc-15     base-r1      25.5s change_case
+PASS xhc-38     base-r1      53.6s 
+PASS xhc-23     base-r1      35.3s 
+PASS xhc-32     base-r1      44.3s 
+FAIL xhc-28     base-r1      29.5s change_case
+PASS xhc-18     base-r1      51.8s 
+FAIL xhc-33     base-r1      57.2s detectable_format
+PASS xhc-25     base-r1     101.6s 
+FAIL xhc-08     base-r1      42.0s change_case; startend
+PASS xhc-27     base-r1      39.5s 
+PASS xhc-37     base-r1      31.8s 
+FAIL xhc-14     base-r1      42.7s change_case
+PASS xhc-03     base-r1      41.0s 
+PASS xhc-02     base-r1      35.3s 
+PASS xhc-34     base-r1      26.9s 
+PASS xhc-17     base-r1      33.8s 
+FAIL xhc-30     base-r1      42.0s change_case
+FAIL xhc-07     base-r1      16.6s detectable_format
+FAIL xhc-24     base-r1      29.6s change_case
+PASS xhc-36     base-r1      62.9s 
+PASS xhc-04     base-r1      22.8s 
+PASS xhc-05     base-r1      52.5s 
+PASS xhc-26     base-r1      39.7s 
+FAIL xhc-10     base-r1      30.5s detectable_format
+PASS xhc-21     base-r1      51.3s 
+
+26/39 rollouts passed (0 unknown)
+  xhc-01     1/1
+  xhc-02     1/1
+  xhc-03     1/1
+  xhc-04     1/1
+  xhc-05     1/1
+  xhc-06     1/1
+  xhc-07     0/1
+  xhc-08     0/1
+  xhc-09     1/1
+  xhc-10     0/1
+  xhc-11     0/1
+  xhc-12     1/1
+  xhc-13     0/1
+  xhc-14     0/1
+  xhc-15     0/1
+  xhc-16     1/1
+  xhc-17     1/1
+  xhc-18     1/1
+  xhc-19     1/1
+  xhc-20     0/1
+  xhc-21     1/1
+  xhc-22     1/1
+  xhc-23     1/1
+  xhc-24     0/1
+  xhc-25     1/1
+  xhc-26     1/1
+  xhc-27     1/1
+  xhc-28     0/1
+  xhc-29     1/1
+  xhc-30     0/1
+  xhc-31     0/1
+  xhc-32     1/1
+  xhc-33     0/1
+  xhc-34     1/1
+  xhc-35     1/1
+  xhc-36     1/1
+  xhc-37     1/1
+  xhc-38     1/1
+  xhc-39     1/1
+exit=0

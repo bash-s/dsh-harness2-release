@@ -1,0 +1,1 @@
+Done. The fairy tale response has been written to `answer.md` and verified against all task constraints (all checks pass).

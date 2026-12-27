@@ -1,0 +1,137 @@
+{
+  "key": 30,
+  "family": "ifevalx",
+  "question": "Explain how to plan a small birthday party.",
+  "prompt": "Explain how to plan a small birthday party. In your response, words with all capital letters should appear less than 1 times. Include keywords ['napkin', 'paper', 'spoon'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Answer with at least 350 words. In your entire response, refrain from the use of any commas. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. In your response, the word people should appear less than 2 times.",
+  "instruction_id_list": [
+    "change_case:capital_word_frequency",
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "detectable_format:multiple_sections",
+    "length_constraints:number_words",
+    "punctuation:no_comma",
+    "length_constraints:number_paragraphs",
+    "detectable_format:title",
+    "startend:end_checker",
+    "keywords:frequency"
+  ],
+  "kwargs": [
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "keywords": [
+        "spoon",
+        "paper",
+        "napkin"
+      ]
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 3
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_paragraphs": 2
+    },
+    {},
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "keyword": "people",
+      "frequency": 2,
+      "relation": "less than"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "spoon",
+          "paper",
+          "napkin"
+        ]
+      },
+      "text": "Include keywords ['napkin', 'paper', 'spoon'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 3
+      },
+      "text": "Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "people",
+        "frequency": 2,
+        "relation": "less than"
+      },
+      "text": "In your response, the word people should appear less than 2 times."
+    }
+  ],
+  "task_id": "xtr-30",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

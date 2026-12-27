@@ -1,0 +1,24 @@
+{
+  "task_id": "csv-normalizer-clarified",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\csv-normalizer-k2-agg2",
+  "label": "clarified-agg2",
+  "passed": 3,
+  "total": 3,
+  "runs": [
+    {
+      "run_id": "csv-normalizer-clarified-clarified-agg2-r1-1798266332103787900",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "csv-normalizer-clarified-clarified-agg2-r2-1798266453199135900",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "csv-normalizer-clarified-clarified-agg2-r3-1798266537332878000",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Done. I wrote the complete response to `answer.md`, beginning with the request repeated verbatim, followed by the story with its name in double angular brackets.

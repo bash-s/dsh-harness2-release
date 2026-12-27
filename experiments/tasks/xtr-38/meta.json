@@ -1,0 +1,151 @@
+{
+  "key": 38,
+  "family": "ifevalx",
+  "question": "Explain why teamwork matters in a project.",
+  "prompt": "Explain why teamwork matters in a project. The response must contain at least 4 placeholders represented by square brackets, such as [address]. At the end of your response, please explicitly add a postscript starting with P.P.S Wrap your entire response with double quotation marks. Do not include keywords ['beautiful', 'best', 'big', 'goal', 'important'] in the response. In your response, words with all capital letters should appear less than 1 times. In your response, the letter c should appear at least 100 times. In your response, the word jasmine should appear at least 8 times. Answer with at least 350 words. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your response should contain at least 18 sentences.",
+  "instruction_id_list": [
+    "detectable_content:number_placeholders",
+    "detectable_content:postscript",
+    "startend:quotation",
+    "keywords:forbidden_words",
+    "change_case:capital_word_frequency",
+    "keywords:letter_frequency",
+    "keywords:frequency",
+    "length_constraints:number_words",
+    "detectable_format:multiple_sections",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {
+      "num_placeholders": 4
+    },
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {},
+    {
+      "forbidden_words": [
+        "best",
+        "big",
+        "beautiful",
+        "important",
+        "goal"
+      ]
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "letter": "c",
+      "let_frequency": 100,
+      "let_relation": "at least"
+    },
+    {
+      "keyword": "jasmine",
+      "frequency": 8,
+      "relation": "at least"
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    },
+    {
+      "num_sentences": 18,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "best",
+          "big",
+          "beautiful",
+          "important",
+          "goal"
+        ]
+      },
+      "text": "Do not include keywords ['beautiful', 'best', 'big', 'goal', 'important'] in the response."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "c",
+        "let_frequency": 100,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter c should appear at least 100 times."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "jasmine",
+        "frequency": 8,
+        "relation": "at least"
+      },
+      "text": "In your response, the word jasmine should appear at least 8 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 18,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 18 sentences."
+    }
+  ],
+  "task_id": "xtr-38",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

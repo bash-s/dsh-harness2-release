@@ -1,0 +1,1 @@
+Created `answer.md` with the travel guide and verified it against all task constraints using the bundled checker. All checks pass.

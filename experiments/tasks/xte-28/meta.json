@@ -1,0 +1,161 @@
+{
+  "key": 28,
+  "family": "ifevalx",
+  "question": "Describe the feeling of finishing a long hike.",
+  "prompt": "Describe the feeling of finishing a long hike. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your response should contain at least 17 sentences. Wrap your entire response with double quotation marks. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word music. In your response, the word nectar should appear at least 5 times. Include keywords ['hazel', 'kitten', 'radish', 'umbrella'] in the response. Do not include keywords ['about', 'beautiful', 'however', 'interesting', 'never'] in the response. In your response, the letter w should appear at least 100 times. Answer with at least 300 words. The response must contain at least 3 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "length_constraints:number_sentences",
+    "startend:quotation",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:frequency",
+    "keywords:existence",
+    "keywords:forbidden_words",
+    "keywords:letter_frequency",
+    "length_constraints:number_words",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 7
+    },
+    {
+      "num_sentences": 17,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_paragraphs": 4,
+      "nth_paragraph": 1,
+      "first_word": "music"
+    },
+    {
+      "keyword": "nectar",
+      "frequency": 5,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "hazel",
+        "radish",
+        "umbrella",
+        "kitten"
+      ]
+    },
+    {
+      "forbidden_words": [
+        "however",
+        "beautiful",
+        "never",
+        "about",
+        "interesting"
+      ]
+    },
+    {
+      "letter": "w",
+      "let_frequency": 100,
+      "let_relation": "at least"
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 3
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 17,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 17 sentences."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 4,
+        "nth_paragraph": 1,
+        "first_word": "music"
+      },
+      "text": "There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word music."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "nectar",
+        "frequency": 5,
+        "relation": "at least"
+      },
+      "text": "In your response, the word nectar should appear at least 5 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "hazel",
+          "radish",
+          "umbrella",
+          "kitten"
+        ]
+      },
+      "text": "Include keywords ['hazel', 'kitten', 'radish', 'umbrella'] in the response."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "however",
+          "beautiful",
+          "never",
+          "about",
+          "interesting"
+        ]
+      },
+      "text": "Do not include keywords ['about', 'beautiful', 'however', 'interesting', 'never'] in the response."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "w",
+        "let_frequency": 100,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter w should appear at least 100 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xte-28",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

@@ -1,0 +1,5 @@
+Explain how to cook a simple pasta dish. Include keywords ['feather', 'pencil', 'stone'] in the response. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 3 must start with word winter. Answer with at least 300 words. In your entire response, refrain from the use of any commas. Wrap your entire response with double quotation marks. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 The response must contain at least 5 placeholders represented by square brackets, such as [address]. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. Do not include keywords ['big', 'example', 'fact', 'sort', 'usually'] in the response. In your response, the word candle should appear at least 4 times.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

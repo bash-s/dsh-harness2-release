@@ -1,0 +1,155 @@
+--- current/.agents/skills/constrained-answer-format/SKILL.md
++++ dom1/.agents/skills/constrained-answer-format/SKILL.md
+@@ -0,0 +1,40 @@
++---
++name: constrained-answer-format
++description: Use when the task asks for a written response whose structure is constrained - an exact number of paragraphs, a named paragraph that must start with a given word or phrase, a required paragraph separator, word/character counts, or a fixed answer file. Turns every such constraint into a testable line and runs a mechanical check on the file before finishing.
++---
++
++# Format-constrained answer delivery
++
++## What the deliverable is
++- The content of the file the task names (e.g. `answer.md` in the workspace root) is the response that gets evaluated.
++- The chat reply is only the short confirmation the task asks for. Never put the answer in the reply with a stub in the file, and never add the confirmation, a title, a note or any meta-commentary to the file.
++- File content is the answer only, in the requested order: nothing before the first paragraph, nothing after the last.
++
++## Extract the constraints before drafting
++Copy each constraint out of the task literally and turn it into a testable line:
++- paragraph count ("exactly 7 paragraphs") -> number of blocks == 7
++- required opening of a named paragraph ("the last paragraph must start with the word X") -> `block[index].split()[0] == X`
++- separator ("separated by two new lines") -> blocks joined by `"\n\n"` (one blank line); LF only, no `\r`; no leading blank line; no extra blank lines at end
++- any other limit (word/character/sentence count, case, banned words, file path)
++
++Count paragraphs the way a checker does: strip the file text and split on `"\n\n"`; each block is one paragraph. Do not number, title or bold the paragraphs, do not use markdown lists or headings, and never leave a blank line inside a paragraph (it creates an extra, empty block).
++
++## Required opening word: the exact-token rule
++A checker splits the paragraph on whitespace and compares the first token to the required word character for character, so attached punctuation is part of the token.
++- Write the bare word, then a space: no colon, comma, period, dash, parentheses, quotes or asterisks.
++- Keep the capitalization the task uses for the word, even where `Summary: ...` would read more naturally.
++- `Summary: Poppy seeds are ...` FAILS; `Summary Poppy seeds are ...` or `Summary The uses of poppy seeds are ...` PASSES. The same applies to an opening phrase: its words must be the first tokens of the paragraph.
++- The paragraph must still be a complete sentence after the bare word; restructure the wording instead of adding punctuation.
++- Satisfy every constraint on those same words at once: if the task also sets a case rule for the whole answer (e.g. all lowercase) or requires a quoted phrase, apply the task's case/punctuation rule to the required word too, instead of reproducing the prompt's spelling at the cost of the other constraint.
++
++## Fit the content to the fixed budget
++- Plan one distinct point per paragraph so the exact count is met with real content, not filler or a sentence split in two.
++- If one paragraph is mandated as a summary or overview, that same paragraph carries the required opening word: merge the two requirements there and put no summary text anywhere else.
++- A paragraph budget is not a reason to under-answer: each paragraph should be a full, substantive paragraph.
++
++## Final check (mechanical, on the written file)
++After writing the file, run the helper with the constraints you extracted:
++
++    python .agents/skills/constrained-answer-format/scripts/check_answer.py answer.md --paragraphs <N> --first-word -1:<RequiredWord>
++
++`--first-word` takes `INDEX:WORD` (1-based index; `-1` is the last paragraph; repeatable). It prints the number of blocks and each block's first token with `repr`, and exits non-zero on any mismatch. A glance at the opening characters is not a check: `Summary:` looks right and fails. In this workspace, a file with `\n\n` separators and 7 blocks passed the paragraph and separator checks while its only failure was writing the required word as `Summary:`. Fix the file and re-run until the script prints PASS, then confirm the checked path is the exact path the task named.
+--- current/.agents/skills/constrained-answer-format/scripts/check_answer.py
++++ dom1/.agents/skills/constrained-answer-format/scripts/check_answer.py
+@@ -0,0 +1,101 @@
++"""Check structural format constraints on a written answer file.
++
++Usage:
++  python check_answer.py FILE [--paragraphs N] [--first-word INDEX:WORD]...
++
++Examples:
++  python check_answer.py answer.md --paragraphs 7 --first-word -1:Summary
++
++INDEX is 1-based; negative values count from the end (-1 = last paragraph).
++WORD is compared exactly (case-sensitive) with the paragraph's first
++whitespace-delimited token, so attached punctuation is part of the token.
++Exit code 0 = PASS, 1 = FAIL.
++"""
++from __future__ import annotations
++
++import argparse
++import sys
++
++MARK = "\n\n"
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("file")
++    ap.add_argument("--paragraphs", type=int, default=None,
++                    help="required number of paragraph blocks")
++    ap.add_argument("--first-word", action="append", default=[], metavar="INDEX:WORD",
++                    help="paragraph whose first whitespace-delimited token must equal WORD exactly")
++    ap.add_argument("--separator", default=MARK,
++                    help="paragraph separator (default: two newlines)")
++    args = ap.parse_args()
++
++    raw = open(args.file, "rb").read()
++    ok = True
++    if b"\r" in raw:
++        print("FAIL: file contains carriage return (\\r); use LF newlines only")
++        ok = False
++    text = raw.decode("utf-8")
++
++    lead = text[: len(text) - len(text.lstrip("\n"))]
++    trail = text[len(text.rstrip("\n")):]
++    if lead:
++        print(f"FAIL: file starts with {lead!r}; a leading blank line creates an empty paragraph block")
++        ok = False
++    if len(trail) > 1:
++        print(f"FAIL: file ends with {trail!r}; more than one trailing newline creates an empty paragraph block")
++        ok = False
++
++    body = text.strip("\n")
++    blocks = body.split(args.separator)
++    print(f"paragraphs: {len(blocks)} (separator {args.separator!r})")
++    if args.paragraphs is not None and len(blocks) != args.paragraphs:
++        print(f"FAIL: expected {args.paragraphs} paragraphs, found {len(blocks)}")
++        ok = False
++
++    for i, b in enumerate(blocks, 1):
++        if not b.strip():
++            print(f"FAIL: paragraph {i} is empty (extra blank line inside the answer)")
++            ok = False
++            continue
++        if b != b.strip("\n"):
++            print(f"FAIL: paragraph {i} is bordered by more than two newlines; separate paragraphs with exactly one blank line")
++            ok = False
++        tokens = b.split()
++        print(f"  [{i}] first token={tokens[0]!r}  start={b[:50]!r}")
++
++    for spec in args.first_word:
++        if ":" not in spec:
++            print(f"FAIL: bad --first-word {spec!r}; expected INDEX:WORD")
++            ok = False
++            continue
++        idx_s, word = spec.split(":", 1)
++        try:
++            idx = int(idx_s)
++        except ValueError:
++            print(f"FAIL: bad paragraph index in {spec!r}")
++            ok = False
++            continue
++        if idx < 0:
++            idx = len(blocks) + idx + 1
++        if not (1 <= idx <= len(blocks)):
++            print(f"FAIL: paragraph index in {spec!r} is out of range (have {len(blocks)} paragraphs)")
++            ok = False
++            continue
++        tokens = blocks[idx - 1].split()
++        token = tokens[0] if tokens else ""
++        if token != word:
++            print(
++                f"FAIL: paragraph {idx} must start with the bare word {word!r}; found first token {token!r}. "
++                "Attached punctuation is part of the token: write the word, then a space, with nothing between."
++            )
++            ok = False
++        else:
++            print(f"OK: paragraph {idx} starts with the bare word {word!r}")
++
++    print("RESULT:", "PASS" if ok else "FAIL")
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- current/AGENTS.md
++++ dom1/AGENTS.md
+@@ -1 +1,5 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
++
++The deliverable is the file the task names: its content is what gets evaluated, so the complete response goes into that file, and the chat reply is only the short confirmation the task asks for.
++
++When the requested response has structural constraints (an exact number of paragraphs, a named paragraph that must start with a given word or phrase, a required separator, word/character counts, a fixed answer file), open the `constrained-answer-format` skill before drafting and run its check on the written file before finishing.

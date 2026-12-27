@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md` and verified it: the checker reports all constraints passing (416 words, 30 sentences, 3 sections, 3 paragraphs, 5 bullets, 6 placeholders, 15 parrot mentions, zero commas, zero all-caps tokens, and a wrapped title).

@@ -1,0 +1,42 @@
+{
+  "key": 36,
+  "family": "ifevalx",
+  "question": "Describe your ideal weekend.",
+  "prompt": "Describe your ideal weekend. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the word really should appear less than 2 times.",
+  "instruction_id_list": [
+    "detectable_content:postscript",
+    "keywords:frequency"
+  ],
+  "kwargs": [
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "keyword": "really",
+      "frequency": 2,
+      "relation": "less than"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "really",
+        "frequency": 2,
+        "relation": "less than"
+      },
+      "text": "In your response, the word really should appear less than 2 times."
+    }
+  ],
+  "task_id": "xcal-36",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

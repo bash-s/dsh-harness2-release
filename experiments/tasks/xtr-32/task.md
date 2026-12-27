@@ -1,0 +1,5 @@
+Describe the water cycle. Include keywords ['kettle', 'marble', 'quilt', 'stone'] in the response. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 In your response, words with all capital letters should appear less than 1 times. In your response, the word ember should appear at least 6 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Answer with at least 400 words. Do not include keywords ['anything', 'head', 'important', 'money', 'should'] in the response. Your response should contain at least 17 sentences.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

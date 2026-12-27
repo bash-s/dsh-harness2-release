@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-181",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\ifeval-181-agg1",
+  "label": "ifeval181-agg1",
+  "passed": 3,
+  "total": 3,
+  "runs": [
+    {
+      "run_id": "ifeval-181-ifeval181-agg1-r1-1798268924009863200",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "ifeval-181-ifeval181-agg1-r2-1798268943530187900",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "ifeval-181-ifeval181-agg1-r3-1798268954745380800",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

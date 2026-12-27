@@ -1,0 +1,1 @@
+Wrote `answer.md` and verified all constraints mechanically: 3 paragraphs separated by blank lines, exactly 8 `*` bullets, title in `<<...>>`, SECTION 1 and SECTION 2 markers, paragraph 1 starting with the token `ribbon`, 6 square-bracket placeholders, 13 occurrences of `mirror`, 11 `q` letters, 0 commas, all four required keywords present, and none of the forbidden keywords.

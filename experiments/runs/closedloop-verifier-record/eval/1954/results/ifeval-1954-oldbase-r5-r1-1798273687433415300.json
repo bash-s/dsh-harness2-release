@@ -1,0 +1,26 @@
+{
+  "task_id": "ifeval-1954",
+  "label": "oldbase-r5-r1",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\old-base",
+  "run_id": "ifeval-1954-oldbase-r5-r1-1798273687433415300",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\eval\\1954\\executions\\ifeval-1954-oldbase-r5-r1-1798273687433415300",
+  "wall_s": 17.8,
+  "grader": {
+    "passed": false,
+    "follow_instruction_list": [
+      false
+    ],
+    "loose_follow_all": false,
+    "failed": [
+      "length_constraints:nth_paragraph_first_word"
+    ],
+    "score": 0.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 29,
+    "tool_calls": 4
+  }
+}

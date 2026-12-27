@@ -1,0 +1,3 @@
+Describe the process of making bread at home. In your response, the word vase should appear at least 2 times. There should be 3 paragraphs. Paragraphs are separated with the markdown divider: *** Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. In your response, words with all capital letters should appear at least 2 times. In your entire response, refrain from the use of any commas. The response must contain at least 2 placeholders represented by square brackets, such as [address].
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

@@ -1,0 +1,153 @@
+{
+  "key": 6,
+  "family": "ifevalx",
+  "question": "Describe a typical day in the life of a baker.",
+  "prompt": "Describe a typical day in the life of a baker. Do not include keywords ['also', 'best', 'really', 'things'] in the response. Include keywords ['cloud', 'rocket', 'unicorn'] in the response. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word orchard. In your response, the word mustard should appear at least 6 times. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear at least 4 times. In your entire response, refrain from the use of any commas. In your response, the letter k should appear at least 4 times.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "keywords:existence",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:frequency",
+    "detectable_format:multiple_sections",
+    "detectable_format:title",
+    "detectable_format:number_bullet_lists",
+    "change_case:capital_word_frequency",
+    "punctuation:no_comma",
+    "keywords:letter_frequency"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "things",
+        "best",
+        "also",
+        "really"
+      ]
+    },
+    {
+      "keywords": [
+        "unicorn",
+        "rocket",
+        "cloud"
+      ]
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 3,
+      "first_word": "orchard"
+    },
+    {
+      "keyword": "mustard",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    },
+    {},
+    {
+      "num_bullets": 5
+    },
+    {
+      "capital_frequency": 4,
+      "capital_relation": "at least"
+    },
+    {},
+    {
+      "letter": "k",
+      "let_frequency": 4,
+      "let_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "things",
+          "best",
+          "also",
+          "really"
+        ]
+      },
+      "text": "Do not include keywords ['also', 'best', 'really', 'things'] in the response."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "unicorn",
+          "rocket",
+          "cloud"
+        ]
+      },
+      "text": "Include keywords ['cloud', 'rocket', 'unicorn'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 3,
+        "first_word": "orchard"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word orchard."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "mustard",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word mustard should appear at least 6 times."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 4,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 4 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "k",
+        "let_frequency": 4,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter k should appear at least 4 times."
+    }
+  ],
+  "task_id": "xtr-06",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

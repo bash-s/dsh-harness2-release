@@ -1,0 +1,1 @@
+Task complete. I wrote `answer.md` with 7 paragraphs on the uses of poppy seeds, separated by blank lines, with the final paragraph beginning with "Summary". The format checker passed both constraints (7 paragraphs, paragraph 7 starts with "Summary").

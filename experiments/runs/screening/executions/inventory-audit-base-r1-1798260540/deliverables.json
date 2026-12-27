@@ -1,0 +1,13 @@
+{
+ "files": {
+  "out/audit.txt": "items=7;value=3634\n",
+  "out/restock.md": "SKU-102: 0\nSKU-104: 5\nSKU-105: 0\n",
+  "out/stock_report.json": "{\n  \"generated_by\": \"inventory-audit\",\n  \"item_count\": 7,\n  \"total_value_cents\": 3634,\n  \"low_skus\": [\n    \"SKU-102\",\n    \"SKU-104\",\n    \"SKU-105\"\n  ],\n  \"overstock_skus\": [\n    \"SKU-106\"\n  ],\n  \"inactive_skus\": [\n    \"SKU-103\"\n  ],\n  \"rows\": [\n    {\n      \"sku\": \"SKU-100\",\n      \"adjusted_stock\": 6,\n      \"value_cents\": 150,\n      \"status\": \"normal\"\n    },\n    {\n      \"sku\": \"SKU-101\",\n      \"adjusted_stock\": 8,\n      \"value_cents\": 80,\n      \"status\": \"normal\"\n    },\n    {\n      \"sku\": \"SKU-102\",\n      \"adjusted_stock\": 10,\n      \"value_cents\": 30,\n      \"status\": \"low\"\n    },\n    {\n      \"sku\": \"SKU-104\",\n      \"adjusted_stock\": 0,\n      \"value_cents\": 0,\n      \"status\": \"low\"\n    },\n    {\n      \"sku\": \"SKU-105\",\n      \"adjusted_stock\": 5,\n      \"value_cents\": 20,\n      \"status\": \"low\"\n    },\n    {\n      \"sku\": \"SKU-106\",\n      \"adjusted_stock\": 22,\n      \"value_cents\": 3300,\n      \"status\": \"overstock\"\n    },\n    {\n      \"sku\": \"SKU-107\",\n      \"adjusted_stock\": 6,\n      \"value_cents\": 54,\n      \"status\": \"normal\"\n    }\n  ]\n}\n"
+ },
+ "changed": [
+  "out/audit.txt",
+  "out/restock.md",
+  "out/stock_report.json"
+ ],
+ "deleted": []
+}

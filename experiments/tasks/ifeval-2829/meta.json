@@ -1,0 +1,10 @@
+{
+  "key": 2829,
+  "instruction_id_list": [
+    "startend:quotation"
+  ],
+  "prompt": "Why did the man travel from Saskatoon to Helsinki to buy a piano? Wrap your entire response in double quotes.",
+  "kwargs": [
+    {}
+  ]
+}

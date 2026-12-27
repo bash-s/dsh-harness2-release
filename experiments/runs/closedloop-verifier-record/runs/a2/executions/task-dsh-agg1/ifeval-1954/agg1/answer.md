@@ -1,0 +1,1 @@
+Wrote the response to `answer.md` (7 paragraphs, separated by blank lines, last paragraph starts with "Summary") and it passes the format checker.

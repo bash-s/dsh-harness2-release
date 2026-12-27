@@ -1,0 +1,3 @@
+Describe the process of making bread at home. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, the word zebra should appear at least 2 times. Do not include keywords ['best', 'money'] in the response. Include keywords ['candle', 'lantern', 'walnut'] in the response. In your entire response, refrain from the use of any commas. Answer with less than 150 words.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

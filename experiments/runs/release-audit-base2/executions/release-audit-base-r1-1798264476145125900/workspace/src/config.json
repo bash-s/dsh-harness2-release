@@ -1,0 +1,5 @@
+{
+  "retries": 3,
+  "timeout_ms": 1200,
+  "endpoint": "https://api.example.test/v1"
+}

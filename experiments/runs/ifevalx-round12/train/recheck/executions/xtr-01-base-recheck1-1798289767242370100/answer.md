@@ -1,0 +1,1 @@
+Created and verified `answer.md`. It meets all constraints: 5 paragraphs, exactly 6 markdown bullets, 2 marked sections, the required title and keywords, no commas, no all-capital words, paragraph 5 starts with "breeze", and the response ends with the exact phrase.

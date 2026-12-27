@@ -1,0 +1,1 @@
+Done. I wrote `/workspace/answer.md` with a 7-paragraph response on the uses of poppy seeds, with paragraphs separated by blank lines and the final paragraph starting with "Summary".

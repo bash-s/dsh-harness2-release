@@ -1,0 +1,1 @@
+Done — wrote the two-paragraph response to `answer.md` and verified it passes the format constraints (2 paragraphs, paragraph 1 starts with "booster").

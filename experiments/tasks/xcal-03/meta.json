@@ -1,0 +1,58 @@
+{
+  "key": 3,
+  "family": "ifevalx",
+  "question": "Describe a memorable trip to the mountains.",
+  "prompt": "Describe a memorable trip to the mountains. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, words with all capital letters should appear less than 3 times. Wrap your entire response with double quotation marks. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "change_case:capital_word_frequency",
+    "startend:quotation",
+    "length_constraints:number_paragraphs"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {
+      "capital_frequency": 3,
+      "capital_relation": "less than"
+    },
+    {},
+    {
+      "num_paragraphs": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 3,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 3 times."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    }
+  ],
+  "task_id": "xcal-03",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

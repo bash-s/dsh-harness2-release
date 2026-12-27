@@ -1,0 +1,18 @@
+{
+  "key": 1237,
+  "instruction_id_list": [
+    "detectable_format:number_highlighted_sections",
+    "keywords:existence"
+  ],
+  "prompt": "Write a funny post for teenagers about a restaurant called \"Buena Onda\" which serves Argentinian food. Highlight at least three sections of your response in markdown such as *highlighted section*. Mention \"Argentinian\" in the post.",
+  "kwargs": [
+    {
+      "num_highlights": 3
+    },
+    {
+      "keywords": [
+        "Argentinian"
+      ]
+    }
+  ]
+}

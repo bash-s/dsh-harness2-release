@@ -1,0 +1,5 @@
+Describe the best way to learn a new skill. In your response, the letter v should appear at least 2 times. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 4 must start with word whisper. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. At the end of your response, please explicitly add a postscript starting with P.S. Do not include keywords ['everyone', 'for', 'good', 'history', 'science'] in the response. Include keywords ['candle', 'sapphire', 'yarn'] in the response. Your response should contain at least 14 sentences. Wrap your entire response with double quotation marks. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

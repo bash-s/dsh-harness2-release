@@ -1,0 +1,1 @@
+Created `answer.md` with the complete 7-paragraph response. Verified all constraints: title in double angular brackets; required and forbidden keywords; 5 uses of "sapphire"; square-bracket placeholders; no commas; paragraph 5 starts with "morning"; and the response ends with a P.S.

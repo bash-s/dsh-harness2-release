@@ -1,0 +1,77 @@
+{
+  "key": 4,
+  "family": "ifevalx",
+  "question": "Write a brief story about a lighthouse keeper who finds a message in a bottle.",
+  "prompt": "Write a brief story about a lighthouse keeper who finds a message in a bottle. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Finish your response with this exact phrase Take care and stay safe.. No other words should follow this phrase. In your response, the word could should appear less than 1 times. Answer with less than 120 words.",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "length_constraints:number_paragraphs",
+    "startend:end_checker",
+    "keywords:frequency",
+    "length_constraints:number_words"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 4
+    },
+    {
+      "num_paragraphs": 2
+    },
+    {
+      "end_phrase": "Take care and stay safe."
+    },
+    {
+      "keyword": "could",
+      "frequency": 1,
+      "relation": "less than"
+    },
+    {
+      "num_words": 120,
+      "relation": "less than"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 4
+      },
+      "text": "Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Take care and stay safe."
+      },
+      "text": "Finish your response with this exact phrase Take care and stay safe.. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "could",
+        "frequency": 1,
+        "relation": "less than"
+      },
+      "text": "In your response, the word could should appear less than 1 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 120,
+        "relation": "less than"
+      },
+      "text": "Answer with less than 120 words."
+    }
+  ],
+  "task_id": "xcal-04",
+  "split": "xcal",
+  "n_constraints": 5,
+  "seed": 100
+}

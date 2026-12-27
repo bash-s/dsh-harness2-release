@@ -1,0 +1,1 @@
+Done. I wrote the complete response to `answer.md` and verified it with the constraint checker: all 10 mechanical checks pass (26 sentence segments, 363 words, 0 commas, all lowercase, required keywords present, forbidden keywords absent, 8 uses of "unicorn", 9 placeholders, title in `<<...>>`, ending with `thanks for reading.`).

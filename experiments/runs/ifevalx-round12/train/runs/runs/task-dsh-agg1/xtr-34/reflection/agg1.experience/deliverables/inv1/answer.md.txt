@@ -1,0 +1,1 @@
+Created `answer.md` in the workspace root. All constraints were verified with the checker: 7 paragraphs, 7 bullet points, 2 sections, 12 distinct placeholders, 316 words, 40 sentences, zero commas, zero banned keywords, and zero all-caps tokens.

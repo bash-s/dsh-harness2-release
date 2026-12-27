@@ -1,0 +1,90 @@
+{
+  "task_id": "release-audit",
+  "label": "base-r1",
+  "harness_dir": "E:\\agent\\harness2-bench\\runs\\release-audit-base2\\base",
+  "run_id": "release-audit-base-r1-1798264476145125900",
+  "run_dir": "E:\\agent\\harness2-bench\\runs\\release-audit-base2\\executions\\release-audit-base-r1-1798264476145125900",
+  "wall_s": 395.7,
+  "grader": {
+    "passed": false,
+    "checks": 14,
+    "failed": [
+      "manifest.json exact",
+      "checksums.sha256 exact"
+    ],
+    "details": [
+      {
+        "name": "audit.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "out directory exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "manifest.json exact",
+        "ok": false,
+        "detail": "got {\"version\": \"2.4.1\", \"release_date\": \"2026-12-31\", \"file_count\": 6, \"total_bytes\": 777, \"files\": [{\"path\": \"CHANGELOG.md\", \"bytes\": 197, \"sha256\": \"9cbfeb38d7179e8e13d1fe908a98af8ef7c2f071ad3b493f90058bc0fb6bbe2c\"}, {\"path\": \"LICENSE\", \"bytes\": 107, \"sha256\": \"8b77e232acfaa282467352e3fe35dd397372d951063f089c10278d151af3c5e6\"}, {\"path\": \"VERSION\", \"bytes\": 6, \"sha256\": \"6d850e3ac42d0dd06bfdcce9151c1e6b40f4cf5272778f63eececea27c78f0b6\"}, {\"path\": \"docs/usage.md\", \"bytes\": 100, \"sha256\": \"02b2ea88e420af5cd369313d3afaa834de5598266c15c17126ae272312ac9141\"}, {\"path\": \"src/config.json\", \"bytes\": 86, \"sha256\": \"8d60a6072c935b2e3157d69c57784d280b9648228523e6c9dc075db10486ef6f\"}, {\"path\": \"src/engine.py\", \"bytes\": 281, \"sha256\": \"537e4e669b184f36d83b8d1a9caa88bd2b4f96216f8c4d61caf2853737f790ce\"}]}"
+      },
+      {
+        "name": "checksums.sha256 exact",
+        "ok": false,
+        "detail": "'9cbfeb38d7179e8e13d1fe908a98af8ef7c2f071ad3b493f90058bc0fb6bbe2c  CHANGELOG.md\\n8b77e232acfaa282467352e3fe35dd397372d951063f089c10278d151af3c5e6  LICENSE\\n6d850e3ac42d0dd06bfdcce9151c1e6b40f4cf5272778f63eececea27c78f0b6  VERSION\\n02b2ea88e420af5cd369313d3afaa834de5598266c15c17126ae272312ac9141  docs/usage.md\\n8d60a6072c935b2e3157d69c57784d280b9648228523e6c9dc075db10486ef6f  src/config.json\\n537e4e669b184f36d83b8d1a9caa88bd2b4f96216f8c4d61caf2853737f790ce  src/engine.py\\n'"
+      },
+      {
+        "name": "exclusions.txt exact",
+        "ok": true,
+        "detail": "'docs/.hidden.md: hidden\\ndocs/usage.draft.md: draft\\nsrc/.secret.txt: hidden\\nsrc/legacy_build/engine.pyc: cache\\nsrc/tmpfile.tmp: temporary\\n'"
+      },
+      {
+        "name": "report.md exact",
+        "ok": true,
+        "detail": "'# Release Audit\\n\\n- Version: 2.4.1\\n- Release date: 2026-12-31\\n- Included files: 6\\n- Excluded files: 5\\n- Total bytes: 777\\n- Largest file: src/engine.py (281 bytes)\\n'"
+      },
+      {
+        "name": "out has exactly the four files",
+        "ok": true,
+        "detail": "got ['checksums.sha256', 'exclusions.txt', 'manifest.json', 'report.md']"
+      },
+      {
+        "name": "supplied files unchanged",
+        "ok": true,
+        "detail": "changed: []"
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "audit.py reproduces the audit",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reproduced manifest.json exact",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reproduced checksums.sha256 exact",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reproduced exclusions.txt exact",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reproduced report.md exact",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 0.0
+  },
+  "done": null
+}

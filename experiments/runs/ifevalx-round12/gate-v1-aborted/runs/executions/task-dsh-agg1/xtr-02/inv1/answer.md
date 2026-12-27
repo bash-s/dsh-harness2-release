@@ -1,0 +1,1 @@
+The response is saved to `answer.md` and passes all mechanical constraint checks: title in double angular brackets, required keywords (forest, kettle, pencil, yogurt), no forbidden keywords, no commas, 27 sentence segments, all lowercase, 358 words, 8 occurrences of "unicorn", 7 square-bracket placeholders, and the closing phrase "thanks for reading." with nothing after it.

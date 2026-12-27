@@ -1,0 +1,131 @@
+{
+  "task_id": "ifeval-1954",
+  "domain": "ifeval-1954-closedloop-a2",
+  "k": 1,
+  "seed": null,
+  "status": "ok",
+  "inputs": "847227f981ea7fab",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "task-dsh-agg1/ifeval-1954/base1",
+      "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\runs\\a2\\executions\\task-dsh-agg1\\ifeval-1954\\base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "ifeval-1954",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "Changes, each traced to base1 (the only rollout):\n\n1. Added `.agents/skills/format-constraints/SKILL.md` \u2014 an on-demand skill for written answers with literal format constraints (exact paragraph/sentence/word counts, a required first or last word, required separators).\n   Motivating moment: base1 was REJECTED on `length_constraints:nth_paragraph_first_word`. Its delivered `workspace/answer.md` has exactly 7 paragraphs and the last one opens `Summary: Poppy seeds are primarily...` (deliverables/base1/workspace__answer.md.txt line 13). base1's own check (base1.md lines 37-45) printed only 35-character prefixes, saw \"Summary:\" and accepted it (base1.md lines 27 and 47). A required starting word is judged on the whole first whitespace token, so `Summary:` fails while bare `Summary ...` passes. The skill therefore states the exact-literal rules: a constrained first/last word must be the entire whitespace-delimited token with no trailing colon, markdown decoration, quotes or heading; \"separated by two new lines\" means exactly one blank line (`\\n\\n`) with LF endings and nothing extra; counts include every block in the final file; the response itself goes into the named file (here `answer.md` at the workspace root) and the chat reply is only the confirmation.\n\n2. Added `.agents/skills/format-constraints/scripts/check_format.py` (carried with the skill) \u2014 deterministic checker run on the written file before finishing: splits on exact `\\n\\n`, reports paragraph/sentence/word counts and the first/last tokens with `repr`, flags CR characters, 3+ newline runs and edge blank lines, exits non-zero on any failure. Motivating moment: base1's hand-rolled PowerShell check (base1.md line 37) displayed truncated prefixes, so it could not distinguish `Summary` from `Summary:`. I validated the split and first-token logic on base1's delivered text inline (shell could not read the workspace here): it reports `first token ... 'Summary:' required 'Summary'` and passes the corrected variant.\n\n3. Edited `AGENTS.md` \u2014 kept the existing sentence unchanged and added one trigger sentence naming the `format-constraints` skill (and its checker) for tasks that impose literal format constraints on a written answer. Motivating moment: without the literal name in the always-on file the skill is never opened; the failure in base1 happened on exactly such a task.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "1. `context/harness/AGENTS.md` -- added one short always-on rule: format constraints naming exact counts, a required first/last word, or exact separators are checked literally on the delivered file; a required word must be its own exact token (`Summary of ...`, never `Summary: ...`), paragraphs are separated by exactly one blank line (LF LF, no CR), only the requested response goes in that file, and the `literal-format-constraints` skill is the trigger to load for such tasks.\n   Motivated by base1: the artifact `context/deliverables/base1/workspace__answer.md.txt` has exactly 7 blank-line-separated paragraphs, but its last paragraph begins `Summary: ...`; in `context/rollouts/base1.md` the agent's own check split on `\\r?\\n\\r?\\n`, printed `Count: 7` and the head `Summary: Poppy seeds are primarily ...`, and accepted it, after which the verifier rejected on `length_constraints:nth_paragraph_first_word`. Under literal checking the colon makes the first token `Summary:`, not the word `Summary`; the always-on rule states the required token form directly.\n\n2. `.agents/skills/literal-format-constraints/SKILL.md` -- new on-demand skill for tasks with literal formatting constraints: extract constraints verbatim (count unit, anchor word, separator wording, length/case bounds), exact-token semantics for required first/last words (punctuation or markup attached to the word breaks the token), paragraph mechanics (one non-empty block per paragraph, exactly `\\n\\n` between blocks, no leading/trailing blank block, no headings/labels, LF-only so CRLF does not break the `\\n\\n` split), deliverable contract (evaluated file holds only the response; the chat reply is a separate short confirmation), and a self-check procedure.\n   Motivated by the same base1 moment: the trajectory's ad-hoc verification printed only the first 35 characters of each paragraph, so it observed `Summary:` yet never compared it against the required word; the skill turns that into an explicit check.\n\n3. `.agents/skills/literal-format-constraints/scripts/check_format.py` -- deterministic checker invoked by the skill with `--paragraphs`, `--nth`, `--first-word`, `--last-word`, `--min-words`, `--max-words`. It splits on literal `\\n\\n`, flags CR characters, and prints PASS/FAIL with the observed token, explicitly flagging attached punctuation when the stripped token would match. Motivated by the base1 self-check (rollout lines 36-45), which hand-rolled a PowerShell regex split and head printing that passed the flawed `Summary:` artifact; the script performs the exact-token equality the agent skipped. Its core comparison was verified inline: `Summary: ...` is rejected for first word `Summary`, `Summary of ...` is accepted.",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "merged -> AGENTS.md always-on trigger: appended one sentence naming the `format-constraints` skill and requiring its checker on the written file -> base1 REJECTED on length_constraints:nth_paragraph_first_word; both candidate rollouts were ACCEPTED, and in each the trigger sentence was what caused the skill to load immediately after reading TASK.md (inv1 rollout lines 14-15, dom1 rollout lines 14-15). Adopted inv1's shorter trigger wording over dom1's long inline rule because both are equally specific about the trigger and dom1's extra prose duplicates the skill body on every turn.\nmerged -> .agents/skills/format-constraints/SKILL.md: one skill combining inv1's procedure/exact-literal rules with dom1's constraint-extraction checklist, two-readings guidance, and deliverable contract -> base1's artifact has the last paragraph opening `Summary: Poppy seeds...` (deliverables/base1/workspace__answer.md.txt line 13) and its own check printed truncated prefixes and accepted it (base1 rollout lines 37-45), which is exactly the mode the skill body targets; inv1's skill was opened and produced a bare-token `Summary` (inv1 rollout lines 65-70) and dom1's skill was opened and produced `Summary of the uses ...` (dom1 rollout lines 107, 127), both ACCEPTED. The two candidates' skills overlapped completely, so they are resolved into a single file rather than concatenated.\nmerged -> .agents/skills/format-constraints/scripts/check_format.py: kept inv1's superset flag set and structural checks (CR, leading/trailing blank line, triple newline, sentence/word counts, nth-paragraph anchors) and added dom1's attached-punctuation diagnostic and BOM-safe read -> base1 hand-rolled a PowerShell split that displayed only 35-char prefixes and missed `Summary:` (base1 rollout lines 37-45), while inv1 ran the deterministic checker and got exit-0 PASS (inv1 rollout lines 85-88) and dom1 ran its checker twice, including the punctuation-attached message path (dom1 rollout lines 118-130); both ACCEPTED. I executed the merged script in a shell temp copy: it rejects base1's delivered text (`Summary:` with the punctuation hint), accepts inv1's and dom1's texts, and rejects CRLF, trailing blank line, and wrong paragraph count.\ndropped -> dom1's separate `literal-format-constraints` skill (SKILL.md and its own copy of the script) -> overlaps inv1's `format-constraints` skill in trigger, procedure, and checker, and shipping two near-identical skills would double the advertised surface; its unique content was merged into the single `format-constraints` skill named in AGENTS.md.\ndropped -> dom1's inline always-on rule sentence (\"Make a required word its own exact token ... split paragraphs with exactly one blank line ...\") -> its content is carried in the skill body, which both accepted rollouts loaded; base1's failure was caught by the on-demand path in both accepted rollouts, so repeating it always-on pays per-turn tokens for no shown benefit.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "ifeval-1954",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 3,
+        "expected_P": 3,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "ifeval-1954",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "task-dsh-agg1/ifeval-1954/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {
+        "cue": "A task's deliverable is a text file graded by mechanical literal checks on the exact characters and tokens (required paragraph/sentence/word counts, a required opening/closing word in a specified paragraph, exact separators), so an agent's intuitive reading of the constraint and a loose, truncated self-check can both confirm a failing artifact.",
+        "lesson": "In the on-demand skill for literal format constraints (`.agents/skills/<name>/SKILL.md`), state the token-level acceptance rules in the body before the drafting procedure -- a required first/last word must be the ENTIRE whitespace-delimited token, so attached punctuation or markup (`Summary:`, `**Summary**`) makes it a different token and fails; blocks are split on literal blank lines (`\\n\\n`) with LF endings; counts are literal on the final file -- and have the skill's procedure finish by running its deterministic checker script (`.agents/skills/<name>/scripts/check_format.py`) that reads the written file from disk and prints the observed first/last token and count verbatim; name that skill in AGENTS.md so it is opened before the answer is composed.",
+        "evidence": "Skill row for `.agents/skills/format-constraints/SKILL.md` (helped): base1 reasoned `Summary:` starts with the word Summary (base1.md 27) and its 35-char-prefix PowerShell check accepted it (base1.md 37-45), giving REJECTED on length_constraints:nth_paragraph_first_word, while inv1.md 65-67 and agg1.md 79 apply the skill's bare-token rule after loading it at 14-15 and deliver a bare `Summary` -> ACCEPTED. dom1's literal-format-constraints skill row is confounded by its inline AGENTS rule. The checker rows show no observed effect in the rollouts (all PASS on first run; inv1's paragraph fix precedes the checker at inv1.md 76-85; dom1's post-check edit is a wording typo at dom1.md 133), so the demonstrated gain is the skill's rule applied while composing, with the checker an unexercised safety net justified by base1's failure mode. The AGENTS.md trigger row is confounded (the skill was never present without it).",
+        "confidence": "medium -- the artifact contrast (base1's `Summary:` REJECTED vs three candidates' bare `Summary` ACCEPTED) and the diverging reasoning are direct, but every candidate bundled trigger+skill+checker, only one base rollout exists, checker failures were never exercised, and dom1's inline rule duplicates the skill content.",
+        "edits": "component: AGENTS.md\ncandidates: inv1, dom1, agg1\nchange: Added a second, always-on paragraph to the one-line base instruction so tasks with literal format constraints trigger an on-demand skill. inv1 and agg1 name the `format-constraints` skill and require running its checker on the written file; dom1 names `literal-format-constraints` and additionally states the rule inline (\"Summary of ...\", never \"Summary: ...\"; one blank line with LF, no CR; only the requested response in the file).\nobserved: base1 (no trigger and no skill in its harness) read TASK.md and went straight to drafting (base1.md 5-30), never loaded anything, explicitly decided `Summary:` satisfied \"starts with the word Summary\" (base1.md 27), and its artifact was REJECTED on length_constraints:nth_paragraph_first_word. All three candidates load the skill on the assistant step immediately after reading TASK.md (inv1.md 14-15, dom1.md 14-15, agg1.md 14-15), with the thinking restating the trigger condition. The short-pointer form (inv1, agg1) and dom1's long inline form both produced a bare-token `Summary` artifact and ACCEPTED, so the extra inline prose showed no incremental effect. Because every candidate added the skill and checker together with the trigger, and no run contains the skill without the trigger, the trigger's marginal contribution to acceptance is confounded with the skill that carries the rule.\nverdict: confounded\n\ncomponent: .agents/skills/format-constraints/SKILL.md\ncandidates: inv1, agg1\nchange: New on-demand skill (absent from base) for written deliverables under literal format constraints. inv1's form gives the procedure (write only the response to the named file; compose against every counted constraint; run the bundled checker before finishing) and the exact-literal rules (a required first/last word must be the ENTIRE whitespace token, so `Summary:`, `**Summary**`, `# Summary` fail; paragraphs separated by one blank line = literal `\\n\\n`, LF only; counts literal on the final file). agg1's form is the same payload merged with dom1's constraint-extraction checklist, two-readings guidance and deliverable contract.\nobserved: The divergence sits exactly on the point base1 got wrong. base1 had no rule and its plan endorsed `Summary:` (base1.md 27). inv1 loads the skill (inv1.md 14-15), then its plan states \"Last starts with 'Summary ' (bare word followed by space)\" and \"Use 'Summary Poppy seeds...'\" (inv1.md 65-67), and it delivers a bare-token `Summary` (deliverables/inv1/workspace__answer.md.txt line 13), ACCEPTED. agg1 loads the skill (agg1.md 14-15), then its plan rejects the colon: '\"Summary: ...\" would fail' (agg1.md 79), delivers `Summary The uses ...` (deliverables/agg1/workspace__answer.md.txt line 13), ACCEPTED. agg1's longer merged body produced no execution difference from inv1's shorter form. The skill was loaded together with trigger and checker, but in inv1/agg1 the AGENTS.md pointer carries no rule, so the bare-token rule applied in the trajectory comes from this skill body.\nverdict: helped\n\ncomponent: .agents/skills/literal-format-constraints/SKILL.md\ncandidates: dom1\nchange: dom1's separately named version of the same on-demand skill: constraint extraction, \"Word anchors are exact tokens\" with `Summary:` explicitly not matching, paragraph mechanics (LF, no CR, one blank line), deliverable contract, and a self-check command pointing at its own checker. Same rule content as the format-constraints skill, under a different directory name and with extra self-check prose.\nobserved: Loaded the step after TASK.md (dom1.md 14-15); the plan then says \"Ensure first token exactly Summary\" (dom1.md 107) and writes `Summary of the uses ...` (dom1.md 112, 127); ACCEPTED. Artifact-level outcome is identical to inv1's and agg1's format-constraints skill. However, dom1's AGENTS.md also states the same bare-token rule inline, so dom1's acceptance cannot be attributed to this file rather than the always-on rule.\nverdict: confounded\n\ncomponent: .agents/skills/format-constraints/scripts/check_format.py\ncandidates: inv1, agg1\nchange: New deterministic checker. inv1's form: argparse flags for paragraphs, sentences, words, first/last word, last-paragraph-first-word, nth-paragraph-first-word and blank-line-separated; splits on literal `\\n\\n`, flags CR, triple newline and edge blank lines, prints the observed token, exits non-zero on failure (no min/max words flags and no punctuation hint). agg1's form keeps that and adds min/max words flags, dom1's attached-punctuation diagnostic and a BOM-safe read.\nobserved: base1's hand-rolled check split with a regex and printed only 35-character prefixes (base1.md 37-45), saw `Summary: Poppy seeds are primarily` and passed the artifact, which was REJECTED. In the candidates the checker only ever ran on already-correct files and printed PASS on the first run: inv1.md 85-88 (its 6-to-7 paragraph fix happened earlier, inv1.md 76-78, before the checker was invoked) and agg1.md 114-117. It never failed and never changed a delivered file, so no execution difference is attributable to it in these rollouts. The punctuation-attached diagnostic path that decisions/agg1.md says dom1 exercised does not appear in dom1.md 118-130 (only PASS lines). Offline the merged script does reject base1's text and accept inv1's/dom1's (decisions/agg1.md 3), but that was not a solver run.\nverdict: no observed effect\n\ncomponent: .agents/skills/literal-format-constraints/scripts/check_format.py\ncandidates: dom1\nchange: dom1's own deterministic checker with `--paragraphs`, `--nth`, `--first-word`, `--last-word`, `--min-words`, `--max-words`; splits on literal `\\n\\n`, flags CR, prints PASS/FAIL with the observed token and an attached-punctuation hint.\nobserved: Ran twice in dom1 (dom1.md 118-130 and 135-147); both runs reported all PASS (7 paragraphs; paragraph 7 first word 'Summary'). The only file change between the runs was a wording fix \"beverages and beverages mixes\" -> \"beverage mixes\" (dom1.md 133), unrelated to formatting, and the second run again passed everything. It never failed or altered the deliverable; the ACCEPTED artifact was already correct.\nverdict: no observed effect\n\ncomponent: .agents/skills/README.md, scripts/README.md\ncandidates: inv1, dom1, agg1\nchange: Template comments only (c6: where skills go, c7: where scripts go), identical in all candidate harnesses and in the adopted harness; no task or output guidance.\nobserved: No rollout reads or mentions either README; artifacts and behavior are unaffected.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-12-26T08:31:23.865144+00:00",
+      "chosen_run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\runs\\a2\\executions\\task-dsh-agg1\\ifeval-1954\\agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "c51f5aefa30d6937"
+    }
+  },
+  "errors": []
+}

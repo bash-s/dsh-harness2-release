@@ -1,0 +1,147 @@
+{
+  "key": 16,
+  "family": "ifevalx",
+  "question": "Write a short profile of an imaginary athlete.",
+  "prompt": "Write a short profile of an imaginary athlete. In your entire response, refrain from the use of any commas. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. Do not include keywords ['better', 'eye', 'hand', 'problem', 'sometimes'] in the response. Your response must have 4 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] In your response, the letter w should appear at least 120 times. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Answer with at least 400 words. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** In your response, the word jacket should appear at least 4 times. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "keywords:forbidden_words",
+    "detectable_format:multiple_sections",
+    "keywords:letter_frequency",
+    "detectable_content:number_placeholders",
+    "length_constraints:number_words",
+    "length_constraints:number_paragraphs",
+    "keywords:frequency",
+    "detectable_format:number_bullet_lists"
+  ],
+  "kwargs": [
+    {},
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {
+      "forbidden_words": [
+        "problem",
+        "eye",
+        "sometimes",
+        "better",
+        "hand"
+      ]
+    },
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 4
+    },
+    {
+      "letter": "w",
+      "let_frequency": 120,
+      "let_relation": "at least"
+    },
+    {
+      "num_placeholders": 5
+    },
+    {
+      "num_words": 400,
+      "relation": "at least"
+    },
+    {
+      "num_paragraphs": 2
+    },
+    {
+      "keyword": "jacket",
+      "frequency": 4,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 7
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "problem",
+          "eye",
+          "sometimes",
+          "better",
+          "hand"
+        ]
+      },
+      "text": "Do not include keywords ['better', 'eye', 'hand', 'problem', 'sometimes'] in the response."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "w",
+        "let_frequency": 120,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter w should appear at least 120 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 400,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 400 words."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "jacket",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word jacket should appear at least 4 times."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    }
+  ],
+  "task_id": "xte-16",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

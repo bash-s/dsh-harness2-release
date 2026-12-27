@@ -1,0 +1,15 @@
+[1/1] ifeval-3624-old-base-ifeval-3624-r1-1798274324211346700: PASS (22.8s; failed=[])
+{
+  "task_id": "ifeval-3624",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\old-base",
+  "label": "old-base-ifeval-3624",
+  "passed": 1,
+  "total": 1,
+  "runs": [
+    {
+      "run_id": "ifeval-3624-old-base-ifeval-3624-r1-1798274324211346700",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

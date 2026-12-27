@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md` and verified that it meets all requirements: 7 paragraphs, title in `<<...>>`, 4 bullet points, 15+ sentences, 3+ placeholders, keywords included, forbidden words absent, and P.S. at the end.

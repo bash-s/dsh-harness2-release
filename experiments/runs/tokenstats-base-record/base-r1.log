@@ -1,0 +1,62 @@
+{
+  "task_id": "tokenstats",
+  "label": "base-r1",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\tokenstats-base1\\base",
+  "run_id": "tokenstats-base-r1-1798265481445536700",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\tokenstats-base1\\executions\\tokenstats-base-r1-1798265481445536700",
+  "wall_s": 13.4,
+  "grader": {
+    "passed": true,
+    "checks": 9,
+    "failed": [],
+    "details": [
+      {
+        "name": "tokenstats.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "basic",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "unicode_compat_casefold",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "punctuation_and_digits",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "bom_crlf",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "empty",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "eszett_casefold",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "combining_marks",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": null
+}

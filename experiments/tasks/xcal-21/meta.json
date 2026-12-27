@@ -1,0 +1,36 @@
+{
+  "key": 21,
+  "family": "ifevalx",
+  "question": "Describe your ideal weekend.",
+  "prompt": "Describe your ideal weekend. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your response should contain at least 9 sentences.",
+  "instruction_id_list": [
+    "detectable_format:title",
+    "length_constraints:number_sentences"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_sentences": 9,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 9,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 9 sentences."
+    }
+  ],
+  "task_id": "xcal-21",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

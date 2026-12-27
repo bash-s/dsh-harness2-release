@@ -1,0 +1,1 @@
+Created `answer.md` with the requested resume, wrapped in double quotation marks, and verified that it contains 5 all-caps words—fewer than 10.

@@ -1,0 +1,1 @@
+Created `answer.md` with the response: 7 paragraphs separated by two new lines, and the final paragraph begins with "Summary".

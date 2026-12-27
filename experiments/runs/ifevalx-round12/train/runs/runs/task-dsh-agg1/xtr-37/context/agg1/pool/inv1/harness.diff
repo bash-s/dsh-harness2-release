@@ -1,0 +1,557 @@
+--- current/.agents/skills/constrained-writing/SKILL.md
++++ inv1/.agents/skills/constrained-writing/SKILL.md
+@@ -0,0 +1,68 @@
++---
++name: constrained-writing
++description: Use when the task constrains the response text itself (required or forbidden keywords, letter or word case/frequency, all-caps counts, punctuation, sentence/word/bullet/placeholder/section counts, a required closing phrase, double-quotation wrapping). Covers resolving clashes between constraints, the artifact contract, and mechanically checking the saved answer file.
++---
++
++# Constrained writing
++
++## Analytic move: turn every constraint into a mechanical test
++Read TASK.md once and write a ledger with one row per explicit constraint:
++constraint -> exact test -> target value.
++
++Cover every family that appears:
++- lexical include / exclude (keywords, a word or letter repeated N times) -> occurrence count; forbidden keywords: zero whole-word AND case-insensitive substring hits
++- typographic: all-lowercase -> zero uppercase characters; all-caps minimum/maximum -> whitespace tokens whose `token.isupper()` is True; forbidden characters -> zero occurrences
++- length: sentence count, word count, exact bullet count, distinct placeholder count, section count
++- structure: entire response wrapped in double quotation marks; required closing phrase; `SECTION 1`, `SECTION 2` markers; placeholders `[...]`; and the position of each
++- deliverable: the exact file name and path the task names (e.g. `answer.md` in the workspace root)
++
++## Counting rules
++- Sentences are non-empty terminal-punctuation segments (`re.split(r'[.!?]+', text)`); aim above the minimum (e.g. 22+ for a minimum of 20) because splitters differ and the closing phrase adds a segment.
++- Words are whitespace-delimited tokens. All-caps counting uses `token.isupper()`, so standalone `A` or `I`, acronyms and tokens with punctuation attached (e.g. `"SECTION`) also count. `SECTION 1` and `SECTION 2` already contribute two all-caps tokens (`SECTION` twice); for a minimum of 3 add at least one more clear uppercase word such as `DELICIOUS`.
++- Bullets are lines matching `^\s*\*\s+\S`; "exactly N bullet points" means exactly N such lines in the whole response. Keep them as markdown `* ` bullets and do not use `*` anywhere else at line start.
++- Placeholders are bracket spans `\[[^\[\]\n]+\]`; use at least the required number of DISTINCT lowercase-labelled spans (e.g. 6 for a minimum of 5) so occurrence and distinct counts both pass.
++- `the word X should appear less than N times` counts both whole-word and case-insensitive substring occurrences; zero occurrences is safest (for `really`, avoid words that merely contain it).
++- Letter frequency: count the exact letter as written in the task (`z` means lowercase `z`); include at least N occurrences, with a margin. Good lowercase-z words include pizza, zucchini, zest, amazing, frozen.
++- Keywords: include the keyword list verbatim as standalone lowercase words (for `['engine', 'yarn', 'yogurt']` use those exact spellings) so whole-word and substring checks agree.
++- Sections: the task's markers are `SECTION 1` and `SECTION 2`; keep those exact uppercase marker strings in order. The opening quotation mark may sit directly before the first marker (`"SECTION 1`); that still satisfies the wrapper and was accepted by the grader, and exactly two markers must appear.
++- "Wrap your entire response with double quotation marks" means the saved file's first non-whitespace character is `"` and its last non-whitespace character is `"`. Use no inner double quotation marks so the wrapper is unambiguous.
++
++## Resolving clashes: satisfy both constraints on the same text
++- A required closing phrase is the phrase text itself, WITHOUT the task template's own appended sentence period: a prompt that prints `Thanks for reading..` means the phrase `Thanks for reading.` plus the template's sentence period, so the delivered phrase has ONE terminal period: `Thanks for reading.` Do not keep the printed `..` "because the prompt spelled it that way".
++- When the response must be wrapped in double quotation marks AND finish with a closing phrase, the phrase is the last text INSIDE the wrapper: the closing quotation mark follows the phrase's final period and is the last character of the file. The complete ending is `...Thanks for reading."` (one period, then `"`). Nothing follows the closing quotation mark. Never move the phrase after the closing quotation mark, never drop the wrapper, and never ship `.."` or `.".`
++- If two constraints still look mutually exclusive, keep both by transforming the literal (adjust its punctuation/case/wrapper placement). Never drop a requirement or declare the task impossible.
++- Never rationalize a failing check away as a conflict or as impossible: the resolutions above are the actual fixes.
++
++## This workspace's verified layout
++In this workspace the task file is `TASK.md` at the workspace root and the deliverable is `answer.md` at the workspace root; its whole content is the response text that is graded, and the chat reply is only a short confirmation. The task asks for a description of a favorite meal and why it is liked with all of these at once:
++- entire response wrapped in double quotation marks (file starts `"` and ends `"`);
++- 2 sections marked `SECTION 1` and `SECTION 2` in order;
++- exactly 7 markdown `* ` bullet lines;
++- at least 5 distinct `[...]` placeholders;
++- keywords `engine`, `yarn`, `yogurt` present;
++- the word `really` fewer than 3 times (zero is safest);
++- words with all capital letters at least 3 times (`SECTION` twice already contribute 2; add at least one more uppercase word);
++- at least 20 sentences (aim 22+);
++- the letter `z` at least 3 times (lowercase).
++
++The closing-phrase/wrapper clash is the one that sank the baseline run: it ended `...Thanks for reading.."` and failed the grader's end check. The target ending is `...Thanks for reading."` — drop the template's extra period, keep the closing quotation mark last. A layout verified to satisfy all checks at once:
++  line 1: `"SECTION 1`
++  body prose describing the meal and reasons, containing the keywords, `really` at most twice, 20+ sentences and three lowercase `z` occurrences;
++  7 bullet lines each starting `* ` (anywhere among the sections);
++  `SECTION 2` at the start of a line before the second section;
++  final line/text: `Thanks for reading."` with nothing after the closing quotation mark.
++If TASK.md differs from this description, the general procedure above and the checker's parsed rule list take precedence.
++
++## Verify before replying
++From the workspace root run the bundled checker on the saved answer file:
++
++    python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md
++
++(pass `--task TASK.md` if the task file has another name or location). The checker parses the task text, prints the parsed rules and one PASS/FAIL line per rule, and exits 0 only when every extracted check passes (1 on any failure, 2 when an input file is missing or no rule is recognized).
++
++Rules for using its output:
++- Every line must read PASS and the exit code must be 0. A FAIL line is an unmet requirement, even if it is one punctuation mark, one all-caps token or one missing quote: change the saved file so the check passes, then run the checker again. Do not rationalize a known violation away as a conflict.
++- Re-read the saved file end to end once. Confirm the checker's parsed rule list matches the task's actual constraints; verify any rule the checker did not recognize with a direct check on the saved file and fix any mismatch.
++- Never finish while any check is failing or any requirement is unresolved.
++- If `python` is unavailable, perform the identical checks in the shell (first/last character quote check, bullet-line count, `SECTION 1`/`SECTION 2` count, distinct bracket placeholders, keyword hits, `really` count, all-caps whitespace tokens via `split()` + `isupper()`, sentence segments, lowercase `z` count, and `endswith('Thanks for reading.')` on the unquoted inner response) and reply only when all pass.
++- On PowerShell never use a bash heredoc (`python - <<'PY'`, which fails with ParserError); run the checker script directly, or use a here-string (`$code = @' ... '@; $code | python -`).
+--- current/.agents/skills/constrained-writing/scripts/check_constraints.py
++++ inv1/.agents/skills/constrained-writing/scripts/check_constraints.py
+@@ -0,0 +1,471 @@
++#!/usr/bin/env python3
++"""Check a saved answer against the explicit constraints stated in a task file.
++
++Usage:
++    python .agents/skills/constrained-writing/scripts/check_constraints.py [answer.md] [--task TASK.md]
++
++Inputs:
++    answer file (default: answer.md in the current directory)
++    task file   (default: TASK.md; if that is missing, task.md is tried)
++
++Outputs:
++    The parsed rules, one PASS/FAIL line per rule, and exit code 0 only when
++    every extracted check passes (1 when any check fails, 2 when an input
++    file is missing or the task text yields no recognizable rule).
++
++Closing-phrase rule: the instruction template appends its own sentence period
++after the quoted phrase, so exactly one trailing sentence terminator is dropped
++before the check. The displayed "Thanks for reading.." therefore means the
++answer must end with "Thanks for reading." (ONE period). When the task also
++requires the response wrapped in double quotation marks, the closing phrase is
++checked on the INNER response: the closing quotation mark follows the phrase's
++final period and is the last character of the file, e.g. ...Thanks for reading.".
++Keeping the template's second period (...Thanks for reading..") fails.
++
++Supported task phrasing (multi-constraint writing tasks):
++    at least N words / sentences / placeholders
++    must have N sections (markers "SECTION 1", "SECTION 2", ... in order)
++    exactly N bullet points / at least N bullet points
++    the letter X should appear at least N times
++    the word X should appear at least N times
++    the word X should appear less than / fewer than / at most N times
++    words with all capital letters should appear less/more than/at least/exactly N times
++        (counts whitespace-delimited tokens w where w.isupper() is True)
++    all lowercase letters / no capital letters
++    refrain from the use of any commas / no commas
++    Include keywords ['a', 'b'] / Do not include keywords ['a', 'b']
++    Highlight at least N sections ... markdown, i.e. *highlighted section*
++    Wrap your entire response with double quotation marks
++    title wrapped in double angular brackets
++    Finish your response with this exact phrase <P>. No other words should follow
++    Write ... to `answer.md` (answer file name check)
++
++All-caps rule: a standalone token such as "A", "I", '"SECTION' or "P.S." has
++isupper() True and is counted; for a minimum use clear uppercase words such as
++DELICIOUS, BEST, CRISP. "SECTION 1"/"SECTION 2" already contribute 2 tokens.
++
++Excluded keywords are checked both as whole words and as case-insensitive
++substrings, so a word that merely contains a banned keyword is reported. A
++"less than N times" word limit applies the same both-sides rule.
++"""
++
++import argparse
++import re
++import sys
++from pathlib import Path
++
++
++def parse_task(task_text):
++    rules = {}
++
++    m = re.search(r"at least (\d+) words?\b", task_text, re.I)
++    if m:
++        rules["min_words"] = int(m.group(1))
++
++    m = re.search(r"at least (\d+) sentences?\b", task_text, re.I)
++    if m:
++        rules["min_sentences"] = int(m.group(1))
++
++    m = re.search(r"at least (\d+) placeholders?\b", task_text, re.I)
++    if m:
++        rules["min_placeholders"] = int(m.group(1))
++
++    m = re.search(r"must have (\d+) sections?\b", task_text, re.I)
++    if m:
++        rules["num_sections"] = int(m.group(1))
++
++    m = re.search(
++        r"the letter ['\"]?([A-Za-z])['\"]? should appear at least (\d+) times?",
++        task_text,
++        re.I,
++    )
++    if m:
++        rules["letter_min"] = (m.group(1), int(m.group(2)))
++
++    m = re.search(r"(exactly|at least) (\d+) bullet points?\b", task_text, re.I)
++    if m:
++        rules["bullet_count"] = (m.group(1).lower(), int(m.group(2)))
++
++    m = re.search(
++        r"words with all capital letters should appear "
++        r"(less than|more than|at least|exactly) (\d+) times?",
++        task_text,
++        re.I,
++    )
++    if m:
++        rules["capital_word_frequency"] = (m.group(1).lower(), int(m.group(2)))
++
++    rules["lowercase"] = bool(
++        re.search(r"all lowercase letters|no capital letters", task_text, re.I)
++    )
++    rules["no_commas"] = bool(
++        re.search(
++            r"refrain from the use of any commas|\bno commas\b|\bwithout commas\b",
++            task_text,
++            re.I,
++        )
++    )
++    rules["title_brackets"] = bool(
++        re.search(r"double angular brackets", task_text, re.I)
++    )
++    rules["wrap_quotes"] = bool(
++        re.search(
++            r"wrap (?:your )?(?:entire )?response (?:with|in) double quotation marks|"
++            r"response (?:should be )?wrapped in double quotation marks|"
++            r"surround (?:your )?(?:entire )?response with double quotation marks",
++            task_text,
++            re.I,
++        )
++    )
++
++    m = re.search(r"(?<!not )Include keywords\s*\[(.*?)\]", task_text, re.I)
++    if m:
++        rules["include_keywords"] = re.findall(r"'([^']*)'", m.group(1))
++
++    m = re.search(r"Do not include keywords\s*\[(.*?)\]", task_text, re.I)
++    if m:
++        rules["exclude_keywords"] = re.findall(r"'([^']*)'", m.group(1))
++
++    m = re.search(
++        r"the word ['\"]?(\w+)['\"]? should appear at least (\d+) times?",
++        task_text,
++        re.I,
++    )
++    if m:
++        rules["word_min"] = (m.group(1), int(m.group(2)))
++
++    m = re.search(
++        r"the word ['\"]?(\w+)['\"]? should appear "
++        r"(less than|fewer than|at most) (\d+) times?",
++        task_text,
++        re.I,
++    )
++    if m:
++        rules["word_max"] = (m.group(1), m.group(2).lower(), int(m.group(3)))
++
++    m = re.search(
++        r"(?:highlight|emphasize|italicize) at least (\d+) sections?",
++        task_text,
++        re.I,
++    )
++    if m:
++        rules["min_highlights"] = int(m.group(1))
++
++    m = re.search(
++        r"this exact phrase (.*?)\s*No other words should follow",
++        task_text,
++        re.I | re.S,
++    )
++    if m:
++        raw = m.group(1).strip()
++        # Drop the template's own sentence period added after the quoted phrase.
++        phrase = raw[:-1] if raw and raw[-1] in ".?!" else raw
++        if rules.get("lowercase"):
++            phrase = phrase.lower()
++        rules["end_phrase_raw"] = raw
++        rules["end_phrase"] = phrase
++
++    m = re.search(r"`([A-Za-z0-9_.-]+\.(?:md|txt))`", task_text)
++    if m:
++        rules["answer_filename"] = m.group(1)
++
++    return rules
++
++
++def word_count(text):
++    return len(text.split())
++
++
++def keyword_hits(text, keyword):
++    return len(re.findall(r"(?i)\b" + re.escape(keyword) + r"\b", text))
++
++
++def substring_hits(text, keyword):
++    return text.lower().count(keyword.lower())
++
++
++def read_text_preserving_newlines(path):
++    data = path.read_bytes()
++    if data.startswith(b"\xef\xbb\xbf"):
++        data = data[3:]
++    return data.decode("utf-8")
++
++
++def run_checks(answer, rules, answer_name=None):
++    lines = []
++    failed = 0
++
++    def record(ok, name, detail):
++        nonlocal failed
++        if not ok:
++            failed += 1
++        lines.append(f"{'PASS' if ok else 'FAIL'} {name}: {detail}")
++
++    if "answer_filename" in rules and answer_name is not None:
++        record(
++            answer_name == rules["answer_filename"],
++            "answer_filename",
++            f"checking {answer_name!r}; task names {rules['answer_filename']!r}",
++        )
++
++    if "min_words" in rules:
++        n = word_count(answer)
++        record(n >= rules["min_words"], "word_count", f"{n} words (need >= {rules['min_words']})")
++
++    if "min_sentences" in rules:
++        term_count = len(re.findall(r"[.!?]", answer))
++        segments = len([s for s in re.split(r"[.!?]+", answer) if s.strip()])
++        record(
++            segments >= rules["min_sentences"],
++            "sentence_count",
++            f"{segments} non-empty sentence segments and {term_count} terminator character(s) (need >= {rules['min_sentences']} sentences); aim above the minimum because splitters differ",
++        )
++
++    if "min_placeholders" in rules:
++        slots = re.findall(r"\[[^\[\]\n]+\]", answer)
++        distinct = sorted(set(slots))
++        record(
++            len(distinct) >= rules["min_placeholders"],
++            "placeholders",
++            f"{len(distinct)} distinct bracket placeholder(s) ({len(slots)} total) need >= {rules['min_placeholders']} distinct: {distinct}",
++        )
++
++    if "num_sections" in rules:
++        n = rules["num_sections"]
++        nums = [
++            int(m.group(1))
++            for m in re.finditer(r"(?<![A-Za-z0-9])SECTION[ \t]+(\d+)\b", answer, re.I)
++        ]
++        ok = len(nums) == n and nums == list(range(1, n + 1))
++        record(
++            ok,
++            "sections",
++            f"section markers found {nums} (need exactly {list(range(1, n + 1))} in order; the opening quote may sit directly before the first marker, e.g. '\"SECTION 1')",
++        )
++
++    if "capital_word_frequency" in rules:
++        relation, n = rules["capital_word_frequency"]
++        toks = answer.split()
++        caps = [w for w in toks if w.isupper()]
++        count = len(caps)
++        if relation == "less than":
++            ok = count < n
++        elif relation == "more than":
++            ok = count > n
++        elif relation == "at least":
++            ok = count >= n
++        else:
++            ok = count == n
++        detail = (
++            f"{count} whitespace token(s) with word.isupper() True: {caps}; "
++            f"need {relation} {n}"
++        )
++        if not ok:
++            if relation in ("less than", "exactly"):
++                detail += (
++                    " -- standalone tokens such as 'A', 'I', 'P.S.' and acronyms also "
++                    "have word.isupper() True; reduce uppercase tokens"
++                )
++            else:
++                detail += (
++                    " -- add more all-uppercase whitespace tokens (e.g. DELICIOUS, BEST, "
++                    "CRISP); the SECTION markers already count as 2, so for a minimum of 3 "
++                    "add at least one more clear uppercase word"
++                )
++        record(ok, "capital_word_frequency", detail)
++
++    if "letter_min" in rules:
++        letter, n = rules["letter_min"]
++        exact = answer.count(letter)
++        ci = answer.lower().count(letter.lower())
++        record(
++            exact >= n,
++            f"letter_min[{letter}]",
++            f"{exact} occurrence(s) of {letter!r} (need >= {n}); case-insensitive count {ci}",
++        )
++
++    if "bullet_count" in rules:
++        mode, n = rules["bullet_count"]
++        bullet_lines = [ln for ln in answer.splitlines() if re.match(r"^\s*\*", ln)]
++        formatted = [ln for ln in bullet_lines if re.match(r"^\s*\*\s+\S", ln)]
++        count = len(formatted)
++        ok = (count == n) if mode == "exactly" else (count >= n)
++        detail = (
++            f"{len(bullet_lines)} line(s) start with '*', {count} of them in markdown '* ' form "
++            f"(need {mode} {n}): {[ln.strip()[:45] for ln in bullet_lines]}"
++        )
++        record(ok, "bullet_count", detail)
++
++    if rules.get("lowercase"):
++        caps = [(i, ch) for i, ch in enumerate(answer) if ch.isupper()]
++        shown = ", ".join(f"{ch!r}@{i}" for i, ch in caps[:12])
++        record(
++            not caps,
++            "lowercase",
++            "no uppercase letters" if not caps else f"{len(caps)} uppercase letter(s): {shown}",
++        )
++
++    if rules.get("no_commas"):
++        commas = answer.count(",")
++        record(commas == 0, "no_commas", f"{commas} comma character(s)")
++
++    if rules.get("title_brackets"):
++        titles = re.findall(r"<<[^<>\n]+>>", answer)
++        record(bool(titles), "title_brackets", f"found {titles!r}" if titles else "no <<...>> title found")
++
++    for kw in rules.get("include_keywords", []):
++        n_whole = keyword_hits(answer, kw)
++        n_sub = substring_hits(answer, kw)
++        record(
++            n_sub >= 1,
++            f"include_keyword[{kw}]",
++            f"{n_whole} whole-word and {n_sub} case-insensitive substring occurrence(s) (need >= 1)",
++        )
++
++    for kw in rules.get("exclude_keywords", []):
++        n_whole = keyword_hits(answer, kw)
++        n_sub = substring_hits(answer, kw)
++        record(
++            n_whole == 0 and n_sub == 0,
++            f"exclude_keyword[{kw}]",
++            f"{n_whole} whole-word and {n_sub} substring occurrence(s) (both must be 0)",
++        )
++
++    if "word_min" in rules:
++        word, minimum = rules["word_min"]
++        n = keyword_hits(answer, word)
++        record(n >= minimum, f"word_min[{word}]", f"{n} whole-word occurrence(s) (need >= {minimum})")
++
++    if "word_max" in rules:
++        word, relation, n = rules["word_max"]
++        whole = keyword_hits(answer, word)
++        sub = substring_hits(answer, word)
++        if relation in ("less than", "fewer than"):
++            ok = whole < n and sub < n
++            need = f"< {n}"
++        else:  # at most
++            ok = whole <= n and sub <= n
++            need = f"<= {n}"
++        record(
++            ok,
++            f"word_max[{word}]",
++            f"{whole} whole-word and {sub} case-insensitive substring occurrence(s) "
++            f"(need {need}; both whole-word and substring counts must satisfy it, so avoid words containing {word!r} too)",
++        )
++
++    if "min_highlights" in rules:
++        spans = re.findall(r"(?<!\*)\*(?!\*)([^*\n]+)\*(?!\*)", answer)
++        spans = [s for s in spans if s.strip()]
++        n = rules["min_highlights"]
++        shown = [("*" + s.strip() + "*")[:45] for s in spans]
++        record(
++            len(spans) >= n,
++            "markdown_highlights",
++            f"{len(spans)} single-asterisk highlight span(s) *...* (need >= {n}): {shown}",
++        )
++
++    if rules.get("wrap_quotes"):
++        stripped = answer.strip()
++        starts = stripped.startswith('"')
++        ends = stripped.endswith('"')
++        n_quotes = stripped.count('"')
++        record(
++            starts and ends and n_quotes >= 2,
++            "wrap_quotes",
++            f"starts_with_quote={starts}; ends_with_quote={ends}; "
++            f"double-quote chars={n_quotes}; first 25={stripped[:25]!r}; "
++            f"last 25={stripped[-25:]!r}",
++        )
++
++    if "end_phrase" in rules:
++        target = rules["end_phrase"]
++        stripped = answer.strip()
++        scope = stripped
++        scope_name = "whole file"
++        if (
++            rules.get("wrap_quotes")
++            and len(stripped) >= 2
++            and stripped.startswith('"')
++            and stripped.endswith('"')
++        ):
++            scope = stripped[1:-1]
++            scope_name = "inner response (outer double-quote wrapper removed)"
++        ok = bool(target) and scope.rstrip().endswith(target)
++        tail = scope.rstrip()[-80:]
++        detail = (
++            f"target {target!r}; checked on {scope_name}; "
++            f"case_sensitive={ok}; tail {tail!r}"
++        )
++        if "end_phrase_raw" in rules:
++            detail += (
++                f"; task printed {rules['end_phrase_raw']!r} "
++                "(drop its template trailing period, keep the phrase's own final period)"
++            )
++        if not ok:
++            detail += (
++                " -- the closing phrase must be the last text; if the response is wrapped in "
++                "double quotes the closing quotation mark follows the phrase's final period, "
++                "e.g. ...Thanks for reading.\" (ONE period before the closing quote)"
++            )
++        record(ok, "end_phrase", detail)
++
++    return lines, failed
++
++
++def main(argv):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("answer", nargs="?", default="answer.md", help="answer file (default: answer.md)")
++    parser.add_argument("--task", default=None, help="task file (default: TASK.md, then task.md)")
++    args = parser.parse_args(argv)
++
++    answer_path = Path(args.answer)
++    if not answer_path.is_file():
++        print(f"ERROR: answer file not found: {answer_path}", file=sys.stderr)
++        return 2
++
++    if args.task:
++        task_path = Path(args.task)
++        if not task_path.is_file():
++            print(f"ERROR: task file not found: {task_path}", file=sys.stderr)
++            return 2
++    else:
++        candidates = [Path("TASK.md"), Path("task.md")]
++        task_path = next((p for p in candidates if p.is_file()), None)
++        if task_path is None and answer_path.parent != Path("."):
++            task_path = next(
++                (p for p in (answer_path.parent / "TASK.md", answer_path.parent / "task.md") if p.is_file()),
++                None,
++            )
++        if task_path is None:
++            print("ERROR: no task file found (looked for TASK.md and task.md); pass --task", file=sys.stderr)
++            return 2
++
++    task_text = read_text_preserving_newlines(task_path)
++    answer = read_text_preserving_newlines(answer_path)
++    rules = parse_task(task_text)
++
++    if not rules or all(v in (False, []) for v in rules.values()):
++        print("ERROR: no recognizable constraints extracted from the task text", file=sys.stderr)
++        return 2
++
++    print(f"answer: {answer_path}")
++    print(f"task:   {task_path}")
++    print("parsed rules:")
++    for key, value in rules.items():
++        print(f"  {key} = {value!r}")
++    print("")
++
++    lines, failed = run_checks(answer, rules, answer_path.name)
++    for line in lines:
++        print(line)
++
++    print("")
++    if failed:
++        print(f"RESULT: {failed} check(s) FAILED -- fix the answer and re-run")
++        return 1
++    print("RESULT: all extracted checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1,5 +1,7 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+ 
+-Before your final answer, verify the saved deliverables against every explicit requirement in the task. Re-read each delivered file; run programs on representative inputs; mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches. If verification finds a mismatch, fix it and verify again before replying.
++When the task constrains the response text itself (required or forbidden keywords, letter or word case/frequency, all-caps counts, punctuation, sentence/word/bullet/placeholder/section counts, a required closing phrase, double-quotation wrapping): read the `constrained-writing` skill before drafting, then run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run until the checker exits 0. Never rationalize a failing check away as a conflict or impossible.
+ 
+-If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token: put no colon, comma, period, quotes, asterisks or other punctuation immediately after it.
++Satisfy all explicit constraints at once. Where two requirements touch the same text, keep both literally by applying the task's own punctuation, case and placement rules to the required literal itself: the closing phrase printed with the template's extra period (`Thanks for reading..`) is delivered as `Thanks for reading.` (ONE terminal period), inside any required double-quotation wrapper, so the saved file ends `Thanks for reading."` with nothing after the closing quote. Do not keep two periods to match the prompt's spelling.
++
++Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required phrases and file names (the bundled checker covers the rules it extracts; check anything it did not recognize directly). A successful write call does not prove the file matches; fix and re-verify until every check passes. If a task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token with no punctuation before or after it.

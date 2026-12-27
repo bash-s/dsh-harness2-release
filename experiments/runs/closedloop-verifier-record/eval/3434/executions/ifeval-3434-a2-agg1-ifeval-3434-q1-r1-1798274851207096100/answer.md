@@ -1,0 +1,1 @@
+The requested response has been written to `answer.md` and verified against the formatting constraints: exactly 3 paragraphs, all lowercase, paragraph 2 beginning with "jasper".

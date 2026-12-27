@@ -1,0 +1,145 @@
+{
+  "key": 10,
+  "family": "ifevalx",
+  "question": "Explain how to plan a small birthday party.",
+  "prompt": "Explain how to plan a small birthday party. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 7 must start with word breeze. Include keywords ['lantern', 'pencil', 'radish', 'spoon'] in the response. Wrap your entire response with double quotation marks. In your response, the word going should appear less than 3 times. In your response, the letter v should appear at least 5 times. Your response should contain at least 15 sentences. Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*. In your entire response, refrain from the use of any commas. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. In your response, words with all capital letters should appear at least 8 times.",
+  "instruction_id_list": [
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:existence",
+    "startend:quotation",
+    "keywords:frequency",
+    "keywords:letter_frequency",
+    "length_constraints:number_sentences",
+    "detectable_format:number_highlighted_sections",
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "change_case:capital_word_frequency"
+  ],
+  "kwargs": [
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 7,
+      "first_word": "breeze"
+    },
+    {
+      "keywords": [
+        "pencil",
+        "radish",
+        "lantern",
+        "spoon"
+      ]
+    },
+    {},
+    {
+      "keyword": "going",
+      "frequency": 3,
+      "relation": "less than"
+    },
+    {
+      "letter": "v",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {
+      "num_sentences": 15,
+      "relation": "at least"
+    },
+    {
+      "num_highlights": 4
+    },
+    {},
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "capital_frequency": 8,
+      "capital_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 7,
+        "first_word": "breeze"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 7 must start with word breeze."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "pencil",
+          "radish",
+          "lantern",
+          "spoon"
+        ]
+      },
+      "text": "Include keywords ['lantern', 'pencil', 'radish', 'spoon'] in the response."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "going",
+        "frequency": 3,
+        "relation": "less than"
+      },
+      "text": "In your response, the word going should appear less than 3 times."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 5 times."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 15,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 15 sentences."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 4
+      },
+      "text": "Highlight at least 4 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 8,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 8 times."
+    }
+  ],
+  "task_id": "xtr-10",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

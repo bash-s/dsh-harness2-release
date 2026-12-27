@@ -1,0 +1,69 @@
+start 20:55:25
+re-running the base harness on 31 anchors, 2 more times each
+PASS xtr-06     base-recheck1   40.0s 
+PASS xtr-05     base-recheck1   41.4s 
+FAIL xtr-05     base-recheck2   49.5s change_case
+FAIL xtr-01     base-recheck1   33.6s change_case
+PASS xtr-01     base-recheck2   39.6s 
+PASS xtr-06     base-recheck2   63.7s 
+PASS xtr-12     base-recheck2   36.2s 
+PASS xtr-12     base-recheck1   53.4s 
+PASS xtr-14     base-recheck1   36.5s 
+PASS xtr-04     base-recheck1   32.2s 
+PASS xtr-14     base-recheck2   40.0s 
+PASS xtr-04     base-recheck2   38.0s 
+PASS xtr-17     base-recheck1   37.4s 
+PASS xtr-17     base-recheck2   39.4s 
+PASS xtr-11     base-recheck1   53.6s 
+PASS xtr-08     base-recheck1   36.2s 
+PASS xtr-11     base-recheck2   44.4s 
+PASS xtr-08     base-recheck2   40.1s 
+FAIL xtr-03     base-recheck1   35.1s startend
+PASS xtr-03     base-recheck2   49.8s 
+PASS xtr-13     base-recheck1   32.5s 
+PASS xtr-13     base-recheck2   50.7s 
+PASS xtr-07     base-recheck1   58.4s 
+PASS xtr-07     base-recheck2   53.9s 
+PASS xtr-20     base-recheck1   40.6s 
+PASS xtr-20     base-recheck2   51.8s 
+PASS xtr-18     base-recheck1   48.2s 
+PASS xtr-18     base-recheck2   46.9s 
+PASS xtr-35     base-recheck1   39.9s 
+PASS xtr-15     base-recheck1   58.9s 
+PASS xtr-35     base-recheck2   44.0s 
+PASS xtr-15     base-recheck2   95.7s 
+PASS xtr-33     base-recheck1   43.6s 
+PASS xtr-33     base-recheck2   43.7s 
+PASS xtr-26     base-recheck1   44.7s 
+PASS xtr-26     base-recheck2   50.6s 
+PASS xtr-39     base-recheck1   45.0s 
+PASS xtr-39     base-recheck2   43.4s 
+PASS xtr-36     base-recheck1   52.8s 
+PASS xtr-36     base-recheck2   37.2s 
+PASS xtr-23     base-recheck1   56.8s 
+PASS xtr-32     base-recheck1   38.5s 
+PASS xtr-23     base-recheck2   60.5s 
+PASS xtr-32     base-recheck2   42.8s 
+PASS xtr-21     base-recheck1   39.2s 
+PASS xtr-21     base-recheck2   37.0s 
+PASS xtr-31     base-recheck1   34.1s 
+PASS xtr-31     base-recheck2   34.4s 
+PASS xtr-30     base-recheck1   56.2s 
+PASS xtr-22     base-recheck1   32.7s 
+PASS xtr-30     base-recheck2   46.0s 
+PASS xtr-22     base-recheck2   41.2s 
+PASS xtr-24     base-recheck2   34.7s 
+PASS xtr-24     base-recheck1   41.7s 
+PASS xtr-29     base-recheck1   38.9s 
+PASS xtr-27     base-recheck1   48.8s 
+PASS xtr-27     base-recheck2   50.9s 
+FAIL xtr-29     base-recheck2   37.6s startend
+PASS xtr-25     base-recheck2   38.0s 
+PASS xtr-25     base-recheck1   43.7s 
+PASS xtr-28     base-recheck2   53.2s 
+PASS xtr-28     base-recheck1   79.2s 
+base passes per anchor: {passes: tasks} = {'2': ['xtr-05', 'xtr-01', 'xtr-03', 'xtr-29'], '3': ['xtr-06', 'xtr-12', 'xtr-14', 'xtr-04', 'xtr-17', 'xtr-11', 'xtr-08', 'xtr-13', 'xtr-07', 'xtr-20', 'xtr-18', 'xtr-15', 'xtr-35', 'xtr-33', 'xtr-26', 'xtr-39', 'xtr-36', 'xtr-23', 'xtr-32', 'xtr-21', 'xtr-31', 'xtr-30', 'xtr-22', 'xtr-24', 'xtr-27', 'xtr-25', 'xtr-28']}
+anchors the base passed every time: 27 of 31
+anchors from screening: 31 -> ['xtr-01', 'xtr-03', 'xtr-04', 'xtr-05', 'xtr-06', 'xtr-07', 'xtr-08', 'xtr-11', 'xtr-12', 'xtr-13', 'xtr-14', 'xtr-15', 'xtr-17', 'xtr-18', 'xtr-20', 'xtr-21', 'xtr-22', 'xtr-23', 'xtr-24', 'xtr-25', 'xtr-26', 'xtr-27', 'xtr-28', 'xtr-29', 'xtr-30', 'xtr-31', 'xtr-32', 'xtr-33', 'xtr-35', 'xtr-36', 'xtr-39']
+left out as never solved: []
+[1] xtr-02: base1=False chosen=agg1 new_harness=True 627.7s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28

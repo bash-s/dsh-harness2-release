@@ -1,0 +1,3 @@
+Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+
+Format constraints naming exact counts, a required first/last word, or exact separators are checked literally on the delivered file. Make a required word its own exact token ("Summary of ...", never "Summary: ..."), split paragraphs with exactly one blank line (two LF newlines, no CR), and put only the requested response in that file. When TASK.md states such a constraint, open the `literal-format-constraints` skill and run its checker before finishing.

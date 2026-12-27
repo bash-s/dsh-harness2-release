@@ -1,0 +1,5 @@
+Explain why teamwork matters in a project. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, words with all capital letters should appear less than 2 times. Answer with less than 120 words. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 5 must start with word elm. In your entire response, refrain from the use of any commas. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Include keywords ['jasmine', 'mirror', 'sapphire'] in the response. Do not include keywords ['anything', 'eye', 'nature', 'really'] in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

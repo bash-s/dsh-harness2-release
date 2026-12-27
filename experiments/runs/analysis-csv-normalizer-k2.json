@@ -1,0 +1,86 @@
+{
+  "wall_s": 1094.7,
+  "source_summary": "C:\\Users\\<user>\\.dsh\\harness2\\runs\\runs\\task-dsh-agg2\\csv-normalizer-k2\\summary.json",
+  "results": {
+    "base1": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": false,
+        "commarow": false,
+        "huge": false,
+        "exponent": false
+      }
+    },
+    "base2": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": true,
+        "commarow": true,
+        "huge": false,
+        "exponent": true
+      }
+    },
+    "inv1": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": false,
+        "commarow": true,
+        "huge": true,
+        "exponent": true
+      }
+    },
+    "dom1": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": false,
+        "commarow": true,
+        "huge": true,
+        "exponent": true
+      }
+    },
+    "inv2": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": true,
+        "commarow": true,
+        "huge": true,
+        "exponent": true
+      }
+    },
+    "dom2": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": true,
+        "commarow": true,
+        "huge": false,
+        "exponent": true
+      }
+    },
+    "agg1": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": true,
+        "commarow": true,
+        "huge": true,
+        "exponent": true
+      }
+    },
+    "agg2": {
+      "grader_v1_passed": true,
+      "grader_v1_failed": [],
+      "edges": {
+        "leadblank": true,
+        "commarow": true,
+        "huge": true,
+        "exponent": true
+      }
+    }
+  }
+}

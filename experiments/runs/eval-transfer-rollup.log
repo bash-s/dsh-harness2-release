@@ -1,0 +1,21 @@
+[1/2] jsonl-rollup-transfer-rollup-r1-1798262111657957500: PASS (64.1s; failed=[])
+[2/2] jsonl-rollup-transfer-rollup-r2-1798262176004154200: PASS (65.3s; failed=[])
+{
+  "task_id": "jsonl-rollup",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\csv-normalizer-agg1",
+  "label": "transfer-rollup",
+  "passed": 2,
+  "total": 2,
+  "runs": [
+    {
+      "run_id": "jsonl-rollup-transfer-rollup-r1-1798262111657957500",
+      "passed": true,
+      "failed": []
+    },
+    {
+      "run_id": "jsonl-rollup-transfer-rollup-r2-1798262176004154200",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

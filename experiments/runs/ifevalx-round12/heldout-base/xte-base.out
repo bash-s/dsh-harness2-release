@@ -1,0 +1,124 @@
+90 rollouts over 30 tasks, 3 at a time, harness=base
+PASS xte-20     base-r1      46.5s 
+PASS xte-28     base-r2      49.2s 
+FAIL xte-02     base-r2      56.5s change_case
+FAIL xte-30     base-r1      34.7s change_case
+PASS xte-11     base-r2      37.1s 
+PASS xte-19     base-r2      46.7s 
+PASS xte-09     base-r1      42.0s 
+PASS xte-16     base-r2      48.9s 
+PASS xte-13     base-r2      39.5s 
+PASS xte-17     base-r2      43.5s 
+FAIL xte-25     base-r1      45.8s startend
+PASS xte-06     base-r1      61.2s 
+FAIL xte-05     base-r2      48.7s startend
+PASS xte-13     base-r3      32.1s 
+PASS xte-06     base-r2      37.6s 
+PASS xte-08     base-r2      29.9s 
+PASS xte-24     base-r2      33.8s 
+FAIL xte-22     base-r2      35.7s change_case
+PASS xte-26     base-r1      32.8s 
+PASS xte-04     base-r3      33.5s 
+PASS xte-12     base-r1      45.3s 
+PASS xte-08     base-r1      24.5s 
+FAIL xte-03     base-r1      25.1s startend
+PASS xte-16     base-r1      51.3s 
+PASS xte-01     base-r3      29.1s 
+PASS xte-08     base-r3      27.5s 
+FAIL xte-21     base-r3      48.6s startend
+PASS xte-06     base-r3      49.4s 
+PASS xte-25     base-r2      49.9s 
+PASS xte-05     base-r1      26.3s 
+FAIL xte-07     base-r2      25.8s change_case
+PASS xte-13     base-r1      29.1s 
+PASS xte-11     base-r1      35.2s 
+PASS xte-29     base-r3      30.9s 
+PASS xte-27     base-r2      38.7s 
+FAIL xte-30     base-r3      38.1s change_case
+PASS xte-14     base-r2      24.6s 
+PASS xte-14     base-r3      28.1s 
+PASS xte-20     base-r3      61.1s 
+FAIL xte-25     base-r3      36.0s startend
+FAIL xte-04     base-r2      28.2s startend
+PASS xte-14     base-r1      27.8s 
+FAIL xte-27     base-r1      43.2s length_constraints
+PASS xte-24     base-r1      36.0s 
+FAIL xte-03     base-r3      30.8s startend
+PASS xte-17     base-r3      24.4s 
+FAIL xte-30     base-r2      46.2s change_case
+FAIL xte-23     base-r1      28.8s change_case
+PASS xte-10     base-r2      34.1s 
+PASS xte-19     base-r1      49.7s 
+PASS xte-10     base-r1      30.1s 
+PASS xte-26     base-r3      32.4s 
+FAIL xte-05     base-r3      46.5s startend
+PASS xte-11     base-r3      32.9s 
+FAIL xte-15     base-r1      27.9s startend
+PASS xte-18     base-r2      31.1s 
+FAIL xte-02     base-r1      32.4s change_case
+PASS xte-28     base-r1      41.9s 
+PASS xte-18     base-r3      34.7s 
+FAIL xte-02     base-r3      38.0s change_case
+FAIL xte-22     base-r1      17.6s change_case
+PASS xte-18     base-r1      35.8s 
+PASS xte-22     base-r3      35.5s 
+PASS xte-23     base-r3      30.9s 
+PASS xte-04     base-r1      40.1s 
+FAIL xte-03     base-r2      33.2s startend
+PASS xte-09     base-r2      74.4s 
+PASS xte-09     base-r3      54.8s 
+FAIL xte-15     base-r2      46.9s startend
+FAIL xte-07     base-r3      25.5s change_case
+PASS xte-27     base-r3      47.3s 
+PASS xte-28     base-r3      32.0s 
+PASS xte-19     base-r3      41.7s 
+PASS xte-01     base-r1      25.3s 
+PASS xte-10     base-r3      39.9s 
+PASS xte-24     base-r3      44.4s 
+PASS xte-26     base-r2      33.3s 
+PASS xte-20     base-r2      32.5s 
+PASS xte-12     base-r3      43.3s 
+PASS xte-16     base-r3      29.2s 
+PASS xte-01     base-r2      32.4s 
+PASS xte-21     base-r2      78.8s 
+PASS xte-17     base-r1      31.6s 
+FAIL xte-07     base-r1      16.2s change_case
+FAIL xte-15     base-r3      30.9s startend
+PASS xte-29     base-r2      28.4s 
+FAIL xte-23     base-r2      28.7s change_case
+PASS xte-29     base-r1      25.4s 
+PASS xte-12     base-r2      28.6s 
+PASS xte-21     base-r1      32.0s 
+
+64/90 rollouts passed (0 unknown)
+  xte-01     3/3
+  xte-02     0/3
+  xte-03     0/3
+  xte-04     2/3
+  xte-05     1/3
+  xte-06     3/3
+  xte-07     0/3
+  xte-08     3/3
+  xte-09     3/3
+  xte-10     3/3
+  xte-11     3/3
+  xte-12     3/3
+  xte-13     3/3
+  xte-14     3/3
+  xte-15     0/3
+  xte-16     3/3
+  xte-17     3/3
+  xte-18     3/3
+  xte-19     3/3
+  xte-20     3/3
+  xte-21     2/3
+  xte-22     1/3
+  xte-23     1/3
+  xte-24     3/3
+  xte-25     1/3
+  xte-26     3/3
+  xte-27     2/3
+  xte-28     3/3
+  xte-29     3/3
+  xte-30     0/3
+exit=0

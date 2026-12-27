@@ -1,0 +1,1 @@
+Created `answer.md` with a funny, obviously fictional alien-invasion news article: exactly six paragraphs separated by double line breaks, with the second paragraph starting with "President".

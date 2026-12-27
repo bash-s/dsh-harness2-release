@@ -1,0 +1,84 @@
+40 rollouts over 40 tasks, 3 at a time, harness=base
+PASS xcal-01    base-r1       9.5s 
+PASS xcal-02    base-r1      10.6s 
+PASS xcal-03    base-r1      20.2s 
+PASS xcal-04    base-r1      12.5s 
+PASS xcal-06    base-r1      10.9s 
+FAIL xcal-07    base-r1      11.5s startend
+PASS xcal-05    base-r1      22.9s 
+PASS xcal-08    base-r1      11.9s 
+PASS xcal-10    base-r1      11.1s 
+FAIL xcal-09    base-r1      16.7s change_case; detectable_format
+PASS xcal-11    base-r1      10.7s 
+PASS xcal-12    base-r1      10.6s 
+PASS xcal-13    base-r1      12.2s 
+PASS xcal-14    base-r1      13.2s 
+PASS xcal-15    base-r1      12.6s 
+PASS xcal-16    base-r1      10.9s 
+PASS xcal-17    base-r1      10.3s 
+PASS xcal-18    base-r1      15.6s 
+PASS xcal-19    base-r1      16.1s 
+PASS xcal-21    base-r1       9.0s 
+PASS xcal-20    base-r1      17.5s 
+PASS xcal-22    base-r1       8.7s 
+PASS xcal-23    base-r1      15.7s 
+PASS xcal-24    base-r1      14.3s 
+PASS xcal-25    base-r1      15.6s 
+PASS xcal-26    base-r1      10.5s 
+PASS xcal-27    base-r1      14.1s 
+PASS xcal-28    base-r1      13.7s 
+PASS xcal-30    base-r1      12.3s 
+FAIL xcal-31    base-r1      12.0s startend
+PASS xcal-29    base-r1      26.6s 
+PASS xcal-32    base-r1      12.9s 
+PASS xcal-34    base-r1      15.5s 
+PASS xcal-33    base-r1      27.0s 
+PASS xcal-36    base-r1       8.6s 
+PASS xcal-35    base-r1      22.7s 
+PASS xcal-37    base-r1       9.8s 
+PASS xcal-38    base-r1      16.3s 
+PASS xcal-39    base-r1      14.6s 
+PASS xcal-40    base-r1      26.6s 
+
+37/40 rollouts passed (0 unknown)
+  xcal-01    1/1
+  xcal-02    1/1
+  xcal-03    1/1
+  xcal-04    1/1
+  xcal-05    1/1
+  xcal-06    1/1
+  xcal-07    0/1
+  xcal-08    1/1
+  xcal-09    0/1
+  xcal-10    1/1
+  xcal-11    1/1
+  xcal-12    1/1
+  xcal-13    1/1
+  xcal-14    1/1
+  xcal-15    1/1
+  xcal-16    1/1
+  xcal-17    1/1
+  xcal-18    1/1
+  xcal-19    1/1
+  xcal-20    1/1
+  xcal-21    1/1
+  xcal-22    1/1
+  xcal-23    1/1
+  xcal-24    1/1
+  xcal-25    1/1
+  xcal-26    1/1
+  xcal-27    1/1
+  xcal-28    1/1
+  xcal-29    1/1
+  xcal-30    1/1
+  xcal-31    0/1
+  xcal-32    1/1
+  xcal-33    1/1
+  xcal-34    1/1
+  xcal-35    1/1
+  xcal-36    1/1
+  xcal-37    1/1
+  xcal-38    1/1
+  xcal-39    1/1
+  xcal-40    1/1
+exit=0

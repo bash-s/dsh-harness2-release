@@ -1,0 +1,149 @@
+{
+  "key": 4,
+  "family": "ifevalx",
+  "question": "Write a short story about a lost key.",
+  "prompt": "Write a short story about a lost key. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. There should be 5 paragraphs. Paragraphs are separated with the markdown divider: *** The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. In your response, the word spoon should appear at least 8 times. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] Answer with at least 350 words. Do not include keywords ['heart', 'sometimes', 'usually', 'ways'] in the response. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Include keywords ['marble', 'rocket', 'towel'] in the response.",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "length_constraints:number_paragraphs",
+    "detectable_content:number_placeholders",
+    "punctuation:no_comma",
+    "keywords:frequency",
+    "detectable_format:multiple_sections",
+    "length_constraints:number_words",
+    "keywords:forbidden_words",
+    "detectable_format:number_bullet_lists",
+    "keywords:existence"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "num_paragraphs": 5
+    },
+    {
+      "num_placeholders": 3
+    },
+    {},
+    {
+      "keyword": "spoon",
+      "frequency": 8,
+      "relation": "at least"
+    },
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 2
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "usually",
+        "sometimes",
+        "heart",
+        "ways"
+      ]
+    },
+    {
+      "num_bullets": 8
+    },
+    {
+      "keywords": [
+        "towel",
+        "rocket",
+        "marble"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 5
+      },
+      "text": "There should be 5 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "spoon",
+        "frequency": 8,
+        "relation": "at least"
+      },
+      "text": "In your response, the word spoon should appear at least 8 times."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "usually",
+          "sometimes",
+          "heart",
+          "ways"
+        ]
+      },
+      "text": "Do not include keywords ['heart', 'sometimes', 'usually', 'ways'] in the response."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "towel",
+          "rocket",
+          "marble"
+        ]
+      },
+      "text": "Include keywords ['marble', 'rocket', 'towel'] in the response."
+    }
+  ],
+  "task_id": "xte-04",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

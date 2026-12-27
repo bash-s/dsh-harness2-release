@@ -1,0 +1,75 @@
+{
+  "key": 9,
+  "family": "ifevalx",
+  "question": "Write a letter to a friend who moved abroad.",
+  "prompt": "Write a letter to a friend who moved abroad. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** Your entire response should be in English, and in all capital letters. Include keywords ['basket', 'pencil'] in the response. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "length_constraints:number_paragraphs",
+    "change_case:english_capital",
+    "keywords:existence",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Let me know if you have additional questions."
+    },
+    {
+      "num_paragraphs": 2
+    },
+    {},
+    {
+      "keywords": [
+        "basket",
+        "pencil"
+      ]
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Let me know if you have additional questions."
+      },
+      "text": "Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "change_case:english_capital",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all capital letters."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "basket",
+          "pencil"
+        ]
+      },
+      "text": "Include keywords ['basket', 'pencil'] in the response."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xcal-09",
+  "split": "xcal",
+  "n_constraints": 5,
+  "seed": 100
+}

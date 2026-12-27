@@ -1,0 +1,153 @@
+{
+  "key": 27,
+  "family": "ifevalx",
+  "question": "Explain what clouds are made of.",
+  "prompt": "Explain what clouds are made of. Include keywords ['basket', 'jasmine', 'stone', 'willow'] in the response. Answer with at least 300 words. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 The response must contain at least 3 placeholders represented by square brackets, such as [address]. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word hope. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your response must have 3 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] Do not include keywords ['basically', 'eye', 'still', 'usually'] in the response. At the end of your response, please explicitly add a postscript starting with P.P.S In your response, words with all capital letters should appear at least 7 times.",
+  "instruction_id_list": [
+    "keywords:existence",
+    "length_constraints:number_words",
+    "detectable_format:number_bullet_lists",
+    "detectable_content:number_placeholders",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_format:title",
+    "detectable_format:multiple_sections",
+    "keywords:forbidden_words",
+    "detectable_content:postscript",
+    "change_case:capital_word_frequency"
+  ],
+  "kwargs": [
+    {
+      "keywords": [
+        "jasmine",
+        "willow",
+        "basket",
+        "stone"
+      ]
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 7
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 1,
+      "first_word": "hope"
+    },
+    {},
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 3
+    },
+    {
+      "forbidden_words": [
+        "eye",
+        "usually",
+        "still",
+        "basically"
+      ]
+    },
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {
+      "capital_frequency": 7,
+      "capital_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "jasmine",
+          "willow",
+          "basket",
+          "stone"
+        ]
+      },
+      "text": "Include keywords ['basket', 'jasmine', 'stone', 'willow'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 1,
+        "first_word": "hope"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word hope."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 3
+      },
+      "text": "Your response must have 3 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "eye",
+          "usually",
+          "still",
+          "basically"
+        ]
+      },
+      "text": "Do not include keywords ['basically', 'eye', 'still', 'usually'] in the response."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 7,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 7 times."
+    }
+  ],
+  "task_id": "xte-27",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

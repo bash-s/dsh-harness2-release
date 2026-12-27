@@ -1,0 +1,147 @@
+{
+  "key": 24,
+  "family": "ifevalx",
+  "question": "Explain why teamwork matters in a project.",
+  "prompt": "Explain why teamwork matters in a project. In your response, the word carpet should appear at least 5 times. Include keywords ['harbor', 'parrot', 'yogurt'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word firms. Your response should contain at least 21 sentences. In your response, words with all capital letters should appear at least 3 times. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the letter j should appear at least 2 times.",
+  "instruction_id_list": [
+    "keywords:frequency",
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "detectable_format:number_bullet_lists",
+    "detectable_format:title",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_sentences",
+    "change_case:capital_word_frequency",
+    "detectable_content:postscript",
+    "keywords:letter_frequency"
+  ],
+  "kwargs": [
+    {
+      "keyword": "carpet",
+      "frequency": 5,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "parrot",
+        "yogurt",
+        "harbor"
+      ]
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "num_bullets": 4
+    },
+    {},
+    {
+      "num_paragraphs": 4,
+      "nth_paragraph": 2,
+      "first_word": "firms"
+    },
+    {
+      "num_sentences": 21,
+      "relation": "at least"
+    },
+    {
+      "capital_frequency": 3,
+      "capital_relation": "at least"
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "letter": "j",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "carpet",
+        "frequency": 5,
+        "relation": "at least"
+      },
+      "text": "In your response, the word carpet should appear at least 5 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "parrot",
+          "yogurt",
+          "harbor"
+        ]
+      },
+      "text": "Include keywords ['harbor', 'parrot', 'yogurt'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 4
+      },
+      "text": "Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 4,
+        "nth_paragraph": 2,
+        "first_word": "firms"
+      },
+      "text": "There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 2 must start with word firms."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 21,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 21 sentences."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 3,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 3 times."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "j",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter j should appear at least 2 times."
+    }
+  ],
+  "task_id": "xtr-24",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

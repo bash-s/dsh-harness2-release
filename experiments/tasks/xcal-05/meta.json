@@ -1,0 +1,80 @@
+{
+  "key": 5,
+  "family": "ifevalx",
+  "question": "Explain why sleep matters for health.",
+  "prompt": "Explain why sleep matters for health. Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 At the end of your response, please explicitly add a postscript starting with P.P.S Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Wrap your entire response with double quotation marks. In your response, the letter x should appear at least 3 times. In your entire response, refrain from the use of any commas.",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "detectable_content:postscript",
+    "detectable_format:multiple_sections",
+    "startend:quotation",
+    "keywords:letter_frequency",
+    "punctuation:no_comma"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 3
+    },
+    {
+      "postscript_marker": "P.P.S"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 3
+    },
+    {},
+    {
+      "letter": "x",
+      "let_frequency": 3,
+      "let_relation": "at least"
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 3
+      },
+      "text": "Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.P.S"
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.P.S"
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 3
+      },
+      "text": "Your response must have 3 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "x",
+        "let_frequency": 3,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter x should appear at least 3 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    }
+  ],
+  "task_id": "xcal-05",
+  "split": "xcal",
+  "n_constraints": 6,
+  "seed": 100
+}

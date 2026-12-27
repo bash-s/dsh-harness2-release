@@ -1,0 +1,11 @@
+{
+  "label": "inv1.a1",
+  "ok": true,
+  "channel": "dsh",
+  "model": "dsh",
+  "effort": "high",
+  "attempts": 1,
+  "wall_s": 241.8,
+  "cost_usd": 0.0,
+  "error": ""
+}

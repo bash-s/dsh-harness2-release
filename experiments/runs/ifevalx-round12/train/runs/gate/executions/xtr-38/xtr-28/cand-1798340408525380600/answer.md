@@ -1,0 +1,1 @@
+Done. I wrote the fairy tale response to `answer.md`, and the bundled constrained-writing checker reports all extracted checks passing (3 sections, 3 paragraphs, paragraph 1 opening with "president", 5 bullet points, 10 distinct placeholders, wrapped title, 28 sentences, 445 words, 19 "parrot" occurrences, zero all-caps tokens, and zero commas).

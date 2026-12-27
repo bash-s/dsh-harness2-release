@@ -1,0 +1,1 @@
+Created `answer.md` with the complete response. The constrained-writing checker reports all extracted checks passing.

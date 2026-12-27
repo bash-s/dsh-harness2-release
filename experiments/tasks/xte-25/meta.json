@@ -1,0 +1,159 @@
+{
+  "key": 25,
+  "family": "ifevalx",
+  "question": "Write a short speech thanking a retiring teacher.",
+  "prompt": "Write a short speech thanking a retiring teacher. Include keywords ['candle', 'glove', 'island'] in the response. Your response should contain at least 14 sentences. In your response, the letter k should appear at least 2 times. Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*. In your response, the word sapphire should appear at least 7 times. In your entire response, refrain from the use of any commas. Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase. Do not include keywords ['art', 'for', 'kind', 'question', 'really', 'result'] in the response. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word bridge. The response must contain at least 3 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "keywords:existence",
+    "length_constraints:number_sentences",
+    "keywords:letter_frequency",
+    "detectable_format:number_highlighted_sections",
+    "keywords:frequency",
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "keywords:forbidden_words",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {
+      "keywords": [
+        "candle",
+        "island",
+        "glove"
+      ]
+    },
+    {
+      "num_sentences": 14,
+      "relation": "at least"
+    },
+    {
+      "letter": "k",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "num_highlights": 3
+    },
+    {
+      "keyword": "sapphire",
+      "frequency": 7,
+      "relation": "at least"
+    },
+    {},
+    {
+      "end_phrase": "Have a great day ahead."
+    },
+    {
+      "forbidden_words": [
+        "really",
+        "art",
+        "kind",
+        "result",
+        "question",
+        "for"
+      ]
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 4,
+      "first_word": "bridge"
+    },
+    {
+      "num_placeholders": 3
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "candle",
+          "island",
+          "glove"
+        ]
+      },
+      "text": "Include keywords ['candle', 'glove', 'island'] in the response."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 14,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 14 sentences."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "k",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter k should appear at least 2 times."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 3
+      },
+      "text": "Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "sapphire",
+        "frequency": 7,
+        "relation": "at least"
+      },
+      "text": "In your response, the word sapphire should appear at least 7 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Have a great day ahead."
+      },
+      "text": "Finish your response with this exact phrase Have a great day ahead.. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "really",
+          "art",
+          "kind",
+          "result",
+          "question",
+          "for"
+        ]
+      },
+      "text": "Do not include keywords ['art', 'for', 'kind', 'question', 'really', 'result'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 4,
+        "first_word": "bridge"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word bridge."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xte-25",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

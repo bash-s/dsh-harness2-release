@@ -1,0 +1,1 @@
+created `answer.md` with the requested response. it contains 3 paragraphs, 8 bullet points, 8 square-bracket placeholders, the title `<<teamwork in motion>>`, required keywords, no forbidden keywords, 118 words, and ends with the exact required phrase. the only capital letter is the `t` in the mandated final phrase.

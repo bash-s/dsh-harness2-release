@@ -1,0 +1,12 @@
+{
+  "key": 3001,
+  "instruction_id_list": [
+    "startend:end_checker"
+  ],
+  "prompt": "Please provide a short, funny list of ways to pass time at work. End with the exact phrase Is there anything else I can help with?",
+  "kwargs": [
+    {
+      "end_phrase": "Is there anything else I can help with?"
+    }
+  ]
+}

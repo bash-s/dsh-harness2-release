@@ -1,0 +1,1 @@
+Wrote `answer.md` with a 7-paragraph response on the uses of poppy seeds, the last paragraph starting with "Summary", paragraphs separated by two newlines. Verified mechanically: 7 blocks, no blank lines inside paragraphs, LF only, and paragraph 7's first token is exactly `Summary`.

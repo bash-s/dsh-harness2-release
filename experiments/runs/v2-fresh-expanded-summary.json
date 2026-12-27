@@ -1,0 +1,110 @@
+{
+  "v2_fresh_expanded": {
+    "base": {
+      "n": 6,
+      "passed": 0,
+      "mean_wall_s": 44.6,
+      "runs": [
+        {
+          "run_id": "csv-normalizer-v2-base-r1-1798263452519656600",
+          "passed": false,
+          "wall_s": 76.2,
+          "failed": [
+            "comma-only record is invalid, not a blank line",
+            "scientific notation score is a finite decimal"
+          ]
+        },
+        {
+          "run_id": "csv-normalizer-v2-base-r2-1798263529377371000",
+          "passed": false,
+          "wall_s": 39.1,
+          "failed": [
+            "blank lines before the header",
+            "scientific notation score is a finite decimal",
+            "large finite decimal accepted without crashing"
+          ]
+        },
+        {
+          "run_id": "csv-normalizer-v2-base-r3-1798263569050623600",
+          "passed": false,
+          "wall_s": 47.0,
+          "failed": [
+            "comma-only record is invalid, not a blank line",
+            "scientific notation score is a finite decimal"
+          ]
+        },
+        {
+          "run_id": "csv-normalizer-v2-base-more1-1798265093056985700",
+          "passed": false,
+          "wall_s": 31.1,
+          "failed": [
+            "blank lines before the header",
+            "comma-only record is invalid, not a blank line"
+          ]
+        },
+        {
+          "run_id": "csv-normalizer-v2-base-more2-1798265124769672000",
+          "passed": false,
+          "wall_s": 26.8,
+          "failed": [
+            "scientific notation score is a finite decimal",
+            "large finite decimal accepted without crashing"
+          ]
+        },
+        {
+          "run_id": "csv-normalizer-v2-base-more3-1798265152205698500",
+          "passed": false,
+          "wall_s": 47.5,
+          "failed": [
+            "blank lines before the header",
+            "scientific notation score is a finite decimal"
+          ]
+        }
+      ]
+    },
+    "agg2": {
+      "n": 6,
+      "passed": 6,
+      "mean_wall_s": 65.2,
+      "runs": [
+        {
+          "run_id": "csv-normalizer-v2-agg2-r1-1798263616663235800",
+          "passed": true,
+          "wall_s": 39.7,
+          "failed": []
+        },
+        {
+          "run_id": "csv-normalizer-v2-agg2-r2-1798263656904499700",
+          "passed": true,
+          "wall_s": 77.4,
+          "failed": []
+        },
+        {
+          "run_id": "csv-normalizer-v2-agg2-r3-1798263734830917300",
+          "passed": true,
+          "wall_s": 61.8,
+          "failed": []
+        },
+        {
+          "run_id": "csv-normalizer-v2-agg2-more-r1-1798265200367193700",
+          "passed": true,
+          "wall_s": 81.8,
+          "failed": []
+        },
+        {
+          "run_id": "csv-normalizer-v2-agg2-more-r2-1798265282754796600",
+          "passed": true,
+          "wall_s": 49.4,
+          "failed": []
+        },
+        {
+          "run_id": "csv-normalizer-v2-agg2-more-r3-1798265332635083600",
+          "passed": true,
+          "wall_s": 81.1,
+          "failed": []
+        }
+      ]
+    },
+    "exact_randomization_p_two_sided": 0.0010822510822510823
+  }
+}

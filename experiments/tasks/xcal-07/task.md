@@ -1,0 +1,3 @@
+Write a short review of an imaginary new smartphone. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 4 must start with word whisper. In your entire response, refrain from the use of any commas.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

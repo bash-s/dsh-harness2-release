@@ -1,0 +1,1 @@
+Done. I wrote the three-paragraph lowercase essay on first names to `answer.md`; paragraph 2 begins with `jasper`, and the form checker passes all checks (3 paragraphs, exactly two newlines between paragraphs, no uppercase letters).

@@ -1,0 +1,13 @@
+resume 09:36:36
+anchors from screening: 31 -> ['xtr-01', 'xtr-03', 'xtr-04', 'xtr-05', 'xtr-06', 'xtr-07', 'xtr-08', 'xtr-11', 'xtr-12', 'xtr-13', 'xtr-14', 'xtr-15', 'xtr-17', 'xtr-18', 'xtr-20', 'xtr-21', 'xtr-22', 'xtr-23', 'xtr-24', 'xtr-25', 'xtr-26', 'xtr-27', 'xtr-28', 'xtr-29', 'xtr-30', 'xtr-31', 'xtr-32', 'xtr-33', 'xtr-35', 'xtr-36', 'xtr-39']
+left out as never solved: []
+[1] xtr-09: base1=False chosen=agg1 new_harness=True 927.7s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+[2] xtr-10: base1=True chosen=agg1 new_harness=True 766.5s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+[3] xtr-16: base1=False chosen=agg1 new_harness=True 700.0s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+[4] xtr-19: base1=False chosen=agg1 new_harness=True 630.4s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+[5] xtr-34: base1=False chosen=agg1 new_harness=True 841.8s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+[6] xtr-37: base1=False chosen=base new_harness=False 693.0s | verification: the final rollout agg1 was ACCEPTED but its harness failed the adoption gate (adoption gate: xtr-27: candidate REJECTED, candidate again
+[7] xtr-38: base1=False chosen=agg1 new_harness=True 725.5s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+[8] xtr-40: base1=False chosen=agg1 new_harness=True 666.2s | trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28
+loop runs: 8; anchors now: 32; adopted harnesses: ['xtr-02', 'xtr-09', 'xtr-10', 'xtr-16', 'xtr-19', 'xtr-34', 'xtr-38', 'xtr-40']
+exit=0 at 11:15:48

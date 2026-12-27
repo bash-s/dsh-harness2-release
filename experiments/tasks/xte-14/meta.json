@@ -1,0 +1,143 @@
+{
+  "key": 14,
+  "family": "ifevalx",
+  "question": "Explain how to make a paper airplane.",
+  "prompt": "Explain how to make a paper airplane. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Wrap your entire response with double quotation marks. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word morning. Do not include keywords ['about', 'fact', 'good', 'question'] in the response. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the word otter should appear at least 6 times. Include keywords ['button', 'marble', 'towel'] in the response. Answer with at least 250 words. In your entire response, refrain from the use of any commas. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed.",
+  "instruction_id_list": [
+    "detectable_content:number_placeholders",
+    "startend:quotation",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:forbidden_words",
+    "detectable_format:number_bullet_lists",
+    "keywords:frequency",
+    "keywords:existence",
+    "length_constraints:number_words",
+    "punctuation:no_comma",
+    "change_case:english_lowercase"
+  ],
+  "kwargs": [
+    {
+      "num_placeholders": 5
+    },
+    {},
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 3,
+      "first_word": "morning"
+    },
+    {
+      "forbidden_words": [
+        "fact",
+        "good",
+        "about",
+        "question"
+      ]
+    },
+    {
+      "num_bullets": 5
+    },
+    {
+      "keyword": "otter",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "marble",
+        "towel",
+        "button"
+      ]
+    },
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {},
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 3,
+        "first_word": "morning"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word morning."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "fact",
+          "good",
+          "about",
+          "question"
+        ]
+      },
+      "text": "Do not include keywords ['about', 'fact', 'good', 'question'] in the response."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "otter",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word otter should appear at least 6 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "marble",
+          "towel",
+          "button"
+        ]
+      },
+      "text": "Include keywords ['button', 'marble', 'towel'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    }
+  ],
+  "task_id": "xte-14",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

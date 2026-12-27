@@ -1,0 +1,5 @@
+Write a short advertisement for a local bakery. Do not include keywords ['better', 'everyone', 'great', 'science', 'should'] in the response. Answer with at least 300 words. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 The response must contain at least 3 placeholders represented by square brackets, such as [address]. Include keywords ['dolphin', 'lemon', 'otter', 'rocket'] in the response. Your response should contain at least 18 sentences. In your response, the letter v should appear at least 5 times. Finish your response with this exact phrase Any other questions?. No other words should follow this phrase.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

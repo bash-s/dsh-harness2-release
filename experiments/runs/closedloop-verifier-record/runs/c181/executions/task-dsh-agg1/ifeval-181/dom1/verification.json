@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "failed": [],
+ "n_passed": 1,
+ "n_criteria": 1,
+ "notes": [],
+ "error": "",
+ "wall_s": 1.2,
+ "verifier": "grader.py"
+}

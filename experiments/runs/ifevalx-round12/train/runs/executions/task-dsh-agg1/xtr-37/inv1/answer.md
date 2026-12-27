@@ -1,0 +1,1 @@
+Created `answer.md` and verified it with the constrained-writing checker: all checks pass (quoted wrapper, 2 sections, exactly 7 bullets, 10 placeholders, required keywords, no `really`, uppercase words, 35 sentence segments, 12 lowercase `z` occurrences, ending `Thanks for reading."`).

@@ -1,0 +1,13 @@
+{
+  "key": 2849,
+  "instruction_id_list": [
+    "change_case:capital_word_frequency"
+  ],
+  "prompt": "Write a limerick about a guy from Nantucket, use notations to express it, and use at least 2 words with all capital letters.",
+  "kwargs": [
+    {
+      "capital_relation": "at least",
+      "capital_frequency": 2
+    }
+  ]
+}

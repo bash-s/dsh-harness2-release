@@ -1,0 +1,143 @@
+{
+  "key": 8,
+  "family": "ifevalx",
+  "question": "Write a short fairy tale about a brave mouse.",
+  "prompt": "Write a short fairy tale about a brave mouse. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the word still should appear less than 3 times. In your response, the letter v should appear at least 5 times. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your response should contain at least 15 sentences. Answer with at least 250 words. Include keywords ['carpet', 'ember', 'violet'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word journey.",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "keywords:frequency",
+    "keywords:letter_frequency",
+    "detectable_content:number_placeholders",
+    "length_constraints:number_sentences",
+    "length_constraints:number_words",
+    "keywords:existence",
+    "change_case:english_lowercase",
+    "punctuation:no_comma",
+    "length_constraints:nth_paragraph_first_word"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 5
+    },
+    {
+      "keyword": "still",
+      "frequency": 3,
+      "relation": "less than"
+    },
+    {
+      "letter": "v",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {
+      "num_placeholders": 4
+    },
+    {
+      "num_sentences": 15,
+      "relation": "at least"
+    },
+    {
+      "num_words": 250,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "ember",
+        "violet",
+        "carpet"
+      ]
+    },
+    {},
+    {},
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 4,
+      "first_word": "journey"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "still",
+        "frequency": 3,
+        "relation": "less than"
+      },
+      "text": "In your response, the word still should appear less than 3 times."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 5 times."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 15,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 15 sentences."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 250,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 250 words."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "ember",
+          "violet",
+          "carpet"
+        ]
+      },
+      "text": "Include keywords ['carpet', 'ember', 'violet'] in the response."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 4,
+        "first_word": "journey"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word journey."
+    }
+  ],
+  "task_id": "xtr-08",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

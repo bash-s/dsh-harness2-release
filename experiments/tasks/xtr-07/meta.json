@@ -1,0 +1,145 @@
+{
+  "key": 7,
+  "family": "ifevalx",
+  "question": "Explain how recycling helps the environment.",
+  "prompt": "Explain how recycling helps the environment. Your response should contain at least 22 sentences. Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your entire response, refrain from the use of any commas. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Include keywords ['gadget', 'jasmine', 'mirror'] in the response. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Do not include keywords ['better', 'could', 'head', 'very'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word story. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "detectable_format:number_bullet_lists",
+    "punctuation:no_comma",
+    "detectable_format:multiple_sections",
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "keywords:forbidden_words",
+    "detectable_content:postscript",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_format:title"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 22,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 4
+    },
+    {},
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    },
+    {
+      "keywords": [
+        "mirror",
+        "gadget",
+        "jasmine"
+      ]
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "forbidden_words": [
+        "very",
+        "better",
+        "head",
+        "could"
+      ]
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "num_paragraphs": 5,
+      "nth_paragraph": 1,
+      "first_word": "story"
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 22,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 22 sentences."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 4
+      },
+      "text": "Your answer must contain exactly 4 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "mirror",
+          "gadget",
+          "jasmine"
+        ]
+      },
+      "text": "Include keywords ['gadget', 'jasmine', 'mirror'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "very",
+          "better",
+          "head",
+          "could"
+        ]
+      },
+      "text": "Do not include keywords ['better', 'could', 'head', 'very'] in the response."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 5,
+        "nth_paragraph": 1,
+        "first_word": "story"
+      },
+      "text": "There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word story."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    }
+  ],
+  "task_id": "xtr-07",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

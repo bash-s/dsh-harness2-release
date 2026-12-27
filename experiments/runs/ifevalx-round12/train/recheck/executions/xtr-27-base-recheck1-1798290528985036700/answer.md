@@ -1,0 +1,1 @@
+Done. I wrote the response to `answer.md` and verified all task constraints: 4 sections, 7 paragraphs, exactly 4 markdown bullet points, no commas, double-quote wrapping, a closing P.S., 5 all-caps words, 7 bracketed placeholders, 541 words, over 21 sentences, and paragraph 3 starting with `ribbon`.

@@ -1,0 +1,26 @@
+{
+  "task_id": "ifeval-1954",
+  "label": "verify1954-r2",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\deepseek-flash-verify-base",
+  "run_id": "ifeval-1954-verify1954-r2-1798269317907526600",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\verify1954\\executions\\ifeval-1954-verify1954-r2-1798269317907526600",
+  "wall_s": 10.8,
+  "grader": {
+    "passed": false,
+    "follow_instruction_list": [
+      false
+    ],
+    "loose_follow_all": false,
+    "failed": [
+      "length_constraints:nth_paragraph_first_word"
+    ],
+    "score": 0.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 23,
+    "tool_calls": 3
+  }
+}

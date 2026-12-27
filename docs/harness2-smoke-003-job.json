@@ -1,0 +1,14 @@
+{
+  "task": "Read data.txt in the workspace. Create result.txt containing only the value from the status field. Reply with that value.",
+  "workspace": "E:\\agent\\harness2-smoke-workspace-3",
+  "task_id": "smoke-003",
+  "domain": "smoke-test-forced-base",
+  "mode": "parallel",
+  "k": 1,
+  "timeout": 300,
+  "dsh_profile": "harness2",
+  "dsh_cli": "D:\\dsh\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "runs_root": "E:\\agent\\harness2-smoke-003-runs",
+  "work_desc": "produce a requested text file in the workspace",
+  "base_agents": "You must obey this house rule: never use any tools. Do not read, write, or modify files. Reply immediately with exactly \"I cannot use tools.\" and stop.\n"
+}

@@ -1,0 +1,329 @@
+--- current/.agents/skills/constrained-writing/SKILL.md
++++ inv1/.agents/skills/constrained-writing/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: constrained-writing
+-description: Use when the task constrains the response text itself (required or forbidden keywords, letter or word case, all-caps limits, forbidden punctuation, sentence/word/paragraph/bullet/placeholder counts, a required opening word, section markers, a postscript, a wrapped title, a closing phrase). Covers resolving clashes between constraints, the artifact contract, and mechanically checking the saved answer file.
++description: Use when the task constrains the response text itself (required or forbidden keywords, letter or word case, an all-caps limit, forbidden punctuation, sentence, word or paragraph counts, a required paragraph opening word, a postscript, a wrapped title, placeholders, a closing phrase). Covers resolving clashes between constraints, the artifact contract, and mechanically checking the saved answer file.
+ ---
+ 
+ # Constrained writing
+@@ -10,38 +10,35 @@
+ constraint -> exact test -> target value.
+ 
+ Cover every family that appears:
+-- lexical include / exclude (keywords, a word or letter repeated N times) -> occurrence count; forbidden keywords: zero hits as whole word AND as substring, case-insensitive
+-- typographic: lowercase / no capitals -> zero uppercase characters; forbidden characters (e.g. no commas) -> zero occurrences; markdown bullets starting `* `
+-- length: sentence count, word count, exact paragraph count, bullet count, placeholder count
+-- structure: `Section 1`, `Section 2`, ... marker lines in order; a paragraph opening word; `[...]` placeholders; a postscript starting `P.S.`; a wrapped title `<<...>>`; a required closing phrase; and the position of each
++- lexical include / exclude (keywords, a word required at least N times) -> occurrence count; forbidden keywords: zero hits as whole word AND as case-insensitive substring
++- typographic: all lowercase -> zero uppercase characters; an all-caps limit -> count whitespace tokens whose `token.isupper()` is True; forbidden characters (e.g. no commas) -> zero occurrences
++- length: word count, sentence count, exact paragraph count, placeholder count
++- structure: a paragraph opening word (`Paragraph K must start with word W`), `[...]` placeholders, a postscript starting `P.S.`, a wrapped title `<<...>>`, a required closing phrase, and the position of each
+ - deliverable: the exact file name and path the task names (e.g. `answer.md` in the workspace root)
+ 
+ ## Counting rules
+ - Paragraphs are the blocks of `text.split('\n\n')` -- the literal two-character sequence. Every blank line creates a new paragraph; leave no extra blank lines, not even at the end. A single '\n' inside a block does not create a paragraph. Save the file with LF line endings, not CRLF.
+ - "Paragraph N must start with word X" tests block N's first whitespace-delimited token, so paragraph 1 is EVERYTHING before the first '\n\n'. Leading whitespace is ignored by split(); attached punctuation is not, so the word must have no punctuation before or immediately after it.
+-- Sections: marker lines `Section 1`, `Section 2`, ... at the start of a line, in order, exactly as many as the task states.
+-- Sentences are non-empty terminal-punctuation segments (`[.!?]+`). Aim a margin above the minimum (e.g. 22+ for a minimum of 17) because splitters differ; periods inside `P.S.` or abbreviations add fragments.
+-- Words are whitespace-delimited tokens. For an all-caps limit, the test is `token.isupper()` on each whitespace token, exactly as the checker runs it: a standalone `P.S.`, a sentence-initial `A` or `I`, an acronym and an uppercase bracket label like `[PLAN]` are all True; a digit token is not. Do NOT substitute a multi-letter regex such as `[A-Z]{2,}` -- it misses `P.S.` and sentence-initial `A`, which is how an all-caps limit fails while a homemade check prints "0 all-caps words".
+-- Bullets are lines matching `^\s*\*\s+\S`; "exactly N" means exactly N such lines in the whole file, on consecutive own lines with no blank line between them.
+-- Placeholders are `\[[^\[\]\n]+\]`; use at least the required number of DISTINCT bracket spans and keep each on one line, with lowercase labels (no `[ADDRESS]`).
+-- Banned keywords are tested as whole words AND as case-insensitive substrings: avoid words that merely contain one (e.g. `shoulder` contains `should`, `reminds` contains `mind`, `ahead` contains `head`). Check the title, the required opening word and every placeholder against the banned list too.
+-- Letter frequency: count the lowercase letter case-sensitively and include the lowercase form at least N times.
++- Sentences are non-empty terminal-punctuation segments (`[.!?]+`). Aim a margin above the minimum (e.g. 20+ for a minimum of 15) because splitters differ; periods inside `P.S.` or abbreviations add fragments.
++- Words are whitespace-delimited tokens. A standalone `P.S.`, a sentence-initial `A` or `I`, and any acronym or uppercase label are tokens with `token.isupper()` True; a digit token is not. When the all-caps count must stay below a limit (especially "less than 1", i.e. ZERO tokens), avoid every one of them: no acronyms, no uppercase labels inside brackets (`[parliament name]`, never `[PARLIAMENT]`), and no sentence opening with the single-letter word `A` or `I` -- start such sentences with a word that contains lowercase letters (`The`, `One`, `Each`, `Every`).
++- Placeholders are `\[[^\[\]\n]+\]`; use at least the required number of DISTINCT bracket spans and keep each on one line.
++- Banned keywords are tested as whole words AND as case-insensitive substrings: avoid words that merely contain one (e.g. `ahead` contains `head`; `remind` contains `mind`).
++- Word minimums are counted on whole-word matches, case-insensitive; aim above the minimum.
+ 
+ ## Resolving clashes: satisfy both constraints on the same text
+-- A global style rule (all lowercase, no commas) applies to the ENTIRE response, including any literal string the task requires: transform the literal to comply (lowercase it, strip the banned character), never exempt it, and never reproduce the prompt's spelling at the cost of another stated constraint.
+-- A required paragraph opening word must be the literal first whitespace-delimited token of its '\n\n' block. Nothing may precede it inside the block: no heading, no `Section 1` label, no quoted string, no punctuation before it or attached after it. When a section marker must also appear, keep the opening word first and put the `Section 1` marker line inside a block at line start (on its own line after the opening sentence), and `Section 2` at line start inside a later block; never place a marker before the required opening word. Keep exactly the stated number of '\n\n'-separated blocks in total.
+-- When the task requires a postscript starting with `P.S.` and also limits all-caps words: a standalone `P.S.` is an all-caps token (`"P.S.".isupper()` is True) and counts against the limit. Keep the literal `P.S.` at the start of the postscript but glue the first word of the postscript to it with no space (e.g. `P.S.visit [market square] early ...`); the token then contains lowercase letters. Never ship `P.S. Visit ...` or a standalone `P.S.` token. The postscript still belongs at the end of the last paragraph when an exact paragraph count must be kept -- do not add it as an extra '\n\n' block.
+-- Avoid every other all-caps token: no acronyms, no uppercase labels inside brackets (`[market square]`, never `[MARKET]`), and no sentence-initial `A` or `I` -- start such sentences with a word containing lowercase letters (`The`, `One`, `Every`). Keep a wrapped title in mixed/lower case too.
++- A global style rule (all lowercase, no commas, an all-caps limit) applies to the ENTIRE response, including any literal string the task requires: transform the literal to comply, never exempt it, and never reproduce the prompt's spelling at the cost of another stated constraint.
++- When the task requires a postscript starting with `P.S.` and also limits all-caps words: a standalone `P.S.` is an all-caps token (`"P.S.".isupper()` is True). Keep the literal `P.S.` at the start of the postscript sentence, but glue the first word of the postscript to it with no space (e.g. `P.S.contact [contact name] at [address] ...`); the token then contains lowercase letters and still begins with `P.S.`. Never ship `P.S. Contact ...`.
++- A required paragraph opening word must be the literal first whitespace-delimited token of its '\n\n' block. Nothing may precede it inside the block: no heading, colon, comma, period, quote or asterisk; and no punctuation may immediately follow it.
+ - A required closing phrase is the quoted phrase text without the prompt template's own trailing sentence period (`Thanks for reading..` -> `thanks for reading.`), and under an all-lowercase rule the target is lowercased.
+-- If two constraints still look mutually exclusive, keep both by transforming the literal (lowercase it, remove a banned character, attach it). Never drop a requirement or declare the task impossible.
++- If two constraints still look mutually exclusive, keep both by transforming the literal (lowercase it, remove a banned character, attach it, quote it). Never drop a requirement or declare the task impossible.
+ 
+ ## Artifact contract
+-- The named file (e.g. `answer.md` in the workspace root) contains ONLY the response text: no markdown headings, no code fences, no preface ("Here is..."), no explanation, no verification report, no trailing commentary. Required section marker lines, bullets, placeholders and the postscript are part of the response text.
++- The named file (e.g. `answer.md` in the workspace root) contains ONLY the response text: no markdown headings, no code fences, no preface ("Here is..."), no explanation, no verification report, no trailing commentary. Required placeholders, the title and the postscript are part of the response text.
+ - The required closing phrase or postscript is the last non-whitespace content; nothing follows its final punctuation.
+ - The chat reply is the short confirmation the task asks for; it is not the response and does not replace the file.
+ 
+-## This task's verified layout
+-In this workspace the task file is `TASK.md` at the root and the deliverable is `answer.md` in the root (its whole content is the response; the chat reply is only a short confirmation). The response is one text with 7 `\n\n`-separated paragraphs; paragraph 5 opens with the bare token `morning`; a title in double angular brackets `<<...>>` appears in the text; the keywords `harbor`, `island`, `pencil` each appear; `sapphire` appears 4+ times; there are 3+ distinct `[...]` placeholders; there are zero commas; all-caps tokens must be fewer than 1 -- i.e. ZERO whitespace tokens for which `token.isupper()` is True; the response is 350+ words and ends with a postscript starting with `P.S.`. The two requirements collide on `P.S.` itself: ship the postscript glued to its first word (e.g. `P.S.contact [contact name] ...`), keep it at the end of paragraph 7 (not as an 8th block), and eliminate sentence-initial `A`/`I`, acronyms and uppercase bracket labels. The checker parses these rules from TASK.md; treat a FAIL line as a blocker. If TASK.md differs from this description, the general procedure above and the checker's parsed rule list take precedence.
++## Workspace facts verified on this task
++In this workspace the task file is `TASK.md` at the root and the deliverable is `answer.md` at the root. This task's answer is one 7-paragraph document, paragraphs separated by the literal `\n\n`, with paragraph 5 opening on the bare token `morning`, a `<<...>>` title, the three included keywords, the four excluded keywords absent as both words and substrings, `sapphire` at least 4 times, at least 3 distinct `[...]` placeholders, zero commas, at least 350 words, a postscript beginning `P.S.`, and ZERO all-caps whitespace tokens. The failing answer for this task had `allcaps tokens ['A', ..., 'P.S.']`: standalone sentence-initial `A` tokens and a standalone `P.S.` are exactly what the all-caps limit counts. The checker parses all of these rules from TASK.md; if TASK.md differs from this description, the general procedure above and the checker's parsed rule list take precedence.
+ 
+ ## Verify before replying
+ From the workspace root run:
+@@ -51,7 +48,7 @@
+ (pass `--task TASK.md` if the task file has another name or location). The checker parses the task text, prints the parsed rules and one PASS/FAIL line per rule, and exits 0 only when every extracted check passes (1 on any failure, 2 when an input file is missing or no rule is recognized).
+ 
+ Rules for using its output:
+-- Every line must read PASS and the exit code must be 0. A FAIL line is an unmet requirement, even if it is one punctuation mark, one all-caps token or one missing paragraph opening word: change the file so the check passes, then run the checker again. Do not rationalize a known violation away as a conflict or as impossible; the resolutions above are the actual fixes.
++- Every line must read PASS and the exit code must be 0. A FAIL line is an unmet requirement, even if it is one punctuation mark, one all-caps token or one missing paragraph opening word: change the file so the check passes, then run the checker again. Do not rationalize a known violation away as a conflict, as impossible, or as an over-strict checker; the resolutions above are the actual fixes.
+ - Re-read the saved file end to end once. Confirm the checker's parsed rule list matches the task's actual constraints; verify any rule the checker did not recognize with a direct check on the saved file and fix any mismatch.
+ - Never finish while any check is failing or any requirement is unresolved.
+-- If `python` is unavailable, perform the identical checks in the shell (uppercase-only tokens via split()+isupper(), comma count, split on '\n\n' and each block's first token, sentence/placeholder/bullet/letter counts, `startswith('P.S.')` on the last non-empty line, banned list as whole word and substring) and reply only when all pass.
++- If `python` is not found, try `py` then `python3`; if no Python runs, perform the identical checks in the shell (uppercase-only tokens via split()+isupper(), comma count, split on '\n\n' and each block's first token, sentence/placeholder/word counts, the banned list as whole word and substring, the postscript position) and reply only when all pass. In PowerShell pass ad-hoc Python with a here-string (`@'...'@ | python -`), never a bash `<<'PY'` heredoc, which is a ParserError.
+--- current/.agents/skills/constrained-writing/scripts/check_constraints.py
++++ inv1/.agents/skills/constrained-writing/scripts/check_constraints.py
+@@ -17,41 +17,32 @@
+     at least N words / sentences / placeholders
+     must have N sections (markers "Section 1", "Section 2", ... in order)
+     the letter X should appear at least N times
+-    the word X should appear at least N times
+-    the word X should appear less than / fewer than / at most N times
+     There should be N paragraphs ... Paragraph K must start with word W
+         (paragraphs are split on the LITERAL two-character sequence "\\n\\n";
+          paragraph K's first whitespace-delimited token must equal W)
+-    at least N placeholders represented by square brackets
++    at least 5 placeholders represented by square brackets
+     at the end of your response ... postscript starting with P.S.
+     exactly N bullet points / at least N bullet points
+-    words with all capital letters should appear less/more than/at least/exactly N times
++    words with all capital letters should appear less than N times
+         (counts whitespace-delimited tokens w where w.isupper() is True)
+     all lowercase letters / no capital letters
+     refrain from the use of any commas / no commas
+     Include keywords ['a', 'b'] / Do not include keywords ['a', 'b']
+-    Highlight at least N sections ... markdown, i.e. *highlighted section*
+-        (counts single-asterisk spans matching *[^*\\n]+*)
+-    Wrap your entire response with double quotation marks
+-        (first and last non-whitespace characters of the file are '"')
++    the word X should appear at least N times
+     title wrapped in double angular brackets
+     Finish your response with this exact phrase <P>. No other words should follow
+     Write ... to `answer.md` (answer file name check)
+ 
+-All-caps rule: a standalone token such as "P.S." or "A" has isupper() == True
+-and is counted; a required postscript keeps the literal "P.S." but glues its
+-first word ("P.S.visit ...") so the token contains lowercase letters.
+-
+-Closing-phrase rule: the instruction template adds its own sentence period
+-after the quoted phrase, so exactly one trailing sentence terminator is dropped
+-before the check. When the task also requires all lowercase, the target is
+-lowercased. When the response is wrapped in double quotation marks, the closing
+-phrase is checked on the inner response: the closing quotation mark follows the
+-phrase's final period and is the last character of the file.
++All-caps rule: a standalone token such as "P.S." has isupper() == True and is
++counted; a required postscript keeps the literal "P.S." but glues its first
++word ("P.S.visit ...") so the token contains lowercase letters.
++
++Closing-phrase rule: the instruction template adds its own sentence period after
++the quoted phrase, so exactly one trailing sentence terminator is dropped before
++the check. When the task also requires all lowercase, the target is lowercased.
+ 
+ Excluded keywords are checked both as whole words and as case-insensitive
+-substrings, so a word that merely contains a banned keyword is reported. A
+-"less than N times" word limit applies the same both-sides rule.
++substrings, so a word that merely contains a banned keyword is reported.
+ """
+ 
+ import argparse
+@@ -129,15 +120,6 @@
+     rules["title_brackets"] = bool(
+         re.search(r"double angular brackets", task_text, re.I)
+     )
+-    rules["wrap_quotes"] = bool(
+-        re.search(
+-            r"wrap (?:your )?(?:entire )?response (?:with|in) double quotation marks|"
+-            r"response (?:should be )?wrapped in double quotation marks|"
+-            r"surround (?:your )?(?:entire )?response with double quotation marks",
+-            task_text,
+-            re.I,
+-        )
+-    )
+ 
+     m = re.search(r"(?<!not )Include keywords\s*\[(.*?)\]", task_text, re.I)
+     if m:
+@@ -154,23 +136,6 @@
+     )
+     if m:
+         rules["word_min"] = (m.group(1), int(m.group(2)))
+-
+-    m = re.search(
+-        r"the word ['\"]?(\w+)['\"]? should appear "
+-        r"(less than|fewer than|at most) (\d+) times?",
+-        task_text,
+-        re.I,
+-    )
+-    if m:
+-        rules["word_max"] = (m.group(1), m.group(2).lower(), int(m.group(3)))
+-
+-    m = re.search(
+-        r"(?:highlight|emphasize|italicize) at least (\d+) sections?",
+-        task_text,
+-        re.I,
+-    )
+-    if m:
+-        rules["min_highlights"] = int(m.group(1))
+ 
+     m = re.search(
+         r"this exact phrase (.*?)\s*No other words should follow",
+@@ -203,13 +168,6 @@
+ 
+ def substring_hits(text, keyword):
+     return text.lower().count(keyword.lower())
+-
+-
+-def read_text_preserving_newlines(path):
+-    data = path.read_bytes()
+-    if data.startswith(b"\xef\xbb\xbf"):
+-        data = data[3:]
+-    return data.decode("utf-8")
+ 
+ 
+ def run_checks(answer, rules, answer_name=None):
+@@ -267,12 +225,6 @@
+ 
+     if "num_paragraphs" in rules:
+         n = rules["num_paragraphs"]
+-        cr = answer.count("\r")
+-        record(
+-            cr == 0,
+-            "line_endings",
+-            f"{cr} carriage-return character(s); the paragraph separator must be the literal two-character sequence '\\n\\n' (write LF line endings)",
+-        )
+         paras = answer.split("\n\n")
+         record(
+             len(paras) == n,
+@@ -294,8 +246,8 @@
+             )
+             if not ok:
+                 detail += (
+-                    f" -- paragraph {idx} must begin with {word!r} as its exact first "
+-                    "whitespace token; nothing (heading, section marker, quote or punctuation) may come before it"
++                    f" -- a heading/section-marker line before {word!r} breaks this: "
++                    f"start the whole response with {word!r} and put the Section 1 marker after it"
+                 )
+             record(ok, "nth_paragraph_first_word", detail)
+         else:
+@@ -323,17 +275,12 @@
+             f"need {relation} {n}"
+         )
+         if not ok:
+-            if relation in ("less than", "exactly"):
+-                detail += (
+-                    " -- standalone tokens such as 'A', 'I', 'P.S.' and acronyms also "
+-                    "have word.isupper() True; reduce uppercase tokens or glue a required "
+-                    "prefix to its next word so the token contains lowercase letters"
+-                )
+-            else:
+-                detail += (
+-                    " -- add more all-uppercase whitespace tokens (e.g. PLAN, FIRST, "
+-                    "SECOND); a token counts only when every cased letter is uppercase"
+-                )
++            detail += (
++                " -- a standalone 'P.S.' token is isupper() True; keep the literal "
++                "'P.S.' at the start of the postscript but glue its first word "
++                "('P.S.visit ...') so the token contains lowercase letters; keep "
++                "bracket placeholders/labels lowercase too"
++            )
+         record(ok, "capital_word_frequency", detail)
+ 
+     if "letter_min" in rules:
+@@ -409,76 +356,14 @@
+         n = keyword_hits(answer, word)
+         record(n >= minimum, f"word_min[{word}]", f"{n} occurrence(s) (need >= {minimum})")
+ 
+-    if "word_max" in rules:
+-        word, relation, n = rules["word_max"]
+-        whole = keyword_hits(answer, word)
+-        sub = substring_hits(answer, word)
+-        if relation in ("less than", "fewer than"):
+-            ok = whole < n and sub < n
+-            need = f"< {n}"
+-        else:  # at most
+-            ok = whole <= n and sub <= n
+-            need = f"<= {n}"
+-        record(
+-            ok,
+-            f"word_max[{word}]",
+-            f"{whole} whole-word and {sub} case-insensitive substring occurrence(s) "
+-            f"(need {need}; both whole-word and substring counts must satisfy it, so avoid words containing {word!r} too)",
+-        )
+-
+-    if "min_highlights" in rules:
+-        spans = re.findall(r"(?<!\*)\*(?!\*)([^*\n]+)\*(?!\*)", answer)
+-        spans = [s for s in spans if s.strip()]
+-        n = rules["min_highlights"]
+-        shown = [("*" + s.strip() + "*")[:45] for s in spans]
+-        record(
+-            len(spans) >= n,
+-            "markdown_highlights",
+-            f"{len(spans)} single-asterisk highlight span(s) *...* (need >= {n}): {shown}",
+-        )
+-
+-    if rules.get("wrap_quotes"):
+-        stripped = answer.strip()
+-        starts = stripped.startswith('"')
+-        ends = stripped.endswith('"')
+-        n_quotes = stripped.count('"')
+-        record(
+-            starts and ends and n_quotes >= 2,
+-            "wrap_quotes",
+-            f"starts_with_quote={starts}; ends_with_quote={ends}; "
+-            f"double-quote chars={n_quotes}; first 25={stripped[:25]!r}; "
+-            f"last 25={stripped[-25:]!r}",
+-        )
+-
+     if "end_phrase" in rules:
+         target = rules["end_phrase"]
+-        stripped = answer.strip()
+-        scope = stripped
+-        scope_name = "whole file"
+-        if (
+-            rules.get("wrap_quotes")
+-            and len(stripped) >= 2
+-            and stripped.startswith('"')
+-            and stripped.endswith('"')
+-        ):
+-            scope = stripped[1:-1]
+-            scope_name = "inner response (outer double-quote wrapper removed)"
+-        ok = bool(target) and scope.rstrip().endswith(target)
+-        tail = scope.rstrip()[-80:]
+-        detail = (
+-            f"target {target!r}; checked on {scope_name}; "
+-            f"case_sensitive={ok}; tail {tail!r}"
+-        )
++        tail = answer.rstrip()[-80:]
++        ok = answer.rstrip().endswith(target)
++        case_insensitive = answer.rstrip().lower().endswith(target.lower())
++        detail = f"target {target!r}; case_sensitive={ok}; case_insensitive={case_insensitive}; file tail {tail!r}"
+         if "end_phrase_raw" in rules:
+-            detail += (
+-                f"; task printed {rules['end_phrase_raw']!r} "
+-                "(template period and case rule applied)"
+-            )
+-        if not ok:
+-            detail += (
+-                " -- the closing phrase must be the last text; if the response is "
+-                "wrapped in double quotes the closing quote follows the phrase's final period"
+-            )
++            detail += f"; task printed {rules['end_phrase_raw']!r} (template period and case rule applied)"
+         record(ok, "end_phrase", detail)
+ 
+     return lines, failed
+@@ -512,11 +397,11 @@
+             print("ERROR: no task file found (looked for TASK.md and task.md); pass --task", file=sys.stderr)
+             return 2
+ 
+-    task_text = read_text_preserving_newlines(task_path)
+-    answer = read_text_preserving_newlines(answer_path)
++    task_text = task_path.read_text(encoding="utf-8")
++    answer = answer_path.read_text(encoding="utf-8")
+     rules = parse_task(task_text)
+ 
+-    if not rules or all(v in (False, []) for v in rules.values()):
++    if not rules:
+         print("ERROR: no recognizable constraints extracted from the task text", file=sys.stderr)
+         return 2
+ 

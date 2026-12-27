@@ -1,0 +1,59 @@
+--- current/.agents/skills/constrained-writing/SKILL.md
++++ dom1/.agents/skills/constrained-writing/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: constrained-writing
+-description: Use when the task constrains the response text itself (required or forbidden keywords, a letter or word frequency, all-lowercase or all-caps limits, forbidden punctuation, sentence, word, paragraph, bullet or placeholder counts, a required opening word, section markers, a postscript, a wrapped title, a closing phrase). Covers resolving clashes between global style rules and required literals, the artifact contract, and mechanically checking the saved answer file.
++description: Use when the task constrains the response text itself (required or forbidden keywords, all-lowercase or all-caps limits, forbidden punctuation, sentence/word/paragraph/bullet/placeholder counts, a required opening word, a wrapped title, a closing phrase). Covers resolving clashes between constraints, the artifact contract, and mechanically checking the saved answer file.
+ ---
+ 
+ # Constrained writing
+@@ -11,9 +11,9 @@
+ 
+ Cover every family that appears:
+ - lexical include / exclude (keywords, a word or letter repeated N times) -> occurrence count; forbidden keywords: zero hits as whole word AND as substring, case-insensitive
+-- typographic: lowercase / no capitals -> zero uppercase characters; all-caps limit -> count whitespace tokens whose `token.isupper()` is True; forbidden characters (e.g. no commas) -> zero occurrences; markdown bullets starting `* `
++- typographic: lowercase / no capitals -> zero uppercase characters; forbidden characters (e.g. no commas) -> zero occurrences; markdown bullets starting `* `
+ - length: word count (both a minimum and a "less than N words" cap), sentence count, exact paragraph count, bullet count, placeholder count
+-- structure: a paragraph opening word; `Section 1`, `Section 2`, ... marker lines in order; `[...]` placeholders; a postscript starting `P.S.`; a wrapped title `<<...>>`; a required closing phrase; and the position of each
++- structure: a paragraph opening word; `[...]` placeholders; a wrapped title `<<...>>`; a required closing phrase; and the position of each
+ - deliverable: the exact file name and path the task names (e.g. `answer.md` in the workspace root)
+ 
+ ## Counting rules
+@@ -21,19 +21,14 @@
+ - "Paragraph N must start with word X" tests block N's first whitespace-delimited token, so paragraph 1 is EVERYTHING before the first '\n\n'. Leading whitespace is ignored by split(); attached punctuation is not, so the word must have no punctuation before or immediately after it.
+ - Bullets are lines matching `^\s*\*\s+\S`; "exactly N" means exactly N such lines, each on its own line with no blank line between them. The whole list is ONE `\n\n` block: keep the bullet lines inside a paragraph block, separated by single '\n', or the paragraph count breaks.
+ - Placeholders are `\[[^\[\]\n]+\]`; use at least the required number of DISTINCT bracket spans and keep each on one line, with lowercase labels (no `[ADDRESS]`).
+-- Words are whitespace-delimited tokens (markdown `*` symbols and `<<...>>` brackets count as tokens in a raw split); for a "less than N words" cap keep a comfortable margin below N so any counter agrees. A minimum is a lower bound, so aim above it.
++- Words are whitespace-delimited tokens (markdown `*` symbols and `<<...>>` brackets count as tokens in a raw split); for a "less than N words" cap keep a comfortable margin below N so any counter agrees.
+ - Banned keywords are tested as whole words AND as case-insensitive substrings: avoid words that merely contain one (e.g. `ahead` contains `head`, `ideas` contains `idea`, `largely` contains `large`). Check the title, the required opening word and every placeholder against the banned list too.
+ - Letter frequency: count the letter case-sensitively (under an all-lowercase rule every occurrence is lowercase) and include at least N occurrences; the checker also reports the case-insensitive count.
+-- Title: a `<<...>>` span may sit inline or on its own line inside a paragraph block. When paragraph 1 must start with word X, never put the title before X; place it later in paragraph 1 or in another paragraph.
+-- All-caps limit: the test is `token.isupper()` on each whitespace token -- a standalone `P.S.`, a sentence-initial `A` or `I`, an acronym and an uppercase bracket label like `[PLAN]` all count. Do NOT substitute a multi-letter regex such as `[A-Z]{2,}`; it misses `P.S.` and sentence-initial `A`, so a homemade check can print "0 all-caps words" while the response has several.
+-- Sections: marker lines `Section 1`, `Section 2`, ... at the start of a line, in order, exactly as many as the task states, inside a paragraph block and never before a required paragraph-1 opening word.
+ 
+ ## Resolving clashes: satisfy both constraints on the same text
+ - A global style rule (all lowercase, no commas) applies to the ENTIRE response, including any literal string the task requires: transform the literal to comply (lowercase it, strip the banned character), never exempt it, and never reproduce the prompt's spelling at the cost of another stated constraint.
+-- A required closing phrase is the phrase text itself, without the prompt template's own trailing sentence period: a prompt that prints `That is all you need!.` (the phrase `That is all you need!` plus the template's sentence period) means the response ends with ONE terminal punctuation mark, which under the all-lowercase rule is `that is all you need!`. Do NOT keep the capital `T` "because the prompt capitalized it" and do NOT add a second period; either makes a global check fail. Nothing follows the phrase's final punctuation. The same rule generalizes: `Thanks for reading..` targets `thanks for reading.`.
++- A required closing phrase is the phrase text itself, without the prompt template's own trailing sentence period: a prompt that prints `That is all you need!.` (the phrase `That is all you need!` plus the template's sentence period) means the response ends with ONE terminal punctuation mark, which under the all-lowercase rule is `that is all you need!`. Do NOT keep the capital `T` "because the prompt capitalized it" and do NOT add a second period; either makes a global check fail. Nothing follows the phrase's final punctuation.
+ - A required paragraph opening word must be the literal first whitespace-delimited token of its '\n\n' block. Nothing may precede it inside the block: no heading, no wrapped title, no quote, no punctuation before it or attached after it. Place the required `<<title>>` later inside a block (e.g. at the end of paragraph 1 or inside a later paragraph) rather than on a line before the opening word, and put no blank line around it so the paragraph count is preserved.
+-- A required postscript under an all-caps limit: a standalone `P.S.` is an all-caps token and counts. Keep the literal `P.S.` at the start of the postscript but glue the first word to it (`P.S.contact ...`), so the token contains lowercase letters. Keep the postscript at the end of the last paragraph when an exact paragraph count must be kept -- do not add it as an extra `\n\n` block.
+-- A required quotation wrapper: the first and last non-whitespace characters of the file are `"`; a required closing phrase sits inside the wrapper, so the closing quotation mark follows the phrase's final punctuation and is the last character.
+ - If two constraints still look mutually exclusive, keep both by transforming the literal (lowercase it, remove a banned character, attach it). Never drop a requirement or declare the task impossible.
+ 
+ ## Artifact contract
+--- current/AGENTS.md
++++ dom1/AGENTS.md
+@@ -1,9 +1,9 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+ 
+-When the task constrains the response text itself (required or forbidden keywords, letter or word frequency, letter or word case, all-caps limits, forbidden punctuation, sentence, word, paragraph, bullet or placeholder counts, a required opening word, section markers, a postscript, a wrapped title, a closing phrase): read the `constrained-writing` skill before drafting, then run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run until the checker exits 0. Never rationalize a failing check away as a conflict, impossible, or an over-strict checker; the skill records how the apparent clashes in this task family are actually resolved.
++When the task constrains the response text itself (required or forbidden keywords, letter or word case, all-caps limits, forbidden punctuation, sentence, word or paragraph counts, bullet or placeholder counts, a required opening word, a wrapped title, a closing phrase): read the `constrained-writing` skill before drafting, then run its bundled checker (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`) on the saved answer file before replying. Every FAIL line is an unmet requirement: change the file so the check passes and re-run until the checker exits 0. Never rationalize a failing check away as a conflict, impossible, or an over-strict checker; the skill records how the apparent clashes in this task family are actually resolved.
+ 
+-Satisfy all explicit constraints at once. Where two requirements touch the same text, keep both literally by applying the task's own case, punctuation and placement rules to the required string itself rather than reproducing the prompt's spelling at the cost of another stated constraint: under an all-lowercase rule a required closing phrase is delivered in lowercase, with the prompt template's own extra trailing sentence period dropped (e.g. the prompt's `That is all you need!.` targets `that is all you need!`), and the phrase remains the last text of the file.
++Satisfy all explicit constraints at once. Where two requirements touch the same text, keep both literally by applying the task's own case, punctuation and placement rules to the required string itself rather than reproducing the prompt's spelling at the cost of another stated constraint: under an all-lowercase rule a required closing phrase is delivered in lowercase, with the prompt template's own extra trailing sentence period dropped, and the phrase remains the last text of the file.
+ 
+ Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches; fix and re-verify until every check passes.
+ 
+-If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token of its `\n\n`-separated paragraph block: no heading, title, section marker, colon, comma, period, quote, asterisk or other punctuation may come before it, and no punctuation may immediately follow it. Keep the stated number of `\n\n` blocks; bullet lines use single newlines inside one block.
++If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token of its `\n\n`-separated paragraph block: no heading, title, section marker, colon, comma, period, quote, asterisk or other punctuation may come before it, and no punctuation may immediately follow it.

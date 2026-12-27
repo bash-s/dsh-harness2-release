@@ -1,0 +1,3 @@
+Write a letter to a friend who moved abroad. Your response should contain at least 12 sentences. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 2 must start with word quiet. The response must contain at least 2 placeholders represented by square brackets, such as [address]. Include keywords ['anchor', 'dolphin', 'marble'] in the response.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

@@ -1,0 +1,217 @@
+--- current/.agents/skills/format-constraints/SKILL.md
++++ inv1/.agents/skills/format-constraints/SKILL.md
+@@ -1,35 +1,21 @@
+ ---
+ name: format-constraints
+-description: Use when TASK.md imposes literal formatting constraints on a written deliverable -- exact paragraph/sentence/word counts, a required first or last word in a specified paragraph, exact separators, or case/character limits. Covers how literal checkers read the file and a deterministic checker to run before finishing.
++description: Satisfy literal formatting constraints on a written answer (exact paragraph/sentence/word counts, required first or last word, required separators) and verify the delivered file mechanically before finishing.
+ ---
+ 
+ # Format-constrained answers
+ 
+-A format instruction is part of the requested deliverable: it is checked on the
+-file content as written, not on what the text "meant". Extract every literal
+-constraint before drafting and satisfy it exactly.
+-
+-## Extract the constraints (before writing)
+-
+-Quote each constraint verbatim from TASK.md and record:
+-
+-- the **count and its unit** ("7 paragraphs", not 7 sentences or 7 lines);
+-- any **anchor word** and its position ("the last paragraph must start with the word Summary");
+-- any **separator wording** ("each paragraph separated by two new lines");
+-- any **length bound** (word count min/max) and **character/case** rule.
+-
+-If wording can be read two ways, pick the literal reading: "separated by two new
+-lines" = exactly two newline characters = one blank line (`\n\n`) between
+-paragraphs, not extra space plus a heading.
++Use when TASK.md states literal constraints on the response: a paragraph /
++sentence / word count, a required opening or closing word, a required separator,
++or similar shape rules.
+ 
+ ## Procedure
+ 
+ 1. Write the response itself to the exact file TASK.md names (in this workspace,
+    `answer.md` at the workspace root). The chat reply is only the short
+-   confirmation TASK.md asks for -- never the response. Put nothing else in the
+-   file: no title, label, closing note, or explanation of what you did.
++   confirmation TASK.md asks for -- never the response.
+ 2. Build the text in memory against every counted constraint at once, then write
+-   it once. Every extra line (a title, a `Paragraph 1:` label, an empty
++   it once. Every extra line (a title, a label, a closing note, an empty
+    paragraph) counts as content or as a paragraph unless the task asked for it.
+ 3. Before finishing, run the checker on the written file and fix until it passes:
+ 
+@@ -37,9 +23,8 @@
+ 
+    Pass one flag per constraint the task states: `--paragraphs N`,
+    `--sentences N`, `--words N`, `--first-word W`, `--last-first-word W`,
+-   `--last-word W`, `--nth-paragraph-first-word N:W`, `--min-words N`,
+-   `--max-words N`, `--blank-line-separated`. A successful write is not
+-   evidence; the checker reads the file from disk.
++   `--last-word W`, `--nth-paragraph-first-word N:W`, `--blank-line-separated`.
++   A successful write is not evidence; the checker reads the file from disk.
+ 
+ ## Exact-literal rules
+ 
+@@ -47,13 +32,12 @@
+   whitespace-delimited token of that paragraph: `Summary: Poppy seeds are ...`
+   has first token `Summary:` and does NOT satisfy "must start with the word
+   Summary". Write the bare word followed by a space and the rest of the text:
+-  `Summary of the uses of poppy seeds ...` or `Summary Poppy seeds are ...`.
++  `Summary Poppy seeds are used in breads, pastries, and fillings.`
+ - Likewise no markdown decoration on a constrained token: `**Summary**`,
+   `# Summary`, `"Summary"` and `Summary,` all change the token. Plain text
+   paragraphs only.
+-- Paragraphs are separated by exactly one blank line (`\n\n`), saved with LF
+-  endings only (no `\r`; a CRLF `\r\n\r\n` does not split on literal `\n\n`),
+-  with no leading/trailing blank lines and no triple newlines. A heading or list
+-  line between paragraphs becomes a paragraph of its own.
+-- Counts are literal: 7 paragraphs means exactly 7 blank-line-separated non-empty
+-  blocks after the final file is written.
++- "Separated by two new lines" means exactly one blank line between paragraphs
++  (`\n\n`), with LF newlines and no leading/trailing blank lines. A heading or
++  list line between paragraphs becomes a paragraph of its own.
++- Counts are literal: 7 paragraphs means exactly 7 blank-line-separated blocks
++  after the final file is written.
+--- current/.agents/skills/format-constraints/scripts/check_format.py
++++ inv1/.agents/skills/format-constraints/scripts/check_format.py
+@@ -10,8 +10,6 @@
+ import re
+ import sys
+ 
+-PUNCT = ".,;:!?\"'`*_()[]{}"
+-
+ 
+ def fail(msg):
+     print("FAIL: " + msg)
+@@ -21,15 +19,6 @@
+ def ok(msg):
+     print("ok:   " + msg)
+     return True
+-
+-
+-def compare_token(observed, required, label):
+-    detail = "%s is %r, required %r" % (label, observed, required)
+-    if observed == required:
+-        return ok("%s == %r" % (label, observed))
+-    if observed.rstrip(PUNCT) == required:
+-        detail += " -- punctuation is attached to the required word; make it a bare token"
+-    return fail(detail)
+ 
+ 
+ def main():
+@@ -43,28 +32,21 @@
+     ap.add_argument("--last-word")
+     ap.add_argument("--nth-paragraph-first-word", action="append", default=[],
+                     help="N:WORD -- first whitespace token of paragraph N (1-based)")
+-    ap.add_argument("--min-words", type=int)
+-    ap.add_argument("--max-words", type=int)
+     ap.add_argument("--blank-line-separated", action="store_true",
+                     help="require paragraphs separated by exactly one blank line")
+     args = ap.parse_args()
+ 
+-    try:
+-        with open(args.file, "rb") as fh:
+-            raw = fh.read().decode("utf-8-sig")
+-    except OSError as exc:
+-        print("FAIL: cannot read %s: %s" % (args.file, exc))
+-        return 1
++    with open(args.file, "r", encoding="utf-8", newline="") as fh:
++        raw = fh.read()
+ 
+     passed = True
+ 
+     if "\r" in raw:
+         passed &= fail("file contains CR characters; write with LF newlines")
+-    if raw.startswith("\n"):
+-        passed &= fail("file starts with a blank line; the first line must be paragraph 1")
+-    if raw.endswith("\n\n"):
+-        passed &= fail("file ends with a blank line; no trailing blank block")
+     stripped = raw.strip("\n")
++    if stripped != stripped.strip():
++        passed &= fail("file has leading/trailing blank lines")
++
+     if "\n\n\n" in stripped:
+         passed &= fail("run of 3+ newlines found; separate paragraphs with exactly one blank line")
+     paras = stripped.split("\n\n")
+@@ -76,28 +58,19 @@
+         if len(paras) == args.paragraphs:
+             passed &= ok("paragraph count == %d" % len(paras))
+         else:
+-            passed &= fail("paragraph count %d != required %d (split on literal \\n\\n)" % (len(paras), args.paragraphs))
++            passed &= fail("paragraph count %d != required %d" % (len(paras), args.paragraphs))
+             for i, p in enumerate(paras, 1):
+                 print("   p%d: %r" % (i, p.strip()[:60]))
+ 
+     if args.sentences is not None:
+         n = len([s for s in re.split(r"[.!?]+", stripped) if s.strip()])
+         passed &= (ok("sentence count == %d" % n) if n == args.sentences
+-                   else fail("sentence count %d != required %d (approx: split on . ! ?)" % (n, args.sentences)))
++                   else fail("sentence count %d != required %d" % (n, args.sentences)))
+ 
+     if args.words is not None:
+         n = len(stripped.split())
+         passed &= (ok("word count == %d" % n) if n == args.words
+-                   else fail("word count %d != required %d (whitespace tokens)" % (n, args.words)))
+-
+-    if args.min_words is not None or args.max_words is not None:
+-        n = len(stripped.split())
+-        if args.min_words is not None:
+-            passed &= (ok("word count %d >= %d" % (n, args.min_words)) if n >= args.min_words
+-                       else fail("word count %d < required min %d" % (n, args.min_words)))
+-        if args.max_words is not None:
+-            passed &= (ok("word count %d <= %d" % (n, args.max_words)) if n <= args.max_words
+-                       else fail("word count %d > required max %d" % (n, args.max_words)))
++                   else fail("word count %d != required %d" % (n, args.words)))
+ 
+     def first_token(p):
+         toks = p.split()
+@@ -111,20 +84,25 @@
+         if not paras:
+             passed &= fail("no paragraphs; cannot check first word")
+         else:
+-            passed &= compare_token(first_token(paras[0]), args.first_word, "first token of paragraph 1")
++            t = first_token(paras[0])
++            passed &= (ok("first word == %r" % t) if t == args.first_word
++                       else fail("first token of paragraph 1 is %r, required %r" % (t, args.first_word)))
+ 
+     if args.last_first_word is not None:
+         if not paras:
+             passed &= fail("no paragraphs; cannot check last-paragraph first word")
+         else:
+-            passed &= compare_token(first_token(paras[-1]), args.last_first_word,
+-                                    "first token of last paragraph")
++            t = first_token(paras[-1])
++            passed &= (ok("last paragraph first word == %r" % t) if t == args.last_first_word
++                       else fail("first token of last paragraph is %r, required %r" % (t, args.last_first_word)))
+ 
+     if args.last_word is not None:
+         if not paras:
+             passed &= fail("no paragraphs; cannot check last word")
+         else:
+-            passed &= compare_token(last_token(paras[-1]), args.last_word, "last token of last paragraph")
++            t = last_token(paras[-1])
++            passed &= (ok("last word == %r" % t) if t == args.last_word
++                       else fail("last token of last paragraph is %r, required %r" % (t, args.last_word)))
+ 
+     for spec in args.nth_paragraph_first_word:
+         if ":" not in spec:
+@@ -139,7 +117,9 @@
+         if idx < 1 or idx > len(paras):
+             passed &= fail("paragraph %d does not exist (file has %d)" % (idx, len(paras)))
+             continue
+-        passed &= compare_token(first_token(paras[idx - 1]), word, "first token of paragraph %d" % idx)
++        t = first_token(paras[idx - 1])
++        passed &= (ok("paragraph %d first word == %r" % (idx, t)) if t == word
++                   else fail("first token of paragraph %d is %r, required %r" % (idx, t, word)))
+ 
+     print("RESULT: %s" % ("PASS" if passed else "FAIL"))
+     return 0 if passed else 1
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1,3 +1,3 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+ 
+-When TASK.md imposes literal format constraints on a written deliverable (exact paragraph/sentence/word counts, a required first or last word, exact separators), use the `format-constraints` skill and run its checker on the written file before finishing.
++When TASK.md imposes literal format constraints on a written answer (exact paragraph/sentence/word counts, a required first or last word, required separators), use the `format-constraints` skill and run its checker on the written file before finishing.

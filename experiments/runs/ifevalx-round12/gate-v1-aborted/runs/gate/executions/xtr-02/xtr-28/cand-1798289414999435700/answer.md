@@ -1,0 +1,1 @@
+Saved `answer.md` with the fairy tale and verified all constraints: 3 sections, 3 paragraphs, first paragraph starts with "president", exactly 5 bullet points, 40 sentence segments, 387 words, "parrot" appears 22 times, 13 square-bracket placeholders, one `<<...>>` title, zero commas, and zero all-caps words.

@@ -1,0 +1,24 @@
+20 tasks to solve, 3 at a time, up to 3 attempts each
+PASS xtr-02     attempt 1    46.4s 
+PASS xtr-03     attempt 1    64.0s 
+PASS xtr-01     attempt 1    84.0s 
+PASS xtr-05     attempt 1    39.0s 
+PASS xtr-04     attempt 1    77.9s 
+PASS xtr-06     attempt 1    88.5s 
+PASS xtr-08     attempt 1    60.4s 
+PASS xtr-07     attempt 1    83.7s 
+PASS xtr-10     attempt 1    58.0s 
+PASS xtr-11     attempt 1    65.8s 
+PASS xtr-09     attempt 1   103.1s 
+PASS xtr-12     attempt 1    53.4s 
+PASS xtr-13     attempt 1    66.0s 
+PASS xtr-14     attempt 1    69.1s 
+PASS xtr-15     attempt 1    67.8s 
+PASS xtr-16     attempt 1    74.8s 
+PASS xtr-17     attempt 1    49.8s 
+PASS xtr-18     attempt 1    67.6s 
+PASS xtr-19     attempt 1    39.9s 
+PASS xtr-20     attempt 1    52.7s 
+
+solved 20 of 20; unsolved: []
+exit=0

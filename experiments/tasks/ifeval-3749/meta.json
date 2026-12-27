@@ -1,0 +1,10 @@
+{
+  "key": 3749,
+  "instruction_id_list": [
+    "detectable_format:constrained_response"
+  ],
+  "prompt": "Is Roger Federer a better tennis player than Rafael Nadal? Answer with exactly one of the following phrases: ”My answer is yes.\", \"My answer is no.\", \"My answer is maybe.\"",
+  "kwargs": [
+    {}
+  ]
+}

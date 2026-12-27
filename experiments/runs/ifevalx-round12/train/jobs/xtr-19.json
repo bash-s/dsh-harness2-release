@@ -1,0 +1,18 @@
+{
+  "task": "Explain why teamwork matters in a project. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Do not include keywords ['basically', 'head', 'idea', 'large'] in the response. Answer with less than 150 words. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word glass. Include keywords ['forest', 'silver', 'umbrella', 'yarn'] in the response. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the letter v should appear at least 3 times.\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "task_id": "xtr-19",
+  "domain": "ifevalx-train",
+  "workspace": "E:/agent/harness2-bench/tasks/xtr-19/workspace",
+  "mode": "parallel",
+  "k": 1,
+  "timeout": 300,
+  "dsh_profile": "harness2",
+  "dsh_cli": "D:\\dsh\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "runs_root": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/runs",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/verifier/tasks/xtr-19/grader.py",
+  "verify_timeout": 120,
+  "verifier_hint": false,
+  "anchors": "C:/Users/<user>/AppData/Local/Temp/h2x-20261226/train/anchors.json",
+  "anchor_limit": 3,
+  "anchor_min_passes": 3
+}

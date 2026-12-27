@@ -1,0 +1,212 @@
+--- current/.agents/skills/constrained-writing/SKILL.md
++++ dom1/.agents/skills/constrained-writing/SKILL.md
+@@ -0,0 +1,44 @@
++---
++name: constrained-writing
++description: Use when the deliverable is a written response that must satisfy many explicit constraints at once (required/forbidden keywords, all-lower-case, forbidden commas, sentence/word counts, required opening or closing phrases, placeholders, wrapped title). Covers building a constraint ledger, resolving conflicts between global style rules and required literal strings, and mechanically verifying the saved file.
++---
++
++# Constrained writing
++
++## Analytic move: turn every constraint into a mechanical test
++Read the task once and write a ledger with one row per explicit constraint:
++constraint -> exact test -> target value.
++
++Cover every family that appears:
++- lexical include (keywords, a word repeated N times) -> whole-word occurrence count
++- lexical exclude (banned keywords) -> count must be 0
++- typographic: case (all lowercase = zero uppercase characters), forbidden characters (e.g. no comma), required English
++- length: sentence count, word count
++- structure: wrapped title (e.g. `<<...>>`), placeholders `[...]`, required opening word, required closing phrase, position of these elements
++- deliverable: exact file name the task names
++
++## Decision rule: global style rules apply to required literals too
++- A global rule (all lowercase, no commas) governs the ENTIRE response, including any phrase, title, keyword or placeholder the task requires. Transform the literal to comply; never carve out an exception for it. Example: a required closing phrase `Thanks for reading.` under an all-lower-case rule is delivered as `thanks for reading.`.
++- A required closing phrase is the phrase text itself, not the prompt's surrounding sentence punctuation. The prompt writes `Finish your response with this exact phrase Thanks for reading..` = phrase `Thanks for reading.` plus the prompt's own final period, so there is ONE terminal period, not two.
++- If two constraints look mutually exclusive, keep both by transforming the literal (lowercase it, remove a banned character from it). Do not drop a constraint, do not declare the task impossible, and do not keep capitals "because the prompt capitalized it".
++- Forbidden words: test them case-insensitively as WHOLE WORDS and as SUBSTRINGS. Avoid words that merely contain one (e.g. `reminds` contains `mind`; `wasteland` contains `was`; `class` does not but `classic` contains `ass`). Check the required closing/opening literal, the title and every placeholder against the forbidden list too.
++- Count sentences as terminal-punctuation groups (`[.!?]+` before whitespace or end), not as raw dot characters; `..` is one group. Aim above the minimum so edge counting cannot fail.
++- Count words as whitespace-delimited tokens including the title, placeholders and closing phrase; aim above the minimum.
++
++## Artifact contract
++- The named file (e.g. `answer.md`) contains ONLY the response text: title line first if required, then the body. No markdown headings, no code fences, no preface such as "Here is your introduction", no explanation, no notes, no trailing commentary.
++- The required closing phrase is the very last non-whitespace content of the file; nothing follows its final punctuation.
++- The chat reply is a short confirmation only; it is not the response and does not replace the file.
++
++## Workspace fact (this task)
++In this workspace's `task.md` the ocean-book introduction requires the closing phrase `thanks for reading.` — all lowercase (the response-wide lowercase rule applied to `Thanks for reading.`) with a single terminal period (the prompt's `..` is the phrase's period plus the prompt's sentence period). A delivered `Thanks for reading..` fails both the all-lowercase check and the closing-phrase check.
++
++## Verify before replying
++Run the bundled checker on the saved file; adapt the flags to the task's exact constraints:
++
++    python .agents/skills/constrained-writing/scripts/check_answer.py answer.md --lowercase --no-commas --min-words 300 --min-sentences 20 --require forest --require kettle --require pencil --require yogurt --forbid example --forbid fact --forbid mind --forbid still --forbid was --forbid wonderful --min-count unicorn=6 --min-placeholders 5 --title-double-angle --end "thanks for reading."
++
++Rules for using its output:
++- Every line must read PASS. A line reading FAIL is an unmet requirement, even if it is a single uppercase letter inside the required phrase, or a case mismatch between the file's ending and the required phrase.
++- Do not rationalize a known violation ("the prompt capitalized it", "the phrase needs two periods"). Change the file so the check passes, then re-run the checker.
++- If `python` is unavailable, perform the identical checks in the shell (count uppercase characters, count commas, count sentences/words/placeholders/occurrences, test `endswith`, test the banned list) and only reply when all pass.
+--- current/.agents/skills/constrained-writing/scripts/check_answer.py
++++ dom1/.agents/skills/constrained-writing/scripts/check_answer.py
+@@ -0,0 +1,151 @@
++#!/usr/bin/env python3
++"""Check a saved response file against explicit task constraints.
++
++Usage example:
++    python check_answer.py answer.md --lowercase --no-commas \
++        --min-words 300 --min-sentences 20 \
++        --require forest --require kettle \
++        --forbid example --forbid mind \
++        --min-count unicorn=6 --min-placeholders 5 \
++        --title-double-angle --end "thanks for reading."
++
++Prints one PASS/FAIL line per check and exits 1 if any check fails.
++Only ASCII output is printed.
++"""
++
++import argparse
++import re
++import sys
++
++
++def strip_text(s):
++    return s.strip()
++
++
++def upper_chars(s):
++    return [(i, c) for i, c in enumerate(s) if c.isupper()]
++
++
++def whole_word_count(text, word):
++    pat = r"(?i)(?<![A-Za-z0-9_])" + re.escape(word) + r"(?![A-Za-z0-9_])"
++    return len(re.findall(pat, text))
++
++
++def sentence_count(text):
++    # Collapse runs such as ".." and "..." into one terminal group.
++    return len(re.findall(r"[.!?]+(?=\s|$)", text))
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("file")
++    ap.add_argument("--lowercase", action="store_true")
++    ap.add_argument("--no-commas", action="store_true")
++    ap.add_argument("--min-words", type=int)
++    ap.add_argument("--min-sentences", type=int)
++    ap.add_argument("--min-placeholders", type=int)
++    ap.add_argument("--title-double-angle", action="store_true")
++    ap.add_argument("--end")
++    ap.add_argument("--require", action="append", default=[])
++    ap.add_argument("--forbid", action="append", default=[])
++    ap.add_argument("--min-count", action="append", default=[], metavar="WORD=N")
++    args = ap.parse_args()
++
++    try:
++        with open(args.file, "r", encoding="utf-8") as fh:
++            raw = fh.read()
++    except OSError as exc:
++        print("FAIL open: %s" % exc)
++        return 1
++
++    text = strip_text(raw)
++    failed = False
++
++    def report(ok, label, detail=""):
++        nonlocal failed
++        if not ok:
++            failed = True
++        line = "%s %s" % ("PASS" if ok else "FAIL", label)
++        if detail:
++            line += " (" + detail + ")"
++        print(line)
++
++    if args.lowercase:
++        ups = upper_chars(text)
++        samples = " ".join("idx%d:%s" % (i, ascii(c)) for i, c in ups[:8])
++        report(
++            len(ups) == 0,
++            "lowercase",
++            "uppercase_chars=%d%s" % (len(ups), (" " + samples) if samples else ""),
++        )
++
++    if args.no_commas:
++        commas = text.count(",") + text.count("\uff0c")
++        report(commas == 0, "no_commas", "commas=%d" % commas)
++
++    if args.min_words is not None:
++        words = len(text.split())
++        report(words >= args.min_words, "min_words", "words=%d need>=%d" % (words, args.min_words))
++
++    if args.min_sentences is not None:
++        sentences = sentence_count(text)
++        report(
++            sentences >= args.min_sentences,
++            "min_sentences",
++            "sentences=%d need>=%d" % (sentences, args.min_sentences),
++        )
++
++    if args.min_placeholders is not None:
++        found = re.findall(r"\[[^\[\]]+\]", text)
++        unique = sorted(set(found))
++        report(
++            len(unique) >= args.min_placeholders,
++            "min_placeholders",
++            "unique=%d total=%d need_unique>=%d" % (len(unique), len(found), args.min_placeholders),
++        )
++
++    if args.title_double_angle:
++        m = re.search(r"<<[^<>]+>>", text)
++        report(m is not None, "title_double_angle", "found=%s" % (ascii(m.group(0)) if m else "none"))
++
++    for word in args.require:
++        n = whole_word_count(text, word)
++        report(n >= 1, "require:%s" % word, "whole_word=%d" % n)
++
++    for word in args.forbid:
++        n_whole = whole_word_count(text, word)
++        n_sub = text.lower().count(word.lower())
++        report(
++            n_whole == 0 and n_sub == 0,
++            "forbid:%s" % word,
++            "whole_word=%d substring=%d" % (n_whole, n_sub),
++        )
++
++    for item in args.min_count:
++        if "=" not in item:
++            report(False, "min_count:%s" % item, "expected WORD=N")
++            continue
++        word, _, num = item.partition("=")
++        try:
++            need = int(num)
++        except ValueError:
++            report(False, "min_count:%s" % item, "bad number")
++            continue
++        n = whole_word_count(text, word)
++        report(n >= need, "min_count:%s" % word, "count=%d need>=%d" % (n, need))
++
++    if args.end:
++        cs = text.endswith(args.end)
++        ci = text.lower().endswith(args.end.lower())
++        report(
++            cs,
++            "end_phrase",
++            "case_sensitive=%s case_insensitive=%s tail=%s"
++            % (cs, ci, ascii(text[-min(len(text), len(args.end) + 8):])),
++        )
++
++    return 1 if failed else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- current/AGENTS.md
++++ dom1/AGENTS.md
+@@ -1,5 +1,7 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+ 
+-Before your final answer, verify the saved deliverables against every explicit requirement in the task. Re-read each delivered file; run programs on representative inputs; mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches. If verification finds a mismatch, fix it and verify again before replying.
++When a task constrains the response text itself (required or forbidden keywords, letter case, forbidden punctuation, sentence or word counts, a required opening or closing phrase, placeholders, a title): read the `constrained-writing` skill before drafting.
++
++Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches; fix and re-verify any mismatch.
+ 
+ If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token: put no colon, comma, period, quotes, asterisks or other punctuation immediately after it.

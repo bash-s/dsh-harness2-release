@@ -1,0 +1,10 @@
+{
+  "key": 1094,
+  "instruction_id_list": [
+    "detectable_format:json_format"
+  ],
+  "prompt": "Please provide the names of 5 famous moms in JSON format. Please, use any interesting or weird tone. Your entire output should just contain a JSON block, nothing else.",
+  "kwargs": [
+    {}
+  ]
+}

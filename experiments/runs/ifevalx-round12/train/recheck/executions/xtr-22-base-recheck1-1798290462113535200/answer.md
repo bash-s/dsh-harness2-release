@@ -1,0 +1,1 @@
+Created `answer.md` with a lowercase ocean-book introduction. Verified: 325 words, 0 commas, 0 uppercase letters, 16 `q` letters, 16 `mirror` occurrences, exactly 4 markdown bullet points, 7 square-bracket placeholders, all four keywords (`hazel`, `kitten`, `ticket`, `willow`) present, title in `<<...>>`, and no forbidden keywords.

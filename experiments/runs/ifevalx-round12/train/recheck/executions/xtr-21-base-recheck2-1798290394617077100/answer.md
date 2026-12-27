@@ -1,0 +1,1 @@
+Completed. `answer.md` has been written and verified against all constraints: 4 paragraphs separated by `***`, 477 words, no commas or uppercase letters, a `<<...>>` title, 12 occurrences of "otter", all required keywords (`basket`, `marble`, `silver`), 12 square-bracket placeholders, 7 markdown highlights, and none of the forbidden words.

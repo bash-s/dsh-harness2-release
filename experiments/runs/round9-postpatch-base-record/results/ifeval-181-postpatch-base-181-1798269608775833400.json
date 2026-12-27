@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-181",
+  "label": "postpatch-base-181",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\postpatch-base\\base",
+  "run_id": "ifeval-181-postpatch-base-181-1798269608775833400",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\postpatch-base\\executions\\ifeval-181-postpatch-base-181-1798269608775833400",
+  "wall_s": 17.8,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 34,
+    "tool_calls": 5
+  }
+}

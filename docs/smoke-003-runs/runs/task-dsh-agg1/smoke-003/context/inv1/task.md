@@ -1,0 +1,1 @@
+Read data.txt in the workspace. Create result.txt containing only the value from the status field. Reply with that value.

@@ -1,0 +1,1 @@
+Wrote `answer.md` with exactly 7 substantive paragraphs separated by single blank lines (no leading/trailing blank lines), and the final paragraph opens with the standalone word `Summary` ("Summary of the main uses: ..."). Content covers culinary uses, poppy seed oil, nutrition, traditional medicine, cosmetics/personal care, and practical/ornamental roles.

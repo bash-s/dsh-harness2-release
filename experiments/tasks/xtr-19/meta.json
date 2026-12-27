@@ -1,0 +1,149 @@
+{
+  "key": 19,
+  "family": "ifevalx",
+  "question": "Explain why teamwork matters in a project.",
+  "prompt": "Explain why teamwork matters in a project. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Do not include keywords ['basically', 'head', 'idea', 'large'] in the response. Answer with less than 150 words. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word glass. Include keywords ['forest', 'silver', 'umbrella', 'yarn'] in the response. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the letter v should appear at least 3 times.",
+  "instruction_id_list": [
+    "change_case:english_lowercase",
+    "detectable_content:number_placeholders",
+    "keywords:forbidden_words",
+    "length_constraints:number_words",
+    "startend:end_checker",
+    "detectable_format:title",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:existence",
+    "detectable_format:number_bullet_lists",
+    "keywords:letter_frequency"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_placeholders": 4
+    },
+    {
+      "forbidden_words": [
+        "head",
+        "large",
+        "idea",
+        "basically"
+      ]
+    },
+    {
+      "num_words": 150,
+      "relation": "less than"
+    },
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {},
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 1,
+      "first_word": "glass"
+    },
+    {
+      "keywords": [
+        "silver",
+        "forest",
+        "yarn",
+        "umbrella"
+      ]
+    },
+    {
+      "num_bullets": 8
+    },
+    {
+      "letter": "v",
+      "let_frequency": 3,
+      "let_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "head",
+          "large",
+          "idea",
+          "basically"
+        ]
+      },
+      "text": "Do not include keywords ['basically', 'head', 'idea', 'large'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 150,
+        "relation": "less than"
+      },
+      "text": "Answer with less than 150 words."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 1,
+        "first_word": "glass"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word glass."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "silver",
+          "forest",
+          "yarn",
+          "umbrella"
+        ]
+      },
+      "text": "Include keywords ['forest', 'silver', 'umbrella', 'yarn'] in the response."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 3,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 3 times."
+    }
+  ],
+  "task_id": "xtr-19",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

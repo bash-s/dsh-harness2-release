@@ -1,0 +1,137 @@
+{
+  "key": 25,
+  "family": "ifevalx",
+  "question": "Write a short motivational message for someone starting a new job.",
+  "prompt": "Write a short motivational message for someone starting a new job. Finish your response with this exact phrase Any other questions?. No other words should follow this phrase. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word hope. Your response should contain at least 19 sentences. In your response, words with all capital letters should appear less than 1 times. Include keywords ['glove', 'harbor', 'island'] in the response. Answer with at least 400 words.",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "detectable_content:number_placeholders",
+    "detectable_format:title",
+    "punctuation:no_comma",
+    "detectable_format:number_bullet_lists",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_sentences",
+    "change_case:capital_word_frequency",
+    "keywords:existence",
+    "length_constraints:number_words"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Any other questions?"
+    },
+    {
+      "num_placeholders": 3
+    },
+    {},
+    {},
+    {
+      "num_bullets": 6
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 6,
+      "first_word": "hope"
+    },
+    {
+      "num_sentences": 19,
+      "relation": "at least"
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "keywords": [
+        "harbor",
+        "glove",
+        "island"
+      ]
+    },
+    {
+      "num_words": 400,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Any other questions?"
+      },
+      "text": "Finish your response with this exact phrase Any other questions?. No other words should follow this phrase."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 6
+      },
+      "text": "Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 6,
+        "first_word": "hope"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word hope."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 19,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 19 sentences."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "harbor",
+          "glove",
+          "island"
+        ]
+      },
+      "text": "Include keywords ['glove', 'harbor', 'island'] in the response."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 400,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 400 words."
+    }
+  ],
+  "task_id": "xtr-25",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

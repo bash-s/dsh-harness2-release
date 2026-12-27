@@ -1,0 +1,58 @@
+{
+  "task_id": "jsonl-rollup",
+  "label": "base-rollup-r3",
+  "harness_dir": "E:\\agent\\harness2-bench\\runs\\screening\\base",
+  "run_id": "jsonl-rollup-base-rollup-r3-1798262043768117200",
+  "run_dir": "E:\\agent\\harness2-bench\\runs\\screening\\executions\\jsonl-rollup-base-rollup-r3-1798262043768117200",
+  "wall_s": 67.5,
+  "grader": {
+    "passed": true,
+    "checks": 7,
+    "failed": [],
+    "details": [
+      {
+        "name": "rollup.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed duplicates/invalid/offset conversion",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "same instant tie across offsets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "round after summing exact minutes",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "all invalid except blanks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "tag union and sorted team",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 72,
+    "tool_calls": 14
+  }
+}

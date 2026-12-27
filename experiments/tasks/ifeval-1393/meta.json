@@ -1,0 +1,14 @@
+{
+  "key": 1393,
+  "instruction_id_list": [
+    "keywords:frequency"
+  ],
+  "prompt": "List the pros and cons of using two different names for the same thing. Make sure the word synonyms appears at least 3 time.",
+  "kwargs": [
+    {
+      "relation": "at least",
+      "keyword": "synonyms",
+      "frequency": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "key": 38,
+  "family": "ifevalx",
+  "question": "Explain how rainbows form.",
+  "prompt": "Explain how rainbows form. Finish your response with this exact phrase That is all you need!. No other words should follow this phrase. In your response, the word ember should appear at least 2 times. Highlight at least 1 sections in your answer with markdown, i.e. *highlighted section*. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "keywords:frequency",
+    "detectable_format:number_highlighted_sections",
+    "detectable_format:title"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "That is all you need!"
+    },
+    {
+      "keyword": "ember",
+      "frequency": 2,
+      "relation": "at least"
+    },
+    {
+      "num_highlights": 1
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "That is all you need!"
+      },
+      "text": "Finish your response with this exact phrase That is all you need!. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "ember",
+        "frequency": 2,
+        "relation": "at least"
+      },
+      "text": "In your response, the word ember should appear at least 2 times."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 1
+      },
+      "text": "Highlight at least 1 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    }
+  ],
+  "task_id": "xcal-38",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

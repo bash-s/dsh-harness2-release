@@ -1,0 +1,135 @@
+{
+  "key": 23,
+  "family": "ifevalx",
+  "question": "Describe a peaceful morning in the countryside.",
+  "prompt": "Describe a peaceful morning in the countryside. In your entire response, refrain from the use of any commas. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. Answer with at least 350 words. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Include keywords ['cloud', 'engine', 'lantern', 'umbrella'] in the response. There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word anchor. In your response, the word should should appear less than 3 times.",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "detectable_format:title",
+    "startend:end_checker",
+    "length_constraints:number_words",
+    "detectable_format:number_bullet_lists",
+    "change_case:english_lowercase",
+    "detectable_content:number_placeholders",
+    "keywords:existence",
+    "length_constraints:nth_paragraph_first_word",
+    "keywords:frequency"
+  ],
+  "kwargs": [
+    {},
+    {},
+    {
+      "end_phrase": "Let me know if you have additional questions."
+    },
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 5
+    },
+    {},
+    {
+      "num_placeholders": 5
+    },
+    {
+      "keywords": [
+        "lantern",
+        "engine",
+        "umbrella",
+        "cloud"
+      ]
+    },
+    {
+      "num_paragraphs": 5,
+      "nth_paragraph": 4,
+      "first_word": "anchor"
+    },
+    {
+      "keyword": "should",
+      "frequency": 3,
+      "relation": "less than"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Let me know if you have additional questions."
+      },
+      "text": "Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "lantern",
+          "engine",
+          "umbrella",
+          "cloud"
+        ]
+      },
+      "text": "Include keywords ['cloud', 'engine', 'lantern', 'umbrella'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 5,
+        "nth_paragraph": 4,
+        "first_word": "anchor"
+      },
+      "text": "There should be 5 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word anchor."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "should",
+        "frequency": 3,
+        "relation": "less than"
+      },
+      "text": "In your response, the word should should appear less than 3 times."
+    }
+  ],
+  "task_id": "xte-23",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

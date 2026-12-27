@@ -1,0 +1,66 @@
+{
+  "key": 23,
+  "family": "ifevalx",
+  "question": "Explain how rainbows form.",
+  "prompt": "Explain how rainbows form. Your response should contain at least 12 sentences. In your entire response, refrain from the use of any commas. At the end of your response, please explicitly add a postscript starting with P.S. Do not include keywords ['art', 'better', 'goal'] in the response.",
+  "instruction_id_list": [
+    "length_constraints:number_sentences",
+    "punctuation:no_comma",
+    "detectable_content:postscript",
+    "keywords:forbidden_words"
+  ],
+  "kwargs": [
+    {
+      "num_sentences": 12,
+      "relation": "at least"
+    },
+    {},
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "forbidden_words": [
+        "goal",
+        "better",
+        "art"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 12,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 12 sentences."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "goal",
+          "better",
+          "art"
+        ]
+      },
+      "text": "Do not include keywords ['art', 'better', 'goal'] in the response."
+    }
+  ],
+  "task_id": "xcal-23",
+  "split": "xcal",
+  "n_constraints": 4,
+  "seed": 100
+}

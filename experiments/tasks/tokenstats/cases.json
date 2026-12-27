@@ -1,0 +1,194 @@
+[
+  {
+    "name": "basic",
+    "text": "Hello hello world World world world.\n",
+    "expected": {
+      "total_tokens": 6,
+      "unique_tokens": 2,
+      "frequencies": {
+        "hello": 2,
+        "world": 4
+      },
+      "ranked": [
+        [
+          "world",
+          4
+        ],
+        [
+          "hello",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "name": "unicode_compat_casefold",
+    "text": "Café CAFÉ café ﬃle ﬁle ＡＢＣ abc\n",
+    "expected": {
+      "total_tokens": 7,
+      "unique_tokens": 4,
+      "frequencies": {
+        "café": 3,
+        "ffile": 1,
+        "file": 1,
+        "abc": 2
+      },
+      "ranked": [
+        [
+          "café",
+          3
+        ],
+        [
+          "abc",
+          2
+        ],
+        [
+          "ffile",
+          1
+        ],
+        [
+          "file",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "punctuation_and_digits",
+    "text": "don't stop_me well-known x² 123 ١٢٣\n",
+    "expected": {
+      "total_tokens": 9,
+      "unique_tokens": 9,
+      "frequencies": {
+        "don": 1,
+        "t": 1,
+        "stop": 1,
+        "me": 1,
+        "well": 1,
+        "known": 1,
+        "x2": 1,
+        "123": 1,
+        "١٢٣": 1
+      },
+      "ranked": [
+        [
+          "123",
+          1
+        ],
+        [
+          "don",
+          1
+        ],
+        [
+          "known",
+          1
+        ],
+        [
+          "me",
+          1
+        ],
+        [
+          "stop",
+          1
+        ],
+        [
+          "t",
+          1
+        ],
+        [
+          "well",
+          1
+        ],
+        [
+          "x2",
+          1
+        ],
+        [
+          "١٢٣",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "bom_crlf",
+    "text": "﻿One,two;three\r\nONE TWO three-four...\r\n",
+    "expected": {
+      "total_tokens": 7,
+      "unique_tokens": 4,
+      "frequencies": {
+        "one": 2,
+        "two": 2,
+        "three": 2,
+        "four": 1
+      },
+      "ranked": [
+        [
+          "one",
+          2
+        ],
+        [
+          "three",
+          2
+        ],
+        [
+          "two",
+          2
+        ],
+        [
+          "four",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "empty",
+    "text": "  ,.;!? \n\n",
+    "expected": {
+      "total_tokens": 0,
+      "unique_tokens": 0,
+      "frequencies": {},
+      "ranked": []
+    }
+  },
+  {
+    "name": "eszett_casefold",
+    "text": "Straße STRASSE ẞtraße\n",
+    "expected": {
+      "total_tokens": 3,
+      "unique_tokens": 2,
+      "frequencies": {
+        "strasse": 2,
+        "sstrasse": 1
+      },
+      "ranked": [
+        [
+          "strasse",
+          2
+        ],
+        [
+          "sstrasse",
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "name": "combining_marks",
+    "text": "ä Ä\n",
+    "expected": {
+      "total_tokens": 2,
+      "unique_tokens": 1,
+      "frequencies": {
+        "ä": 2
+      },
+      "ranked": [
+        [
+          "ä",
+          2
+        ]
+      ]
+    }
+  }
+]

@@ -1,0 +1,7 @@
+"weekend outings are an easy, low-pressure way to ask Sonia out, because a casual plan sounds like an invitation rather than a formal date. Think of something you would honestly enjoy, such as a Saturday morning at a farmers market, a short hike, or coffee at a place with good pastries, and frame it as sharing that plan with her. Keep the idea light enough that she can say yes without feeling cornered and no without feeling awkward.
+
+Pick a calm moment when Sonia is relaxed and free to talk, then make the invitation specific and simple. You might say that you are heading to the market on Saturday morning and would like her company, or ask whether she is free for coffee on Sunday afternoon. Naming a day and an activity makes it easier for her to picture the plan and gives her a clear way to respond.
+
+If she says yes, lock in the details right away and confirm them the day before, so the plan feels solid rather than vague. If she hesitates or declines, take it gracefully and leave the door open, since how you handle a no says as much about you as the invitation itself. Avoid pressing for a reason or turning the moment into a test of her feelings.
+
+After the outing, thank her for the time and say plainly that you enjoyed it and would like to do it again. Let the next invitation grow out of something you both mentioned, which shows you were listening and keeps the momentum natural. Whatever the outcome, being warm, direct, and unhurried is the most attractive thing you can offer."

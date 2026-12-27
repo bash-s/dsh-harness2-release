@@ -1,0 +1,147 @@
+{
+  "key": 9,
+  "family": "ifevalx",
+  "question": "Describe the sights and sounds of a busy market.",
+  "prompt": "Describe the sights and sounds of a busy market. In your entire response, refrain from the use of any commas. Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] In your response, the letter v should appear at least 2 times. Your response should contain at least 17 sentences. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word breeze. At the end of your response, please explicitly add a postscript starting with P.S. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear less than 1 times. Do not include keywords ['actually', 'also', 'different', 'should'] in the response. The response must contain at least 5 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "detectable_format:multiple_sections",
+    "keywords:letter_frequency",
+    "length_constraints:number_sentences",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_content:postscript",
+    "detectable_format:number_bullet_lists",
+    "change_case:capital_word_frequency",
+    "keywords:forbidden_words",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {},
+    {
+      "section_spliter": "Section",
+      "num_sections": 2
+    },
+    {
+      "letter": "v",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "num_sentences": 17,
+      "relation": "at least"
+    },
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 1,
+      "first_word": "breeze"
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "num_bullets": 5
+    },
+    {
+      "capital_frequency": 1,
+      "capital_relation": "less than"
+    },
+    {
+      "forbidden_words": [
+        "different",
+        "should",
+        "also",
+        "actually"
+      ]
+    },
+    {
+      "num_placeholders": 5
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 2 times."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 17,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 17 sentences."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 1,
+        "first_word": "breeze"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word breeze."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 1,
+        "capital_relation": "less than"
+      },
+      "text": "In your response, words with all capital letters should appear less than 1 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "different",
+          "should",
+          "also",
+          "actually"
+        ]
+      },
+      "text": "Do not include keywords ['actually', 'also', 'different', 'should'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xtr-09",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

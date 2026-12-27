@@ -1,0 +1,14 @@
+{
+  "task_id": "ifeval-1954",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2verify-20261226\\harness\\a1-agg1",
+  "label": "a1agg1-r5",
+  "passed": 1,
+  "total": 1,
+  "runs": [
+    {
+      "run_id": "ifeval-1954-a1agg1-r5-r1-1798273706044953000",
+      "passed": true,
+      "failed": []
+    }
+  ]
+}

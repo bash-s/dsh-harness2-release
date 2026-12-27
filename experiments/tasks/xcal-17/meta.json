@@ -1,0 +1,57 @@
+{
+  "key": 17,
+  "family": "ifevalx",
+  "question": "Explain how a bicycle works to a ten-year-old.",
+  "prompt": "Explain how a bicycle works to a ten-year-old. Finish your response with this exact phrase Any other questions?. No other words should follow this phrase. Include keywords ['ember', 'harbor', 'parrot'] in the response. Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "keywords:existence",
+    "detectable_format:number_bullet_lists"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Any other questions?"
+    },
+    {
+      "keywords": [
+        "parrot",
+        "ember",
+        "harbor"
+      ]
+    },
+    {
+      "num_bullets": 3
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Any other questions?"
+      },
+      "text": "Finish your response with this exact phrase Any other questions?. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "parrot",
+          "ember",
+          "harbor"
+        ]
+      },
+      "text": "Include keywords ['ember', 'harbor', 'parrot'] in the response."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 3
+      },
+      "text": "Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    }
+  ],
+  "task_id": "xcal-17",
+  "split": "xcal",
+  "n_constraints": 3,
+  "seed": 100
+}

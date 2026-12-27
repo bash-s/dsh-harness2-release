@@ -1,0 +1,1 @@
+Written `answer.md`: an essay on first names in entirely lowercase text, exactly 3 paragraphs separated by two newlines, with paragraph 2 starting with `jasper`. Verified with the formatted-response checker.

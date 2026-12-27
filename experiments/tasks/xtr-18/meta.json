@@ -1,0 +1,157 @@
+{
+  "key": 18,
+  "family": "ifevalx",
+  "question": "Describe your favorite meal and why you like it.",
+  "prompt": "Describe your favorite meal and why you like it. Do not include keywords ['beautiful', 'important', 'just', 'was', 'world'] in the response. Include keywords ['mustard', 'sapphire', 'towel', 'violet'] in the response. The response must contain at least 4 placeholders represented by square brackets, such as [address]. In your entire response, refrain from the use of any commas. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word bridge. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the letter x should appear at least 2 times. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2] Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, words with all capital letters should appear at least 3 times.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "keywords:existence",
+    "detectable_content:number_placeholders",
+    "punctuation:no_comma",
+    "length_constraints:nth_paragraph_first_word",
+    "detectable_content:postscript",
+    "keywords:letter_frequency",
+    "detectable_format:multiple_sections",
+    "detectable_format:number_bullet_lists",
+    "change_case:capital_word_frequency"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "important",
+        "just",
+        "beautiful",
+        "world",
+        "was"
+      ]
+    },
+    {
+      "keywords": [
+        "violet",
+        "sapphire",
+        "mustard",
+        "towel"
+      ]
+    },
+    {
+      "num_placeholders": 4
+    },
+    {},
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 6,
+      "first_word": "bridge"
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "letter": "x",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    },
+    {
+      "num_bullets": 8
+    },
+    {
+      "capital_frequency": 3,
+      "capital_relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "important",
+          "just",
+          "beautiful",
+          "world",
+          "was"
+        ]
+      },
+      "text": "Do not include keywords ['beautiful', 'important', 'just', 'was', 'world'] in the response."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "violet",
+          "sapphire",
+          "mustard",
+          "towel"
+        ]
+      },
+      "text": "Include keywords ['mustard', 'sapphire', 'towel', 'violet'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 6,
+        "first_word": "bridge"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 6 must start with word bridge."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "x",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter x should appear at least 2 times."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 3,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 3 times."
+    }
+  ],
+  "task_id": "xtr-18",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

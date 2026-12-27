@@ -1,0 +1,7 @@
+Choose the right seat for your child's age, height, and weight before you install anything. Read the seat manual and your vehicle owner's manual carefully, because each seat and car model has its own approved installation method. Check the labels for expiration dates and recall information so you know the seat is safe to use.
+
+Decide between using the lower anchors and the vehicle seat belt, but never use both systems at the same time unless the manufacturer explicitly allows it. Tighten the installation until the seat moves less than one inch at the belt path. Press down firmly on the seat while tightening to remove any slack.
+
+Pay attention to the recline angle and the top tether, and check that the harness straps sit snugly at or below your child's shoulders. Remove bulky coats before buckling so the straps fit close to the body. After installation, have a certified child passenger safety technician inspect the seat if you can.
+
+elm Remember to recheck the seat as your child grows, and adjust the harness height and recline as needed. Register the car seat with the manufacturer so you receive safety notices and recalls. Replace the seat after any crash, and re-read the manual whenever you move it to a new vehicle.

@@ -1,0 +1,49 @@
+{
+  "key": 7,
+  "family": "ifevalx",
+  "question": "Write a short review of an imaginary new smartphone.",
+  "prompt": "Write a short review of an imaginary new smartphone. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word whisper. In your entire response, refrain from the use of any commas.",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "length_constraints:nth_paragraph_first_word",
+    "punctuation:no_comma"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Let me know if you have additional questions."
+    },
+    {
+      "num_paragraphs": 6,
+      "nth_paragraph": 4,
+      "first_word": "whisper"
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Let me know if you have additional questions."
+      },
+      "text": "Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 6,
+        "nth_paragraph": 4,
+        "first_word": "whisper"
+      },
+      "text": "There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 4 must start with word whisper."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    }
+  ],
+  "task_id": "xcal-07",
+  "split": "xcal",
+  "n_constraints": 3,
+  "seed": 100
+}

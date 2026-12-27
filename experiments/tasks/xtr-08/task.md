@@ -1,0 +1,5 @@
+Write a short fairy tale about a brave mouse. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 In your response, the word still should appear less than 3 times. In your response, the letter v should appear at least 5 times. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your response should contain at least 15 sentences. Answer with at least 250 words. Include keywords ['carpet', 'ember', 'violet'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 4 must start with word journey.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

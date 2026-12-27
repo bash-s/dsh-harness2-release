@@ -1,0 +1,30 @@
+{
+  "task_id": "ifeval-1954",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\ifeval-181-agg1",
+  "label": "if1954-agg181",
+  "passed": 0,
+  "total": 3,
+  "runs": [
+    {
+      "run_id": "ifeval-1954-if1954-agg181-r1-1798269264582231100",
+      "passed": false,
+      "failed": [
+        "length_constraints:nth_paragraph_first_word"
+      ]
+    },
+    {
+      "run_id": "ifeval-1954-if1954-agg181-r2-1798269276877362300",
+      "passed": false,
+      "failed": [
+        "length_constraints:nth_paragraph_first_word"
+      ]
+    },
+    {
+      "run_id": "ifeval-1954-if1954-agg181-r3-1798269287533314700",
+      "passed": false,
+      "failed": [
+        "length_constraints:nth_paragraph_first_word"
+      ]
+    }
+  ]
+}

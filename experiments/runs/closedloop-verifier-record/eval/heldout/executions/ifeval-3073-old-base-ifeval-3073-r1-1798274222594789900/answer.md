@@ -1,0 +1,1 @@
+Wrote `answer.md` with exactly 4 paragraphs separated by blank lines, the first beginning with "firms".

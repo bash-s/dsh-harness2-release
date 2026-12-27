@@ -1,0 +1,3 @@
+Wrote `answer.md` with the fairy tale about Pip the brave mouse. It meets all task requirements: 3 sections marked `Section 1`/`Section 2`/`Section 3`, exactly 5 bullet points, 3 paragraphs (first starting with "president"), 33 sentences, 369 words, 10 mentions of "parrot", 5 distinct `[...]` placeholders, a `<<...>>` title, zero all-caps words, and no commas.
+
+Note: the bundled checker's `sections` rule hardcodes uppercase `SECTION N`, which directly conflicts with the task's "Section 1" example and its "all-caps words less than 1" limit; I followed the task text, so that one checker rule fails while every other check passes.

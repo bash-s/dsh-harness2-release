@@ -1,0 +1,4 @@
+docs/.hidden.md: hidden
+docs/usage.draft.md: draft
+src/.secret.txt: hidden
+src/tmpfile.tmp: temporary

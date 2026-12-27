@@ -1,0 +1,81 @@
+{
+  "key": 39,
+  "family": "ifevalx",
+  "question": "Write a letter to a friend who moved abroad.",
+  "prompt": "Write a letter to a friend who moved abroad. Answer with at least 120 words. In your response, the word really should appear less than 1 times. Your response should contain at least 7 sentences. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "length_constraints:number_words",
+    "keywords:frequency",
+    "length_constraints:number_sentences",
+    "detectable_format:number_bullet_lists",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {
+      "num_words": 120,
+      "relation": "at least"
+    },
+    {
+      "keyword": "really",
+      "frequency": 1,
+      "relation": "less than"
+    },
+    {
+      "num_sentences": 7,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 5
+    },
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    }
+  ],
+  "constraints": [
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 120,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 120 words."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "really",
+        "frequency": 1,
+        "relation": "less than"
+      },
+      "text": "In your response, the word really should appear less than 1 times."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 7,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 7 sentences."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xcal-39",
+  "split": "xcal",
+  "n_constraints": 5,
+  "seed": 100
+}

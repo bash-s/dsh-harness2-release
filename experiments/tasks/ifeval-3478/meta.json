@@ -1,0 +1,14 @@
+{
+  "key": 3478,
+  "instruction_id_list": [
+    "keywords:letter_frequency"
+  ],
+  "prompt": "Write a song about Layton, making sure to use the letter \"a\" at most once.",
+  "kwargs": [
+    {
+      "let_relation": "less than",
+      "letter": "a",
+      "let_frequency": 2
+    }
+  ]
+}

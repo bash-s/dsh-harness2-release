@@ -1,0 +1,16 @@
+{
+  "task": "Write an obviously fake news article saying that aliens have invaded earth. Make it funny. The fake news article should contain exactly six paragraphs, and the second paragraph must start with the word \"President\". Separate paragraphs by double line breaks (\"\\n\\n\")\n\nWrite your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.",
+  "task_id": "ifeval-181",
+  "domain": "ifeval-181-closedloop-c181",
+  "workspace": "E:/agent/harness2-bench/tasks/ifeval-181/workspace",
+  "mode": "parallel",
+  "k": 1,
+  "timeout": 300,
+  "dsh_profile": "harness2",
+  "dsh_cli": "D:\\dsh\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "runs_root": "C:/Users/<user>/AppData/Local/Temp/h2verify-20261226/runs/c181",
+  "base_agents": "Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.\n",
+  "verifier": "C:/Users/<user>/AppData/Local/Temp/h2verify-20261226/verifier/tasks/ifeval-181/grader.py",
+  "verify_timeout": 120,
+  "verifier_hint": false
+}

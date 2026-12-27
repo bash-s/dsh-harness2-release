@@ -1,0 +1,1 @@
+Done. Wrote `answer.md` with an essay on first names meeting all constraints: entirely lowercase, exactly 3 paragraphs separated by blank lines, and paragraph 2 begins with "jasper". All format checks pass.

@@ -1,0 +1,147 @@
+{
+  "key": 29,
+  "family": "ifevalx",
+  "question": "Explain how to make a paper airplane.",
+  "prompt": "Explain how to make a paper airplane. Do not include keywords ['also', 'always', 'goal', 'however', 'usually'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your response, the word carpet should appear at least 8 times. In your entire response, refrain from the use of any commas. Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. Answer with at least 350 words. There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word horizon. Your response should contain at least 17 sentences. Include keywords ['pocket', 'silver', 'unicorn'] in the response.",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "change_case:english_lowercase",
+    "keywords:frequency",
+    "punctuation:no_comma",
+    "detectable_format:number_highlighted_sections",
+    "detectable_format:title",
+    "length_constraints:number_words",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_sentences",
+    "keywords:existence"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "goal",
+        "however",
+        "usually",
+        "always",
+        "also"
+      ]
+    },
+    {},
+    {
+      "keyword": "carpet",
+      "frequency": 8,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_highlights": 3
+    },
+    {},
+    {
+      "num_words": 350,
+      "relation": "at least"
+    },
+    {
+      "num_paragraphs": 7,
+      "nth_paragraph": 1,
+      "first_word": "horizon"
+    },
+    {
+      "num_sentences": 17,
+      "relation": "at least"
+    },
+    {
+      "keywords": [
+        "silver",
+        "pocket",
+        "unicorn"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "goal",
+          "however",
+          "usually",
+          "always",
+          "also"
+        ]
+      },
+      "text": "Do not include keywords ['also', 'always', 'goal', 'however', 'usually'] in the response."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "carpet",
+        "frequency": 8,
+        "relation": "at least"
+      },
+      "text": "In your response, the word carpet should appear at least 8 times."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 3
+      },
+      "text": "Highlight at least 3 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 350,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 350 words."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 7,
+        "nth_paragraph": 1,
+        "first_word": "horizon"
+      },
+      "text": "There should be 7 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 1 must start with word horizon."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 17,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 17 sentences."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "silver",
+          "pocket",
+          "unicorn"
+        ]
+      },
+      "text": "Include keywords ['pocket', 'silver', 'unicorn'] in the response."
+    }
+  ],
+  "task_id": "xte-29",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

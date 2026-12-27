@@ -1,0 +1,131 @@
+{
+  "key": 5,
+  "family": "ifevalx",
+  "question": "Describe the rules of a game you invented.",
+  "prompt": "Describe the rules of a game you invented. Finish your response with this exact phrase Hope you agree with me.. No other words should follow this phrase. The response must contain at least 3 placeholders represented by square brackets, such as [address]. In your response, words with all capital letters should appear at least 3 times. In your response, the letter z should appear at least 2 times. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 In your response, the word yarn should appear at least 6 times. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. There should be 2 paragraphs. Paragraphs are separated with the markdown divider: *** In your entire response, refrain from the use of any commas. Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]",
+  "instruction_id_list": [
+    "startend:end_checker",
+    "detectable_content:number_placeholders",
+    "change_case:capital_word_frequency",
+    "keywords:letter_frequency",
+    "detectable_format:number_bullet_lists",
+    "keywords:frequency",
+    "detectable_format:title",
+    "length_constraints:number_paragraphs",
+    "punctuation:no_comma",
+    "detectable_format:multiple_sections"
+  ],
+  "kwargs": [
+    {
+      "end_phrase": "Hope you agree with me."
+    },
+    {
+      "num_placeholders": 3
+    },
+    {
+      "capital_frequency": 3,
+      "capital_relation": "at least"
+    },
+    {
+      "letter": "z",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "num_bullets": 5
+    },
+    {
+      "keyword": "yarn",
+      "frequency": 6,
+      "relation": "at least"
+    },
+    {},
+    {
+      "num_paragraphs": 2
+    },
+    {},
+    {
+      "section_spliter": "Section",
+      "num_sections": 4
+    }
+  ],
+  "constraints": [
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Hope you agree with me."
+      },
+      "text": "Finish your response with this exact phrase Hope you agree with me.. No other words should follow this phrase."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 3
+      },
+      "text": "The response must contain at least 3 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 3,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 3 times."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "z",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter z should appear at least 2 times."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 5
+      },
+      "text": "Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "yarn",
+        "frequency": 6,
+        "relation": "at least"
+      },
+      "text": "In your response, the word yarn should appear at least 6 times."
+    },
+    {
+      "id": "detectable_format:title",
+      "kwargs": {},
+      "text": "Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>."
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 2
+      },
+      "text": "There should be 2 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "Section",
+        "num_sections": 4
+      },
+      "text": "Your response must have 4 sections. Mark the beginning of each section with Section X, such as:\nSection 1\n[content of section 1]\nSection 2\n[content of section 2]"
+    }
+  ],
+  "task_id": "xte-05",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

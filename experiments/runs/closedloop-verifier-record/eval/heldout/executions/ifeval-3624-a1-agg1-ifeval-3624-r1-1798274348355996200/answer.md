@@ -1,0 +1,1 @@
+Done — wrote the poem to `answer.md` and verified it passes the format checks (4 paragraphs separated by exactly two newlines, paragraph 2 starts with the word `it`).

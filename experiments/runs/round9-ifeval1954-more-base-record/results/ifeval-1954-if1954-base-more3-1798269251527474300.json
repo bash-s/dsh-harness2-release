@@ -1,0 +1,26 @@
+{
+  "task_id": "ifeval-1954",
+  "label": "if1954-base-more3",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval1954-more-base\\base",
+  "run_id": "ifeval-1954-if1954-base-more3-1798269251527474300",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\ifeval1954-more-base\\executions\\ifeval-1954-if1954-base-more3-1798269251527474300",
+  "wall_s": 12.7,
+  "grader": {
+    "passed": false,
+    "follow_instruction_list": [
+      false
+    ],
+    "loose_follow_all": false,
+    "failed": [
+      "length_constraints:nth_paragraph_first_word"
+    ],
+    "score": 0.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 24,
+    "tool_calls": 3
+  }
+}

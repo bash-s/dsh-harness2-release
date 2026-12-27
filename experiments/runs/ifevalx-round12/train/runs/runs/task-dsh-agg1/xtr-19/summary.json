@@ -1,0 +1,131 @@
+{
+  "task_id": "xtr-19",
+  "domain": "ifevalx-train",
+  "k": 1,
+  "seed": null,
+  "status": "ok",
+  "inputs": "583b0284a3a83bcb",
+  "base": [
+    {
+      "label": "base1",
+      "run_id": "task-dsh-agg1/xtr-19/base1",
+      "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2x-20261226\\train\\runs\\executions\\task-dsh-agg1\\xtr-19\\base1"
+    }
+  ],
+  "modes": {
+    "agg": {
+      "mode": "agg",
+      "task_id": "xtr-19",
+      "k": 1,
+      "finals": [
+        "agg1"
+      ],
+      "ok": true,
+      "fell_back": [],
+      "kept_base": [],
+      "stages": [
+        {
+          "label": "inv1",
+          "dim": "INV",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "- `AGENTS.md`: in base1 the run deliberated the all-lowercase rule versus the prompt-spelled closing phrase `That is all you need!` (base1 lines 25-37), then its own check printed `uppercase chars: 1` at position 696 while `end phrase: True` was tested against the prompt spelling (base1 lines 78-109), and it shipped anyway; the verifier rejected it on `change_case:english_lowercase`. Added a trigger naming the `constrained-writing` skill and its bundled checker command, a rule that every FAIL line is an unmet requirement to fix and re-run rather than rationalize, and a \"satisfy all explicit constraints at once\" rule that applies the task's case rule to the required phrase itself (`That is all you need!.` targets `that is all you need!`).\n- `.agents/skills/constrained-writing/SKILL.md` (new): on-demand procedure that turns each constraint into a mechanical test (maximum word count, exact paragraphs split on literal `\\n\\n`, paragraph-opening first token, distinct placeholders, exactly N markdown bullet lines inside one paragraph block, case-insensitive whole-word and substring banned-keyword checks, letter counts, lowercase, title, closing phrase). It records this workspace's verified resolution: the target closing phrase is lowercase `that is all you need!` with the prompt's template period dropped, and it forbids declaring the apparent conflict acceptable.\n- `.agents/skills/constrained-writing/scripts/check_constraints.py` (new): deterministic checker parsing `TASK.md`, printing PASS/FAIL per rule and exiting nonzero on failure. Added support for this task's strict \"less than 150 words\" bound (`word_count_max`), exact 3 paragraphs split on literal `\\n\\n`, paragraph 1 first token `glass`, exactly 8 `* ` bullet lines, distinct `[...]` placeholders, the `v` letter minimum, include keywords, banned keywords as whole word and substring, `<<...>>` title, lowercase, and the lowercased closing target. Mechanically exercised on base1's delivered `workspace/answer.md`: it reproduced `FAIL lowercase: 1 uppercase letter(s): 'T'@696` and `FAIL end_phrase` with exit 1; with only the closing phrase lowercased it printed every rule PASS and exit 0.",
+          "error": ""
+        },
+        {
+          "label": "dom1",
+          "dim": "DOM",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "1. AGENTS.md -- added a `constrained-writing` trigger paragraph (naming the skill and its bundled checker command, making every FAIL line a blocker that must be fixed and re-run to exit 0, and forbidding rationalizing a failing check as a conflict), a \"satisfy all explicit constraints at once\" paragraph (a required string takes the task's own case/punctuation rules: under an all-lowercase rule the required closing phrase is delivered lowercase with the prompt template's extra trailing period dropped, and remains the last text), and sharpened the existing paragraph-opening-word rule to the exact first whitespace-delimited token of its `\\n\\n` block with no heading/title/punctuation before it. Motivated by base1.md: the agent recognized the clash between \"all lowercase letters. No capital letters are allowed.\" and the printed phrase \"That is all you need!.\" (lines 25-37), its own check printed `uppercase chars: 1` / `uppercase positions: 696` (lines 93-94), it decided \"Uppercase only final phrase T. That's the unavoidable conflict... Keep.\" (lines 107-111), shipped anyway (lines 119-120), and reported \"the only capital letter is the `t` in the mandated final phrase\" (line 139); the verifier rejected it on change_case:english_lowercase. base1 also had to reason about whether the wrapped title could precede `glass` (lines 51-55) and kept it inline at the end of paragraph 1.\n2. .agents/skills/constrained-writing/SKILL.md -- new on-demand skill: constraint -> exact test -> target ledger; counting rules (paragraphs as literal `\\n\\n` blocks, LF endings, markdown bullets `^\\s*\\*\\s+\\S` kept inside a paragraph block, distinct `[...]` placeholders, whole-word AND substring banned-keyword checks, letter frequency, whitespace word counts under a \"less than N words\" cap); clash resolution stating explicitly that a global all-lowercase rule applies to the required closing phrase, so the prompt's `That is all you need!.` means the answer ends with `that is all you need!` (capital T lowercased, template period dropped, one terminal `!`), and that a `<<title>>` must not sit before a required paragraph-1 opening word; the artifact contract (the named file holds only the response text, the closing phrase is the last non-whitespace content, the chat reply is just the short confirmation); a labelled \"This workspace's verified layout\" section for this task; and verify instructions that require all-PASS output and exit 0. Motivated by the same base1 moments.\n3. .agents/skills/constrained-writing/scripts/check_constraints.py -- new deterministic checker bundled with the skill: parses TASK.md into rules, prints them, emits one PASS/FAIL line per rule and exits 0 only when every check passes (1 on failure, 2 on missing input or no recognized rule). It parses this task's rules as max_words_lt=150, min_placeholders=4, letter_min=('v',3), num_paragraphs=3, nth_paragraph_first_word=(1,'glass'), bullet_count=('exactly',8), lowercase=True, title_brackets=True, include_keywords=['forest','silver','umbrella','yarn'], exclude_keywords=['basically','head','idea','large'], answer_filename='answer.md', and resolves the closing phrase `end_phrase_raw='That is all you need!.'` -> `end_phrase='that is all you need!'` (template period dropped, then lowercased because the task requires all lowercase). Checks added over the library version: a \"less than N words\" cap under both whitespace-token and alphanumeric-word counts, and markdown-form bullet counting. Motivated by base1.md lines 93-94 and 107-111, where the agent's ad-hoc check computed the uppercase count but accepted it; this checker prints FAIL lowercase and FAIL end_phrase for base1's delivered answer and all PASS for the same answer with the closing phrase lowercased (validated by running the parser and checks on this task's TASK.md text and base1's delivered answer text; the shell here could not read the workspace itself, so the validation used an embedded copy in the temp area).\n4. Unchanged: the existing base verify paragraph, the README scaffold files, and the deliverable shape (the response goes to `answer.md` in the workspace root as instructed; nothing was added to the artifact).",
+          "error": ""
+        },
+        {
+          "label": "agg1",
+          "dim": "AGG",
+          "fell_back": false,
+          "kept_base": false,
+          "execution_failed": false,
+          "attempts": 1,
+          "usd": 0.0,
+          "cached": false,
+          "notes": "revised -> context/harness/AGENTS.md -> base1 (REJECTED, change_case:english_lowercase) saw the clash between the all-lowercase rule and the prompt-spelled closing phrase 'That is all you need!.' (base1.md lines 25-37), its own check printed 'uppercase chars: 1' / 'uppercase positions: 696' (lines 93-94), it decided 'Uppercase only final phrase T. That's the unavoidable conflict... Keep.' (lines 107-111) and shipped (lines 119-120, 139); both candidate harnesses carrying the adjacent trigger + satisfy-all-constraints wording were ACCEPTED 10/10 (dom1.md lines 16/35, inv1.md lines 16/17); merged form adds the `constrained-writing` trigger + checker command + FAIL-is-a-blocker rule, the satisfy-all paragraph with the explicit target (`That is all you need!.` -> `that is all you need!`), and the sharpened paragraph-opening rule (first token of its `\\n\\n` block; bullets use single newlines inside one block).\nrevised -> .agents/skills/constrained-writing/SKILL.md (new on-demand skill) -> same base1 moment: the run treated the required literal as an exemptible conflict instead of transforming it; the skill records constraint->exact test->target, counting rules, the clash resolution (global style rules apply to required literals too; title placed after the bare `glass`; prompt template period dropped), artifact contract, this workspace's verified layout, and all-PASS/exit-0 verify rules; merged dom1's broader form with inv1's title-placement and general closing-phrase lines plus the all-caps/postscript/quote-wrapper resolutions already supported by dom1's checker (library xtr-16/xtr-10 precedents); read and followed by both accepted rollouts (dom1.md lines 35-91, inv1.md lines 17-75).\nrevised -> .agents/skills/constrained-writing/scripts/check_constraints.py (new bundled checker) -> base1's hand-rolled check printed 'uppercase chars: 1' yet accepted it and shipped (base1.md lines 77-111); adopted dom1's superset checker (573 lines vs inv1's 412; adds sections, postscript, all-caps-frequency, wrap-quotes, markdown highlights, CR line-ending check, and word-max under both whitespace and alphanumeric counters); both candidates ran the bundled checker to all-PASS exit 0 (dom1.md lines 190-231, inv1.md lines 191-231); re-validated by executing it on this task text: base1's answer FAILs lowercase ('T'@696) and end_phrase, dom1 and inv1 answers print all PASS, and the parser recovers max_words_lt=150, 3 paragraphs, first word 'glass', 8 bullets, lowercase, title, include/exclude keywords, v>=3, end_phrase='that is all you need!'.\nkept -> scripts/README.md and .agents/skills/README.md -> inherited scaffold, neither read nor cited in base1/dom1/inv1 trajectories; no evidence argues for changing them.\nkept -> deliverable shape (answer.md holds the response text only) -> both accepted answers are the bare response file (dom1 produced.md lines 5-16; inv1 produced.md lines 5-17), and base1's artifact failed only on case, not shape; no columns/fields/text were added to the artifact.\nSafety note: no rollout associated with these edits produced nothing; base1 delivered its files but was REJECTED on lowercase, dom1 and inv1 delivered and were ACCEPTED 10/10, and the merged harness's checker was re-run on all three answer texts as described above.",
+          "error": ""
+        }
+      ],
+      "similarity": {
+        "n": 1,
+        "n_distinct": 1,
+        "mean_line_jaccard": 1.0
+      },
+      "ledger": {
+        "mode": "agg",
+        "task_id": "xtr-19",
+        "k": 1,
+        "R": 4,
+        "expected_R": 4,
+        "P": 3,
+        "session_attempts": 3,
+        "expected_P": 3,
+        "usd": 0.0,
+        "rollout_usd": 0.0,
+        "session_usd": 0.0,
+        "rollouts": [
+          "base1",
+          "inv1",
+          "dom1",
+          "agg1"
+        ],
+        "sessions": [
+          "inv1",
+          "dom1",
+          "agg1"
+        ]
+      },
+      "errors": []
+    }
+  },
+  "selections": {
+    "agg": {
+      "task_id": "xtr-19",
+      "mode": "agg",
+      "k": 1,
+      "chosen_id": "A",
+      "chosen_label": "agg1",
+      "chosen_run_id": "task-dsh-agg1/xtr-19/agg1",
+      "chosen_is_base": false,
+      "why": "trivial pool: single final at k=1; delivered without a selector session; adoption gate: xtr-27: candidate ACCEPTED; xtr-25: candidate ACCEPTED; xtr-28: candidate ACCEPTED",
+      "id_map": {
+        "A": "agg1"
+      },
+      "dropped": [],
+      "n_candidates": 1,
+      "ok": true,
+      "fallback": false,
+      "error": "",
+      "usd": 0.0,
+      "experience": {
+        "cue": "when a task requires a literal string whose prompt spelling collides with a global output rule (required case, punctuation or quoting), so that a solver's own verification can detect the violation yet rationalize shipping it anyway.",
+        "lesson": "In the harness's instruction file (AGENTS.md), state the transformed target for the conflicting literal (apply the task's case and punctuation rules to the literal itself and drop the prompt template's extra trailing period) and make the bundled deterministic checker (check_constraints.py) test that exact target and exit nonzero on any FAIL; declare every FAIL line a blocker that must be fixed and re-run to exit 0 before replying, never rationalized as an unavoidable conflict.",
+        "evidence": "The AGENTS.md, SKILL.md and check_constraints.py rows (all confounded). Execution contrast: base1's own check printed `uppercase chars: 1` (lines 93-94), the agent called it \"the unavoidable conflict... Keep\" (lines 107-111) and shipped -> REJECTED; dom1, inv1 and agg1, each carrying the explicit transformed target in AGENTS.md/SKILL.md plus the bundled checker, delivered `that is all you need!` with checker all-PASS -> ACCEPTED 10/10.",
+        "confidence": "medium -- three independent candidates all flipped REJECTED to ACCEPTED with the same resolution and the same base failure mode, but every candidate changed instruction text, skill and checker together, so no single component is isolated and each candidate ran once.",
+        "edits": "component: AGENTS.md\ncandidates: dom1, inv1, agg1\nchange: Base had only a generic \"verify before your final answer\" paragraph plus a sentence about the first whitespace-delimited token. Every candidate added a trigger paragraph naming the `constrained-writing` skill and its exact checker command (`python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md`), with every FAIL declared an unmet requirement to fix and re-run to exit 0 and never rationalized; added a \"satisfy all explicit constraints at once\" paragraph saying a required literal takes the task's own case, punctuation and placement rules, with the explicit all-lowercase target `That is all you need!.` -> `that is all you need!` (template period dropped, phrase last); and sharpened the paragraph-opening rule to the exact first whitespace-delimited token of its `\\n\\n` block with no heading/title/section marker before it and bullets on single newlines inside one block. dom1's form omitted the explicit target example and several trigger families; inv1's trigger was shorter; agg1 merged the broad trigger, the explicit example, and the block/bullet rule.\nobserved: base1 (no such text) spotted the all-lowercase/closing-phrase clash (lines 25-37), its hand-written PowerShell check printed `uppercase chars: 1`, `uppercase positions: 696` (lines 93-94), it concluded \"Uppercase only final phrase T. That's the unavoidable conflict... Keep.\" (lines 107-111), shipped (lines 119-139) and was REJECTED on change_case:english_lowercase. In dom1 the agent applied the lowercase closing target from AGENTS.md at line 25 before even loading the skill (line 35); in agg1 it rejected the capital at line 23 (\"AGENTS says ... required closing phrase delivered lowercase\") before loading the skill (line 113); inv1 followed the trigger and loaded the skill at lines 16-17. All three delivered `that is all you need!` and were ACCEPTED. The paragraph-opening sharpening produced no divergence: base1, dom1, inv1 and agg1 all already opened paragraph 1 with bare `glass`. Verdict is confounded because every candidate changed AGENTS.md together with a new SKILL.md and checker, and each candidate has a single rollout.\nverdict: confounded\n\ncomponent: .agents/skills/constrained-writing/SKILL.md\ncandidates: dom1, inv1, agg1\nchange: Base had no `.agents/skills` tree; all three candidates added this new on-demand skill. dom1's form: constraint -> exact test -> target ledger, counting rules (paragraphs as literal `\\n\\n` blocks, LF line endings, bullets matching `^\\s*\\*\\s+\\S` inside one block, distinct placeholders, banned keywords as whole word AND substring, whitespace word counts), a clash-resolution section stating the global lowercase rule applies to the required closing phrase with target `that is all you need!`, title placement after `glass`, artifact contract, \"This workspace's verified layout\", and all-PASS/exit-0 verify rules. inv1's form: condensed/restructured, adds an explicit title-placement line and a general closing-phrase-with-its-own-punctuation line, drops the all-caps-limit, sections, postscript and quote-wrapper families. agg1 merges dom1's layout and families with inv1's added lines plus the all-caps/postscript/quote-wrapper resolutions.\nobserved: dom1 loaded the skill at line 35 and its lines 67 and 76-77 supplied the lowercase target; inv1 loaded it at line 17 and its lines 50-51 and 60 supplied the target; agg1 loaded it at line 113 (after already deciding from AGENTS.md at line 23) and its lines 148 and 159 supplied the same target. Each then drafted the closing phrase lowercase, ran the checker to all-PASS (dom1 lines 190-230, inv1 lines 191-230, agg1 lines 221-261) and was ACCEPTED. No candidate rollout ran without the skill, and no rollout shows any difference between dom1's and inv1's forms; the families that differ (sections, postscript, all-caps limit, quote wrapper, markdown highlights) do not occur in this task. Confounded with AGENTS.md and the checker.\nverdict: confounded\n\ncomponent: .agents/skills/constrained-writing/scripts/check_constraints.py\ncandidates: dom1, inv1, agg1\nchange: Base had no bundled checker (base1 hand-wrote a PowerShell check). All three candidates added this script, which parses TASK.md into rules, prints PASS/FAIL per rule, and exits 0 only when every rule passes (1 on failure, 2 on missing input or no recognized rule). dom1 and agg1 carry the rich superset form: \"less than N words\" tested under both whitespace-token and alphanumeric-word counts, sections markers, postscript prefix, capital-word frequency, quote wrapper, markdown highlights, CR/LF line-ending check, and a strict bullet raw-line check. inv1 carries a reduced form: generic max_words relation, core constraint families only, no sections/postscript/caps/quotes/highlights/line-ending checks, simplified bullet counting.\nobserved: base1's self-check printed `uppercase chars: 1` yet treated it as acceptable and shipped (lines 93-94, 107-111). In dom1 (lines 190-230), inv1 (lines 191-230) and agg1 (lines 221-261) the checker printed `PASS lowercase: no uppercase letters` and `PASS end_phrase: target 'that is all you need!'` with exit 0, and all were ACCEPTED. In every candidate the checker was run only after the draft already contained the lowercase target, so no candidate rollout shows it catching a violation; the only demonstration that it fails base1's answer is the harness authors' replay (decisions/agg1.md line 3). The extra dom1/agg1 rules were inactive on this task and produced no difference versus inv1's reduced checker. Confounded with AGENTS.md and SKILL.md.\nverdict: confounded\n\ncomponent: scripts/README.md\ncandidates: dom1, inv1, agg1\nchange: Comment-only scaffold hint (\"run as `python scripts/<name>.py`\"), identical in all three candidate harnesses and absent from the base_harness snapshot.\nobserved: Never read, cited or modified in any of the four rollouts; no behavioral or artifact difference.\nverdict: no observed effect\n\ncomponent: .agents/skills/README.md\ncandidates: dom1, inv1, agg1\nchange: Comment-only scaffold hint (SKILL.md needs `name` and `description` frontmatter), identical in all three candidate harnesses and absent from the base_harness snapshot.\nobserved: Never read, cited or modified in any of the four rollouts; no behavioral or artifact difference.\nverdict: no observed effect"
+      },
+      "trivial": true,
+      "evidence": "deliverable",
+      "selected_at": "2026-12-27T02:27:01.873714+00:00",
+      "chosen_run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2x-20261226\\train\\runs\\executions\\task-dsh-agg1\\xtr-19\\agg1",
+      "chosen_tree_is_base": false,
+      "harness_fingerprint": "bef6afce85a250b7"
+    }
+  },
+  "errors": []
+}

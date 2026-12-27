@@ -1,0 +1,882 @@
+{
+  "task": "csv-normalizer",
+  "grader": "v2 (grader.py; v1 archived as grader_v1.py)",
+  "sections": {
+    "k1_pilot": {
+      "base1": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "blank lines before the header"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": false,
+            "detail": "got {\"records\": [{\"id\": \"AB-040\", \"name\": \"Alice\", \"email\": \"alice@example.com\", \"score\": 1, \"tags\": \"x\"}], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "inv1": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "blank lines before the header",
+          "large finite decimal accepted without crashing"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": false,
+            "detail": "got {\"records\": [{\"id\": \"AB-040\", \"name\": \"Alice\", \"email\": \"alice@example.com\", \"score\": 1.0, \"tags\": \"x\"}], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": false,
+            "detail": ""
+          }
+        ]
+      },
+      "dom1": {
+        "passed": true,
+        "checks": 12,
+        "failed": [],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "agg1": {
+        "passed": true,
+        "checks": 12,
+        "failed": [],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      }
+    },
+    "k2_pilot": {
+      "base1": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "blank lines before the header",
+          "comma-only record is invalid, not a blank line",
+          "scientific notation score is a finite decimal",
+          "large finite decimal accepted without crashing"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": false,
+            "detail": "got {\"records\": [{\"id\": \"AB-040\", \"name\": \"Alice\", \"email\": \"alice@example.com\", \"score\": 1.0, \"tags\": \"x\"}], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": false,
+            "detail": "got {\"records\": [{\"id\": \"AB-041\", \"name\": \"Bob\", \"email\": \"bob@example.com\", \"score\": 2.0, \"tags\": \"x\"}], \"skipped_invalid\": 0, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": false,
+            "detail": "got {\"records\": [], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": false,
+            "detail": "exit 1: sk-dsh-agg2\\csv-normalizer-k2\\base1\\workspace\\normalize.py\", line 63, in normalize_row\n    score = parse_score(raw_score)\n            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\<user>\\.dsh\\harness2\\runs\\executions\\task-dsh-agg2\\csv-normalizer-k2\\base1\\workspace\\normalize.py\", line 26, in parse_score\n    rounded = value.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]\n"
+          }
+        ]
+      },
+      "base2": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "large finite decimal accepted without crashing"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": false,
+            "detail": ""
+          }
+        ]
+      },
+      "inv1": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "blank lines before the header"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": false,
+            "detail": "got {\"records\": [{\"id\": \"AB-040\", \"name\": \"Alice\", \"email\": \"alice@example.com\", \"score\": 1.0, \"tags\": \"x\"}], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "dom1": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "blank lines before the header"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": false,
+            "detail": "got {\"records\": [{\"id\": \"AB-040\", \"name\": \"Alice\", \"email\": \"alice@example.com\", \"score\": 1.0, \"tags\": \"x\"}], \"skipped_invalid\": 1, \"dropped_duplicates\": 0}"
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "inv2": {
+        "passed": true,
+        "checks": 12,
+        "failed": [],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "dom2": {
+        "passed": false,
+        "checks": 12,
+        "failed": [
+          "large finite decimal accepted without crashing"
+        ],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": false,
+            "detail": ""
+          }
+        ]
+      },
+      "agg1": {
+        "passed": true,
+        "checks": 12,
+        "failed": [],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      },
+      "agg2": {
+        "passed": true,
+        "checks": 12,
+        "failed": [],
+        "details": [
+          {
+            "name": "normalize.py exists",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "workspace has no extra agent-produced files",
+            "ok": true,
+            "detail": "extra: []"
+          },
+          {
+            "name": "mixed invalid/duplicate/rounding",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "tie keeps later row",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "validation edges, tabs, negative rounding, tags",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "invalid rows do not take part in duplicate resolution",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "empty valid result",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "quoted commas in fields",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "blank lines before the header",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "comma-only record is invalid, not a blank line",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "scientific notation score is a finite decimal",
+            "ok": true,
+            "detail": ""
+          },
+          {
+            "name": "large finite decimal accepted without crashing",
+            "ok": true,
+            "detail": ""
+          }
+        ]
+      }
+    },
+    "v2_base_fresh": {
+      "csv-normalizer-v2-base-r1-1798263452519656600": {
+        "passed": false,
+        "failed": [
+          "comma-only record is invalid, not a blank line",
+          "scientific notation score is a finite decimal"
+        ],
+        "wall_s": 76.2,
+        "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-base\\executions\\csv-normalizer-v2-base-r1-1798263452519656600"
+      },
+      "csv-normalizer-v2-base-r2-1798263529377371000": {
+        "passed": false,
+        "failed": [
+          "blank lines before the header",
+          "scientific notation score is a finite decimal",
+          "large finite decimal accepted without crashing"
+        ],
+        "wall_s": 39.1,
+        "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-base\\executions\\csv-normalizer-v2-base-r2-1798263529377371000"
+      },
+      "csv-normalizer-v2-base-r3-1798263569050623600": {
+        "passed": false,
+        "failed": [
+          "comma-only record is invalid, not a blank line",
+          "scientific notation score is a finite decimal"
+        ],
+        "wall_s": 47.0,
+        "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-base\\executions\\csv-normalizer-v2-base-r3-1798263569050623600"
+      }
+    },
+    "v2_agg2_fresh": {
+      "csv-normalizer-v2-agg2-r1-1798263616663235800": {
+        "passed": true,
+        "failed": [],
+        "wall_s": 39.7,
+        "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-agg2\\executions\\csv-normalizer-v2-agg2-r1-1798263616663235800"
+      },
+      "csv-normalizer-v2-agg2-r2-1798263656904499700": {
+        "passed": true,
+        "failed": [],
+        "wall_s": 77.4,
+        "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-agg2\\executions\\csv-normalizer-v2-agg2-r2-1798263656904499700"
+      },
+      "csv-normalizer-v2-agg2-r3-1798263734830917300": {
+        "passed": true,
+        "failed": [],
+        "wall_s": 61.8,
+        "run_dir": "E:\\agent\\harness2-bench\\runs\\eval-v2-agg2\\executions\\csv-normalizer-v2-agg2-r3-1798263734830917300"
+      }
+    }
+  }
+}

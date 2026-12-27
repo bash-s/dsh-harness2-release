@@ -1,0 +1,5 @@
+Write a short motivational message for someone starting a new job. Finish your response with this exact phrase Any other questions?. No other words should follow this phrase. The response must contain at least 3 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. In your entire response, refrain from the use of any commas. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 There should be 6 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 6 must start with word hope. Your response should contain at least 19 sentences. In your response, words with all capital letters should appear less than 1 times. Include keywords ['glove', 'harbor', 'island'] in the response. Answer with at least 400 words.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

@@ -1,0 +1,3 @@
+Write a short story about a cat who learns to swim. Your response should contain at least 8 sentences. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>. The response must contain at least 2 placeholders represented by square brackets, such as [address]. At the end of your response, please explicitly add a postscript starting with P.S. In your response, the letter x should appear at least 2 times. In your entire response, refrain from the use of any commas.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

@@ -1,0 +1,5 @@
+Describe the feeling of finishing a long hike. Your response should contain at least 18 sentences. At the end of your response, please explicitly add a postscript starting with P.P.S Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 In your response, the word compass should appear at least 8 times. Answer with at least 250 words. Include keywords ['cloud', 'ember', 'lantern', 'walnut'] in the response. Do not include keywords ['also', 'beautiful', 'great', 'reason', 'ways'] in the response. In your response, the letter v should appear at least 5 times. The response must contain at least 4 placeholders represented by square brackets, such as [address]. Your answer must contain a title, wrapped in double angular brackets, such as <<poem of joy>>.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

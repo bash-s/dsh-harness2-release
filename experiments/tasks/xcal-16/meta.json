@@ -1,0 +1,40 @@
+{
+  "key": 16,
+  "family": "ifevalx",
+  "question": "Write a short blog post about the history of tea.",
+  "prompt": "Write a short blog post about the history of tea. Your response must have 3 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] There should be 5 paragraphs. Paragraphs are separated with the markdown divider: ***",
+  "instruction_id_list": [
+    "detectable_format:multiple_sections",
+    "length_constraints:number_paragraphs"
+  ],
+  "kwargs": [
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 3
+    },
+    {
+      "num_paragraphs": 5
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 3
+      },
+      "text": "Your response must have 3 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 5
+      },
+      "text": "There should be 5 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    }
+  ],
+  "task_id": "xcal-16",
+  "split": "xcal",
+  "n_constraints": 2,
+  "seed": 100
+}

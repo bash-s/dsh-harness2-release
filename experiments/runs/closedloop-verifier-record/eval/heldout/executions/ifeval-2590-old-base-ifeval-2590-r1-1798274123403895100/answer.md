@@ -1,0 +1,1 @@
+Done. I read `TASK.md` and wrote the response to `answer.md`: exactly three paragraphs separated by blank lines (two newlines), answering whether Grafton, Vermont is a good place to live, with the first paragraph starting with "send".

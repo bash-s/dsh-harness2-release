@@ -1,0 +1,1 @@
+Confirmed: `answer.md` has been written and verified. It contains 7 paragraphs separated by `\n\n`, exactly 4 markdown bullet points, a title in `<<...>>`, 5 placeholders, 8 uses of "lemon", 8 lowercase "j"s, the required keywords (cloud, feather, kettle), none of the forbidden keywords, 22 sentences, Paragraph 4 beginning with "wind", and a final postscript starting with "P.S.".

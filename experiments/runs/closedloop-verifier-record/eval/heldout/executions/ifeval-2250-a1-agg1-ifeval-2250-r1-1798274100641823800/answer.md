@@ -1,0 +1,1 @@
+Done. Wrote `answer.md` with exactly 4 paragraphs separated by two newlines, with the fourth paragraph starting with the bare word "elm", and verified it with the format checker (all checks PASS).

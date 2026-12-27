@@ -1,0 +1,149 @@
+{
+  "key": 35,
+  "family": "ifevalx",
+  "question": "Explain how a bill becomes law in a parliament.",
+  "prompt": "Explain how a bill becomes law in a parliament. Do not include keywords ['everyone', 'great', 'idea', 'something'] in the response. In your response, the letter x should appear at least 5 times. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed. In your entire response, refrain from the use of any commas. Include keywords ['kitten', 'lantern', 'pocket'] in the response. At the end of your response, please explicitly add a postscript starting with P.S. Your response should contain at least 16 sentences. Answer with at least 300 words. In your response, the word sapphire should appear at least 5 times. Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2",
+  "instruction_id_list": [
+    "keywords:forbidden_words",
+    "keywords:letter_frequency",
+    "change_case:english_lowercase",
+    "punctuation:no_comma",
+    "keywords:existence",
+    "detectable_content:postscript",
+    "length_constraints:number_sentences",
+    "length_constraints:number_words",
+    "keywords:frequency",
+    "detectable_format:number_bullet_lists"
+  ],
+  "kwargs": [
+    {
+      "forbidden_words": [
+        "something",
+        "idea",
+        "great",
+        "everyone"
+      ]
+    },
+    {
+      "letter": "x",
+      "let_frequency": 5,
+      "let_relation": "at least"
+    },
+    {},
+    {},
+    {
+      "keywords": [
+        "lantern",
+        "pocket",
+        "kitten"
+      ]
+    },
+    {
+      "postscript_marker": "P.S."
+    },
+    {
+      "num_sentences": 16,
+      "relation": "at least"
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {
+      "keyword": "sapphire",
+      "frequency": 5,
+      "relation": "at least"
+    },
+    {
+      "num_bullets": 8
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "something",
+          "idea",
+          "great",
+          "everyone"
+        ]
+      },
+      "text": "Do not include keywords ['everyone', 'great', 'idea', 'something'] in the response."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "x",
+        "let_frequency": 5,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter x should appear at least 5 times."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "lantern",
+          "pocket",
+          "kitten"
+        ]
+      },
+      "text": "Include keywords ['kitten', 'lantern', 'pocket'] in the response."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 16,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 16 sentences."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "sapphire",
+        "frequency": 5,
+        "relation": "at least"
+      },
+      "text": "In your response, the word sapphire should appear at least 5 times."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 8
+      },
+      "text": "Your answer must contain exactly 8 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    }
+  ],
+  "task_id": "xtr-35",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 240,
+  "profile": "hard"
+}

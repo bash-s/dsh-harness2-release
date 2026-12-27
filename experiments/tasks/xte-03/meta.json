@@ -1,0 +1,149 @@
+{
+  "key": 3,
+  "family": "ifevalx",
+  "question": "Explain how to cook a simple pasta dish.",
+  "prompt": "Explain how to cook a simple pasta dish. Include keywords ['feather', 'pencil', 'stone'] in the response. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word winter. Answer with at least 300 words. In your entire response, refrain from the use of any commas. Wrap your entire response with double quotation marks. Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 The response must contain at least 5 placeholders represented by square brackets, such as [address]. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. Do not include keywords ['big', 'example', 'fact', 'sort', 'usually'] in the response. In your response, the word candle should appear at least 4 times.",
+  "instruction_id_list": [
+    "keywords:existence",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_words",
+    "punctuation:no_comma",
+    "startend:quotation",
+    "detectable_format:number_bullet_lists",
+    "detectable_content:number_placeholders",
+    "startend:end_checker",
+    "keywords:forbidden_words",
+    "keywords:frequency"
+  ],
+  "kwargs": [
+    {
+      "keywords": [
+        "stone",
+        "feather",
+        "pencil"
+      ]
+    },
+    {
+      "num_paragraphs": 3,
+      "nth_paragraph": 3,
+      "first_word": "winter"
+    },
+    {
+      "num_words": 300,
+      "relation": "at least"
+    },
+    {},
+    {},
+    {
+      "num_bullets": 7
+    },
+    {
+      "num_placeholders": 5
+    },
+    {
+      "end_phrase": "Let me know if you have additional questions."
+    },
+    {
+      "forbidden_words": [
+        "fact",
+        "big",
+        "usually",
+        "example",
+        "sort"
+      ]
+    },
+    {
+      "keyword": "candle",
+      "frequency": 4,
+      "relation": "at least"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "stone",
+          "feather",
+          "pencil"
+        ]
+      },
+      "text": "Include keywords ['feather', 'pencil', 'stone'] in the response."
+    },
+    {
+      "id": "length_constraints:nth_paragraph_first_word",
+      "kwargs": {
+        "num_paragraphs": 3,
+        "nth_paragraph": 3,
+        "first_word": "winter"
+      },
+      "text": "There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\\n\\n' in python. Paragraph 3 must start with word winter."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 300,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 300 words."
+    },
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 7
+      },
+      "text": "Your answer must contain exactly 7 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Let me know if you have additional questions."
+      },
+      "text": "Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "fact",
+          "big",
+          "usually",
+          "example",
+          "sort"
+        ]
+      },
+      "text": "Do not include keywords ['big', 'example', 'fact', 'sort', 'usually'] in the response."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "candle",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word candle should appear at least 4 times."
+    }
+  ],
+  "task_id": "xte-03",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

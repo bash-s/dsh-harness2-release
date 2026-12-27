@@ -1,0 +1,1 @@
+Done. `answer.md` contains the lowercased essay on first names with exactly 3 paragraphs separated by two newlines, Paragraph 2 opening with the word "jasper" (kept in lowercase so the entire response contains no capital letters, as required).

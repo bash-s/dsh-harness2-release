@@ -1,0 +1,11 @@
+BREAKING NEWS: Earth has officially been invaded by aliens, and honestly, they seem more disappointed in us than angry. The extraterrestrial fleet, which consists of roughly four thousand saucers shaped suspiciously like giant soup bowls, parked itself over every major city on Tuesday morning and immediately asked for directions to the nearest coffee shop.
+
+President Linda Marconi of the newly formed Global Panic Council addressed the nation from a bunker that turned out to be a fully booked hotel conference room, confirming that the invaders are "tall, glowy, and extremely polite." She urged citizens to remain calm, stop panic-buying toilet paper, and please stop offering the aliens unauthorized tours of the White House lawn.
+
+The aliens delivered a forty-minute speech in flawless English, though they admitted they learned it entirely from reality television, which explains why their first official demand was for "more dramatic tribal councils." They have appointed a Chief Negotiator named Zorblax, who requested a raise before the invasion even began and has already taken two personal days.
+
+Scientists are baffled by the invaders' advanced technology, which includes teleportation devices, anti-gravity boots, and something called a "self-cleaning microwave" that has made at least three physicists cry with envy. The only weapon the aliens appear to fear is the office printer, which jammed during their first demonstration and sent the entire fleet retreating behind the Moon for eleven minutes.
+
+Economists predict that the invasion will have a mixed impact on the markets: defense stocks surged, restaurant stocks dipped after the aliens announced they do not eat, and the global supply of beige jumpsuits has been completely cornered by the invaders' fashion department. Meanwhile, homeowners associations across the country are reportedly more concerned about the saucers violating parking ordinances than about the actual invasion.
+
+In conclusion, experts agree that humanity will survive this invasion comfortably as long as we keep our sense of humor and never, under any circumstances, let the aliens operate a printer. The invaders are expected to remain in orbit indefinitely, issuing weekly demands for better snacks, warmer leaders, and at least one decent television show that was not produced in 1997.

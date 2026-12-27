@@ -1,0 +1,77 @@
+{
+  "key": 19,
+  "family": "ifevalx",
+  "question": "Write a brief story about a lighthouse keeper who finds a message in a bottle.",
+  "prompt": "Write a brief story about a lighthouse keeper who finds a message in a bottle. Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2 There should be 4 paragraphs. Paragraphs are separated with the markdown divider: *** In your response, the letter v should appear at least 2 times. Answer with at least 80 words. The response must contain at least 2 placeholders represented by square brackets, such as [address].",
+  "instruction_id_list": [
+    "detectable_format:number_bullet_lists",
+    "length_constraints:number_paragraphs",
+    "keywords:letter_frequency",
+    "length_constraints:number_words",
+    "detectable_content:number_placeholders"
+  ],
+  "kwargs": [
+    {
+      "num_bullets": 6
+    },
+    {
+      "num_paragraphs": 4
+    },
+    {
+      "letter": "v",
+      "let_frequency": 2,
+      "let_relation": "at least"
+    },
+    {
+      "num_words": 80,
+      "relation": "at least"
+    },
+    {
+      "num_placeholders": 2
+    }
+  ],
+  "constraints": [
+    {
+      "id": "detectable_format:number_bullet_lists",
+      "kwargs": {
+        "num_bullets": 6
+      },
+      "text": "Your answer must contain exactly 6 bullet points. Use the markdown bullet points such as:\n* This is point 1. \n* This is point 2"
+    },
+    {
+      "id": "length_constraints:number_paragraphs",
+      "kwargs": {
+        "num_paragraphs": 4
+      },
+      "text": "There should be 4 paragraphs. Paragraphs are separated with the markdown divider: ***"
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 2,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 2 times."
+    },
+    {
+      "id": "length_constraints:number_words",
+      "kwargs": {
+        "num_words": 80,
+        "relation": "at least"
+      },
+      "text": "Answer with at least 80 words."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 2
+      },
+      "text": "The response must contain at least 2 placeholders represented by square brackets, such as [address]."
+    }
+  ],
+  "task_id": "xcal-19",
+  "split": "xcal",
+  "n_constraints": 5,
+  "seed": 100
+}

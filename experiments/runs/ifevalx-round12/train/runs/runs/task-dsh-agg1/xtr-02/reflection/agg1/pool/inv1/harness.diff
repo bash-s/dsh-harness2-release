@@ -1,0 +1,606 @@
+--- current/.agents/skills/constrained-writing/SKILL.md
++++ inv1/.agents/skills/constrained-writing/SKILL.md
+@@ -1,45 +0,0 @@
+----
+-name: constrained-writing
+-description: Use when the deliverable is a written response that must satisfy many explicit constraints at once (required or forbidden keywords, all lower case, forbidden commas or other punctuation, sentence or word counts, a required opening or closing phrase, placeholders, a wrapped title). Covers resolving conflicts between global style rules and required literal strings, the artifact contract, and mechanically checking the saved file.
+----
+-
+-# Constrained writing
+-
+-## Analytic move: turn every constraint into a mechanical test
+-Read the task once and write a ledger with one row per explicit constraint:
+-constraint -> exact test -> target value.
+-
+-Cover every family that appears:
+-- lexical include (keywords, a word repeated N times) -> whole-word occurrence count
+-- lexical exclude (banned keywords) -> count must be 0
+-- typographic: case (all lowercase = zero uppercase characters), forbidden characters (e.g. no comma), required language
+-- length: sentence count, word count
+-- structure: wrapped title (e.g. `<<...>>`), placeholders `[...]`, required opening word, required closing phrase, position of these elements
+-- deliverable: exact file name the task names
+-
+-## Decision rule: global style rules apply to required literals too
+-- A global rule (all lowercase, no commas) governs the ENTIRE response, including any phrase, title, keyword or placeholder the task requires. Transform the literal to comply; never carve out an exception for it. Example: a required closing phrase `Thanks for reading.` under an all-lower-case rule is delivered as `thanks for reading.`.
+-- A required closing phrase is the phrase text itself, not the prompt's surrounding sentence punctuation. A prompt that writes `Finish your response with this exact phrase Thanks for reading.. No other words should follow` means the phrase `Thanks for reading.` plus the prompt's own final sentence period, so the answer ends with ONE terminal period, not two.
+-- If two constraints look mutually exclusive, keep both by transforming the literal (lowercase it, remove a banned character from it). Do not drop a constraint, do not declare the task impossible, and do not keep capitals "because the prompt capitalized it".
+-- Forbidden words: test them case-insensitively as WHOLE WORDS and as SUBSTRINGS. Avoid words that merely contain one (e.g. `reminds` contains `mind`; `wasteland` contains `was`). Check the required closing/opening literal, the title and every placeholder against the forbidden list too.
+-- Count sentences as terminal-punctuation groups (`[.!?]+` before whitespace or end), not as raw dot characters; `..` is one group. Aim above the minimum so edge counting cannot fail.
+-- Count words as whitespace-delimited tokens including the title, placeholders and closing phrase; aim above the minimum.
+-
+-## Artifact contract
+-- The named file (e.g. `answer.md`) contains ONLY the response text: title line first if required, then the body. No markdown headings, no code fences, no preface such as "Here is your introduction", no explanation, no notes, no trailing commentary.
+-- The required closing phrase is the very last non-whitespace content of the file; nothing follows its final punctuation.
+-- The chat reply is the short confirmation the task asks for; it is not the response and does not replace the file.
+-
+-## Verify before replying
+-Run the bundled checker from the workspace root on the saved file:
+-
+-    python .agents/skills/constrained-writing/scripts/check_constraints.py answer.md
+-
+-(pass `--task <file>` if the task file is not `TASK.md` or `task.md`). The checker parses the task text, prints the parsed rules and one PASS/FAIL line per rule, and exits 1 on any failure. It drops the prompt's own sentence period from the closing phrase and lowercases that target when the answer must be all lowercase, and it tests excluded keywords as whole words and as substrings.
+-
+-Rules for using its output:
+-- Every line must read PASS. A line reading FAIL is an unmet requirement, even if it is a single uppercase letter inside the required phrase, or a case mismatch between the file's ending and the required phrase. Fix the file and re-run until the checker exits 0.
+-- Do not rationalize a known violation ("the prompt capitalized it", "the phrase needs two periods", "all good except the conflict"). Change the file so the check passes, then re-run the checker.
+-- Re-read the saved file end to end once. Confirm the checker's parsed rule list matches the task's actual constraints; if the task phrases a rule the checker did not recognize, verify that rule with a direct check on the saved file and fix any mismatch.
+-- Never finish while any check is failing or any requirement is unresolved.
+-- If `python` is unavailable, perform the identical checks in the shell (count uppercase characters, count commas, count sentences/words/placeholders/occurrences, test `endswith`, test the banned list) and only reply when all pass.
+--- current/.agents/skills/constrained-writing/scripts/check_constraints.py
++++ inv1/.agents/skills/constrained-writing/scripts/check_constraints.py
+@@ -1,251 +0,0 @@
+-#!/usr/bin/env python3
+-"""Check a saved answer against the explicit constraints stated in a task file.
+-
+-Usage:
+-    python .agents/skills/constrained-writing/scripts/check_constraints.py [answer.md] [--task TASK.md]
+-
+-Inputs:
+-    answer file (default: answer.md in the current directory)
+-    task file   (default: TASK.md; if that is missing, task.md is tried)
+-
+-Outputs:
+-    The parsed rules, one PASS/FAIL line per rule, and exit code 0 only when
+-    every extracted check passes (1 when any check fails, 2 when an input
+-    file is missing or the task text yields no recognizable rule).
+-
+-Supported task phrasing (constraint-list writing tasks):
+-    at least N words / sentences / placeholders
+-    all lowercase letters / no capital letters
+-    refrain from the use of any commas / no commas
+-    Include keywords ['a', 'b'] / Do not include keywords ['a', 'b']
+-    title wrapped in double angular brackets
+-    the word X should appear at least N times
+-    Finish your response with this exact phrase <P>. No other words should follow
+-
+-Closing-phrase rule: the instruction template adds its own sentence period after
+-the quoted phrase, so exactly one trailing sentence terminator is dropped before
+-the check. The displayed "Thanks for reading.." therefore means the answer must
+-end with "Thanks for reading."; when the task also requires all lowercase, the
+-target is lowercased to "thanks for reading.". The answer is checked with
+-rstrip() so a normal trailing newline does not matter.
+-
+-Excluded keywords are checked both as whole words and as case-insensitive
+-substrings, so a word that merely contains a banned keyword (e.g. "reminds"
+-contains "mind") is reported as a hit.
+-"""
+-
+-import argparse
+-import re
+-import sys
+-from pathlib import Path
+-
+-
+-def parse_task(task_text):
+-    rules = {}
+-
+-    m = re.search(r"at least (\d+) words?\b", task_text, re.I)
+-    if m:
+-        rules["min_words"] = int(m.group(1))
+-
+-    m = re.search(r"at least (\d+) sentences?\b", task_text, re.I)
+-    if m:
+-        rules["min_sentences"] = int(m.group(1))
+-
+-    m = re.search(r"at least (\d+) placeholders?\b", task_text, re.I)
+-    if m:
+-        rules["min_placeholders"] = int(m.group(1))
+-
+-    rules["lowercase"] = bool(
+-        re.search(r"all lowercase letters|no capital letters", task_text, re.I)
+-    )
+-    rules["no_commas"] = bool(
+-        re.search(
+-            r"refrain from the use of any commas|\bno commas\b|\bwithout commas\b",
+-            task_text,
+-            re.I,
+-        )
+-    )
+-    rules["title_brackets"] = bool(
+-        re.search(r"double angular brackets", task_text, re.I)
+-    )
+-
+-    m = re.search(r"Include keywords\s*\[(.*?)\]", task_text, re.I)
+-    if m:
+-        rules["include_keywords"] = re.findall(r"'([^']*)'", m.group(1))
+-
+-    m = re.search(r"Do not include keywords\s*\[(.*?)\]", task_text, re.I)
+-    if m:
+-        rules["exclude_keywords"] = re.findall(r"'([^']*)'", m.group(1))
+-
+-    m = re.search(
+-        r"the word ['\"]?(\w+)['\"]? should appear at least (\d+) times?",
+-        task_text,
+-        re.I,
+-    )
+-    if m:
+-        rules["word_min"] = (m.group(1), int(m.group(2)))
+-
+-    m = re.search(
+-        r"this exact phrase (.*?)\s*No other words should follow",
+-        task_text,
+-        re.I | re.S,
+-    )
+-    if m:
+-        raw = m.group(1).strip()
+-        # Drop the template's own sentence period added after the quoted phrase.
+-        phrase = raw[:-1] if raw and raw[-1] in ".?!" else raw
+-        if rules.get("lowercase"):
+-            phrase = phrase.lower()
+-        rules["end_phrase_raw"] = raw
+-        rules["end_phrase"] = phrase
+-
+-    return rules
+-
+-
+-def word_count(text):
+-    return len(text.split())
+-
+-
+-def keyword_hits(text, keyword):
+-    return len(
+-        re.findall(r"(?i)\b" + re.escape(keyword) + r"\b", text)
+-    )
+-
+-
+-def substring_hits(text, keyword):
+-    return text.lower().count(keyword.lower())
+-
+-
+-def run_checks(answer, rules):
+-    lines = []
+-    failed = 0
+-
+-    def record(ok, name, detail):
+-        nonlocal failed
+-        if not ok:
+-            failed += 1
+-        lines.append(f"{'PASS' if ok else 'FAIL'} {name}: {detail}")
+-
+-    if "min_words" in rules:
+-        n = word_count(answer)
+-        record(n >= rules["min_words"], "word_count", f"{n} words (need >= {rules['min_words']})")
+-
+-    if "min_sentences" in rules:
+-        term_count = len(re.findall(r"[.!?]", answer))
+-        segments = len([s for s in re.split(r"[.!?]+", answer) if s.strip()])
+-        record(
+-            segments >= rules["min_sentences"],
+-            "sentence_count",
+-            f"{segments} non-empty sentence segments and {term_count} terminator character(s) (need >= {rules['min_sentences']} sentences)",
+-        )
+-
+-    if "min_placeholders" in rules:
+-        slots = re.findall(r"\[[^\[\]\n]+\]", answer)
+-        record(
+-            len(set(slots)) >= rules["min_placeholders"],
+-            "placeholders",
+-            f"{len(set(slots))} distinct bracket placeholders ({len(slots)} total), need >= {rules['min_placeholders']} distinct",
+-        )
+-
+-    if rules.get("lowercase"):
+-        caps = [(i, ch) for i, ch in enumerate(answer) if ch.isupper()]
+-        shown = ", ".join(f"{ch!r}@{i}" for i, ch in caps[:12])
+-        record(
+-            not caps,
+-            "lowercase",
+-            "no uppercase letters" if not caps else f"{len(caps)} uppercase letter(s): {shown}",
+-        )
+-
+-    if rules.get("no_commas"):
+-        commas = answer.count(",")
+-        record(commas == 0, "no_commas", f"{commas} comma character(s)")
+-
+-    if rules.get("title_brackets"):
+-        titles = re.findall(r"<<[^<>\n]+>>", answer)
+-        record(bool(titles), "title_brackets", f"found {titles!r}" if titles else "no <<...>> title found")
+-
+-    for kw in rules.get("include_keywords", []):
+-        n = keyword_hits(answer, kw)
+-        record(n >= 1, f"include_keyword[{kw}]", f"{n} occurrence(s)")
+-
+-    for kw in rules.get("exclude_keywords", []):
+-        n_whole = keyword_hits(answer, kw)
+-        n_sub = substring_hits(answer, kw)
+-        record(
+-            n_whole == 0 and n_sub == 0,
+-            f"exclude_keyword[{kw}]",
+-            f"{n_whole} whole-word and {n_sub} substring occurrence(s) (both must be 0)",
+-        )
+-
+-    if "word_min" in rules:
+-        word, minimum = rules["word_min"]
+-        n = keyword_hits(answer, word)
+-        record(n >= minimum, f"word_min[{word}]", f"{n} occurrence(s) (need >= {minimum})")
+-
+-    if "end_phrase" in rules:
+-        target = rules["end_phrase"]
+-        tail = answer.rstrip()[-80:]
+-        ok = answer.rstrip().endswith(target)
+-        case_insensitive = answer.rstrip().lower().endswith(target.lower())
+-        detail = f"target {target!r}; case_sensitive={ok}; case_insensitive={case_insensitive}; file tail {tail!r}"
+-        if "end_phrase_raw" in rules:
+-            detail += f"; task printed {rules['end_phrase_raw']!r} (template period and case rule applied)"
+-        record(ok, "end_phrase", detail)
+-
+-    return lines, failed
+-
+-
+-def main(argv):
+-    parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("answer", nargs="?", default="answer.md", help="answer file (default: answer.md)")
+-    parser.add_argument("--task", default=None, help="task file (default: TASK.md, then task.md)")
+-    args = parser.parse_args(argv)
+-
+-    answer_path = Path(args.answer)
+-    if not answer_path.is_file():
+-        print(f"ERROR: answer file not found: {answer_path}", file=sys.stderr)
+-        return 2
+-
+-    if args.task:
+-        task_path = Path(args.task)
+-        if not task_path.is_file():
+-            print(f"ERROR: task file not found: {task_path}", file=sys.stderr)
+-            return 2
+-    else:
+-        candidates = [Path("TASK.md"), Path("task.md")]
+-        task_path = next((p for p in candidates if p.is_file()), None)
+-        if task_path is None and answer_path.parent != Path("."):
+-            task_path = next((p for p in (answer_path.parent / "TASK.md", answer_path.parent / "task.md") if p.is_file()), None)
+-        if task_path is None:
+-            print("ERROR: no task file found (looked for TASK.md and task.md); pass --task", file=sys.stderr)
+-            return 2
+-
+-    task_text = task_path.read_text(encoding="utf-8")
+-    answer = answer_path.read_text(encoding="utf-8")
+-    rules = parse_task(task_text)
+-
+-    if not rules:
+-        print("ERROR: no recognizable constraints extracted from the task text", file=sys.stderr)
+-        return 2
+-
+-    print(f"answer: {answer_path}")
+-    print(f"task:   {task_path}")
+-    print("parsed rules:")
+-    for key, value in rules.items():
+-        print(f"  {key} = {value!r}")
+-    print("")
+-
+-    lines, failed = run_checks(answer, rules)
+-    for line in lines:
+-        print(line)
+-
+-    print("")
+-    if failed:
+-        print(f"RESULT: {failed} check(s) FAILED -- fix the answer and re-run")
+-        return 1
+-    print("RESULT: all extracted checks passed")
+-    return 0
+-
+-
+-if __name__ == "__main__":
+-    sys.exit(main(sys.argv[1:]))
+--- current/.agents/skills/constraint-check/SKILL.md
++++ inv1/.agents/skills/constraint-check/SKILL.md
+@@ -0,0 +1,46 @@
++---
++name: constraint-check
++description: Use when the task lists explicit answer constraints such as an all-lowercase response, banned or required keywords, no commas, sentence or word counts, placeholders, bracket-wrapped title, or a required exact closing phrase. Covers conflict resolution and running the constraint checker before finishing.
++---
++
++# Constraint-check workflow
++
++Use this when the task states explicit constraints on the answer's text (case,
++punctuation, banned/required words, counts, placeholders, title format, required
++opening or closing phrase).
++
++1. Turn the task into a checklist before drafting. Note the deliverable path:
++   when the task says the file content is the response that will be evaluated,
++   the saved file carries the complete response and the chat reply is only the
++   short confirmation the task asks for.
++2. Resolve every tension by satisfying ALL constraints at once. Apply the
++   task's global style rules (case, punctuation) to required strings too: a
++   bracket title, a placeholder and a required closing phrase must themselves be
++   lowercase in an all-lowercase answer.
++3. Exact closing phrase: the instruction adds its own sentence period after the
++   quoted phrase. In this workspace the task text
++   `Finish your response with this exact phrase Thanks for reading.. No other words should follow`
++   requires the answer to end with `thanks for reading.` -- lowercase and a
++   single final period. Ending with `Thanks for reading..` fails both the
++   all-lowercase check and the closing-phrase check. Nothing follows the phrase.
++4. Draft with margin above every minimum (extra sentences and words), and avoid
++   banned words with fresh wording rather than patching them out later.
++5. Save the response to the exact file path the task names.
++6. Run the bundled checker from the workspace root:
++
++       python .agents/skills/constraint-check/scripts/check_constraints.py answer.md
++
++   (pass `--task <file>` if the task file is not `TASK.md` or `task.md`). The
++   checker prints the parsed rules and one PASS/FAIL line per rule and exits 1
++   on any failure. Fix every FAIL and re-run until it exits 0.
++7. Re-read the saved file end to end once. Confirm the checker's parsed rule
++   list matches the task's actual constraints; if the task phrases a rule the
++   checker did not recognize, verify that rule with a direct check on the saved
++   file (for example checking the last characters against the lowercase
++   single-period closing phrase).
++8. Never finish while any check is failing or any requirement is unresolved.
++   A self-written check that reports a failure (for example `uppercase=1`) must
++   be fixed, not accepted as a conflict; a check you wrote yourself can also be
++   wrong about the target, so compare against the task wording as resolved in
++   step 2-3.
++9. Reply with only the short confirmation the task requests.
+--- current/.agents/skills/constraint-check/scripts/check_constraints.py
++++ inv1/.agents/skills/constraint-check/scripts/check_constraints.py
+@@ -0,0 +1,237 @@
++#!/usr/bin/env python3
++"""Check a saved answer against the explicit constraints stated in a task file.
++
++Usage:
++    python .agents/skills/constraint-check/scripts/check_constraints.py [answer.md] [--task TASK.md]
++
++Inputs:
++    answer file (default: answer.md in the current directory)
++    task file   (default: TASK.md; if that is missing, task.md is tried)
++
++Outputs:
++    The parsed rules, one PASS/FAIL line per rule, and exit code 0 only when
++    every extracted check passes (1 when any check fails, 2 when an input
++    file is missing or the task text yields no recognizable rule).
++
++Supported task phrasing (constraint-list writing tasks):
++    at least N words / sentences / placeholders
++    all lowercase letters / no capital letters
++    refrain from the use of any commas / no commas
++    Include keywords ['a', 'b'] / Do not include keywords ['a', 'b']
++    title wrapped in double angular brackets
++    the word X should appear at least N times
++    Finish your response with this exact phrase <P>. No other words should follow
++
++Closing-phrase rule: the instruction template adds its own sentence period after
++the quoted phrase, so exactly one trailing sentence terminator is dropped before
++the check. The displayed "Thanks for reading.." therefore means the answer must
++end with "Thanks for reading."; when the task also requires all lowercase, the
++target is lowercased to "thanks for reading.". The answer is checked with
++rstrip() so a normal trailing newline does not matter.
++"""
++
++import argparse
++import re
++import sys
++from pathlib import Path
++
++
++def parse_task(task_text):
++    rules = {}
++
++    m = re.search(r"at least (\d+) words?\b", task_text, re.I)
++    if m:
++        rules["min_words"] = int(m.group(1))
++
++    m = re.search(r"at least (\d+) sentences?\b", task_text, re.I)
++    if m:
++        rules["min_sentences"] = int(m.group(1))
++
++    m = re.search(r"at least (\d+) placeholders?\b", task_text, re.I)
++    if m:
++        rules["min_placeholders"] = int(m.group(1))
++
++    rules["lowercase"] = bool(
++        re.search(r"all lowercase letters|no capital letters", task_text, re.I)
++    )
++    rules["no_commas"] = bool(
++        re.search(
++            r"refrain from the use of any commas|\bno commas\b|\bwithout commas\b",
++            task_text,
++            re.I,
++        )
++    )
++    rules["title_brackets"] = bool(
++        re.search(r"double angular brackets", task_text, re.I)
++    )
++
++    m = re.search(r"Include keywords\s*\[(.*?)\]", task_text, re.I)
++    if m:
++        rules["include_keywords"] = re.findall(r"'([^']*)'", m.group(1))
++
++    m = re.search(r"Do not include keywords\s*\[(.*?)\]", task_text, re.I)
++    if m:
++        rules["exclude_keywords"] = re.findall(r"'([^']*)'", m.group(1))
++
++    m = re.search(
++        r"the word ['\"]?(\w+)['\"]? should appear at least (\d+) times?",
++        task_text,
++        re.I,
++    )
++    if m:
++        rules["word_min"] = (m.group(1), int(m.group(2)))
++
++    m = re.search(
++        r"this exact phrase (.*?)\s*No other words should follow",
++        task_text,
++        re.I | re.S,
++    )
++    if m:
++        raw = m.group(1).strip()
++        # Drop the template's own sentence period added after the quoted phrase.
++        phrase = raw[:-1] if raw and raw[-1] in ".?!" else raw
++        if rules.get("lowercase"):
++            phrase = phrase.lower()
++        rules["end_phrase_raw"] = raw
++        rules["end_phrase"] = phrase
++
++    return rules
++
++
++def word_count(text):
++    return len(text.split())
++
++
++def keyword_hits(text, keyword):
++    return len(
++        re.findall(r"(?i)\b" + re.escape(keyword) + r"\b", text)
++    )
++
++
++def run_checks(answer, rules):
++    lines = []
++    failed = 0
++
++    def record(ok, name, detail):
++        nonlocal failed
++        if not ok:
++            failed += 1
++        lines.append(f"{'PASS' if ok else 'FAIL'} {name}: {detail}")
++
++    if "min_words" in rules:
++        n = word_count(answer)
++        record(n >= rules["min_words"], "word_count", f"{n} words (need >= {rules['min_words']})")
++
++    if "min_sentences" in rules:
++        term_count = len(re.findall(r"[.!?]", answer))
++        segments = len([s for s in re.split(r"[.!?]+", answer) if s.strip()])
++        record(
++            term_count >= rules["min_sentences"],
++            "sentence_count",
++            f"{term_count} sentence terminators and {segments} non-empty segments (need >= {rules['min_sentences']})",
++        )
++
++    if "min_placeholders" in rules:
++        slots = re.findall(r"\[[^\[\]\n]+\]", answer)
++        record(
++            len(slots) >= rules["min_placeholders"],
++            "placeholders",
++            f"{len(slots)} bracket placeholders ({len(set(slots))} distinct), need >= {rules['min_placeholders']}",
++        )
++
++    if rules.get("lowercase"):
++        caps = [(i, ch) for i, ch in enumerate(answer) if ch.isupper()]
++        shown = ", ".join(f"{ch!r}@{i}" for i, ch in caps[:12])
++        record(
++            not caps,
++            "lowercase",
++            "no uppercase letters" if not caps else f"{len(caps)} uppercase letter(s): {shown}",
++        )
++
++    if rules.get("no_commas"):
++        commas = answer.count(",")
++        record(commas == 0, "no_commas", f"{commas} comma character(s)")
++
++    if rules.get("title_brackets"):
++        titles = re.findall(r"<<[^<>\n]+>>", answer)
++        record(bool(titles), "title_brackets", f"found {titles!r}" if titles else "no <<...>> title found")
++
++    for kw in rules.get("include_keywords", []):
++        n = keyword_hits(answer, kw)
++        record(n >= 1, f"include_keyword[{kw}]", f"{n} occurrence(s)")
++
++    for kw in rules.get("exclude_keywords", []):
++        n = keyword_hits(answer, kw)
++        record(n == 0, f"exclude_keyword[{kw}]", f"{n} occurrence(s) (must be 0)")
++
++    if "word_min" in rules:
++        word, minimum = rules["word_min"]
++        n = keyword_hits(answer, word)
++        record(n >= minimum, f"word_min[{word}]", f"{n} occurrence(s) (need >= {minimum})")
++
++    if "end_phrase" in rules:
++        target = rules["end_phrase"]
++        tail = answer.rstrip()[-80:]
++        ok = answer.rstrip().endswith(target)
++        detail = f"target {target!r}; file tail {tail!r}"
++        if "end_phrase_raw" in rules:
++            detail += f"; task printed {rules['end_phrase_raw']!r} (template period and case rule applied)"
++        record(ok, "end_phrase", detail)
++
++    return lines, failed
++
++
++def main(argv):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("answer", nargs="?", default="answer.md", help="answer file (default: answer.md)")
++    parser.add_argument("--task", default=None, help="task file (default: TASK.md, then task.md)")
++    args = parser.parse_args(argv)
++
++    answer_path = Path(args.answer)
++    if not answer_path.is_file():
++        print(f"ERROR: answer file not found: {answer_path}", file=sys.stderr)
++        return 2
++
++    if args.task:
++        task_path = Path(args.task)
++        if not task_path.is_file():
++            print(f"ERROR: task file not found: {task_path}", file=sys.stderr)
++            return 2
++    else:
++        candidates = [Path("TASK.md"), Path("task.md")]
++        task_path = next((p for p in candidates if p.is_file()), None)
++        if task_path is None and answer_path.parent != Path("."):
++            task_path = next((p for p in (answer_path.parent / "TASK.md", answer_path.parent / "task.md") if p.is_file()), None)
++        if task_path is None:
++            print("ERROR: no task file found (looked for TASK.md and task.md); pass --task", file=sys.stderr)
++            return 2
++
++    task_text = task_path.read_text(encoding="utf-8")
++    answer = answer_path.read_text(encoding="utf-8")
++    rules = parse_task(task_text)
++
++    if not rules:
++        print("ERROR: no recognizable constraints extracted from the task text", file=sys.stderr)
++        return 2
++
++    print(f"answer: {answer_path}")
++    print(f"task:   {task_path}")
++    print("parsed rules:")
++    for key, value in rules.items():
++        print(f"  {key} = {value!r}")
++    print("")
++
++    lines, failed = run_checks(answer, rules)
++    for line in lines:
++        print(line)
++
++    print("")
++    if failed:
++        print(f"RESULT: {failed} check(s) FAILED -- fix the answer and re-run")
++        return 1
++    print("RESULT: all extracted checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv[1:]))
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1,9 +1,9 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
+ 
+-When a task constrains the response text itself (required or forbidden keywords, letter case, forbidden punctuation, sentence or word counts, a required opening or closing phrase, placeholders, a wrapped title): read the `constrained-writing` skill before drafting, and run its bundled checker on the saved answer file before replying. Treat any failed check as a blocker, never as a conflict to accept.
++Before your final answer, verify the saved deliverables against every explicit requirement in the task. Re-read each delivered file; run programs on representative inputs; mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches. Fix every mismatch and verify again before replying.
+ 
+-Satisfy all explicit constraints at once. When a required string meets a global style rule (case, punctuation), apply the style rule to that string itself rather than reproducing the prompt's spelling against the rule.
++When the task lists explicit answer constraints (title brackets, required or banned keywords, case or comma bans, sentence or word counts, placeholders, a required closing phrase), use the `constraint-check` skill and run its `scripts/check_constraints.py` checker on the saved answer file. Treat any failed check as a blocker; never accept it as a conflict.
+ 
+-Before your final answer, verify the saved deliverables against every explicit requirement in the task: re-read each delivered file and mechanically check counts, formatting, separators, required opening words, and file names. A successful write call does not prove the file matches; fix and re-verify any mismatch.
++Satisfy all explicit constraints at once. When a required string meets a global style rule, apply the style rule to that string itself: in this workspace an all-lowercase answer to the task whose closing instruction is `Thanks for reading..` must end with `thanks for reading.` (lowercase, one final period). Ending with `Thanks for reading..` fails both the lowercase and closing-phrase checks.
+ 
+ If the task requires a paragraph to start with a particular word, make that word the exact first whitespace-delimited token: put no colon, comma, period, quotes, asterisks or other punctuation immediately after it.

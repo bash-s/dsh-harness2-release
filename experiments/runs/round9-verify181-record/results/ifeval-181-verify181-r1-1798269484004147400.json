@@ -1,0 +1,24 @@
+{
+  "task_id": "ifeval-181",
+  "label": "verify181-r1",
+  "harness_dir": "E:\\agent\\harness2-bench\\harnesses\\deepseek-flash-verify-base",
+  "run_id": "ifeval-181-verify181-r1-1798269484004147400",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\verify181\\executions\\ifeval-181-verify181-r1-1798269484004147400",
+  "wall_s": 16.2,
+  "grader": {
+    "passed": true,
+    "follow_instruction_list": [
+      true
+    ],
+    "loose_follow_all": true,
+    "failed": [],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 41,
+    "tool_calls": 6
+  }
+}

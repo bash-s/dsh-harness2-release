@@ -1,0 +1,153 @@
+--- current/.agents/skills/format-constraints/SKILL.md
++++ inv1/.agents/skills/format-constraints/SKILL.md
+@@ -0,0 +1,21 @@
++---
++name: format-constraints
++description: Extract and mechanically verify literal format constraints on a written deliverable (exact paragraph/sentence/word counts, required first or last words, separators, ordering). Use before finishing any task whose output must follow explicit formatting rules.
++---
++
++# Format-constraint verification
++
++1. Re-read TASK.md and write down every explicit constraint as a literal predicate about the file that will be evaluated. Quote required words exactly.
++2. Write the deliverable to the path the task names (for this task, `answer.md` in the workspace root).
++3. Re-open the written file and verify each predicate with the bundled checker:
++   `python .agents/skills/format-constraints/scripts/check_format.py answer.md --paragraphs 7 --separator two-newlines --first-word 7=Summary`
++   Build the flags from step 1; omit a check only when the task has no such constraint.
++4. If any check prints FAIL, fix the deliverable and rerun. Do not finish until the script exits 0.
++
++Checker semantics:
++- Paragraphs are separated by blank lines (two newlines); `--paragraphs N` requires exactly N non-empty paragraphs with no leading or trailing blank line.
++- `--separator two-newlines` requires exactly two newlines between paragraphs (no triple newline).
++- `--first-word K=WORD` requires paragraph K's first whitespace-delimited token to equal WORD exactly, case-sensitive. Attached punctuation (`Summary:`, `Summary,`) fails.
++- Multiple `--first-word` flags are allowed.
++
++Never weaken the checker or drop a constraint to make it pass; fix the text.
+--- current/.agents/skills/format-constraints/scripts/check_format.py
++++ inv1/.agents/skills/format-constraints/scripts/check_format.py
+@@ -0,0 +1,117 @@
++#!/usr/bin/env python3
++"""Deterministic checker for literal paragraph-format constraints.
++
++Usage:
++  python check_format.py FILE --paragraphs N --separator two-newlines \
++      --first-word K=WORD [--first-word K=WORD ...]
++
++Exit code 0 iff every requested check passes; 1 if any check fails; 2 if no
++check was requested or the arguments are malformed.
++"""
++import argparse
++import sys
++
++
++def load_text(path):
++    with open(path, "r", encoding="utf-8") as handle:
++        text = handle.read()
++    return text.replace("\r\n", "\n").replace("\r", "\n")
++
++
++def main():
++    parser = argparse.ArgumentParser(
++        description="Check literal paragraph-format constraints on a file."
++    )
++    parser.add_argument("file")
++    parser.add_argument("--paragraphs", type=int, default=None,
++                        help="required exact number of paragraphs")
++    parser.add_argument("--separator", choices=["two-newlines"], default=None,
++                        help="require exactly two newlines between paragraphs")
++    parser.add_argument("--first-word", action="append", default=[],
++                        metavar="K=WORD",
++                        help="paragraph K's first whitespace token must equal WORD")
++    args = parser.parse_args()
++
++    if args.paragraphs is None and args.separator is None and not args.first_word:
++        print("NO CHECKS REQUESTED: pass --paragraphs, --separator, or --first-word",
++              file=sys.stderr)
++        return 2
++
++    try:
++        text = load_text(args.file)
++    except OSError as exc:
++        print(f"FAIL: cannot read {args.file}: {exc}")
++        return 1
++
++    # A single trailing newline is an ordinary file ending, not a separator.
++    if text.endswith("\n"):
++        text = text[:-1]
++
++    results = []
++
++    if text == "":
++        results.append(("file non-empty", False, "file is empty"))
++        parts = [""]
++    else:
++        parts = text.split("\n\n")
++
++    if args.separator == "two-newlines":
++        problems = []
++        if text.startswith("\n"):
++            problems.append("starts with a blank line")
++        if text.endswith("\n"):
++            problems.append("ends with a blank line")
++        if "\n\n\n" in text:
++            problems.append("contains three or more consecutive newlines")
++        if any(part.strip() == "" for part in parts):
++            problems.append("contains an empty paragraph")
++        detail = "; ".join(problems) if problems else "exactly two newlines between paragraphs"
++        results.append(("separator two-newlines", not problems, detail))
++
++    if args.paragraphs is not None:
++        count = len(parts)
++        ok = count == args.paragraphs
++        results.append(("paragraphs", ok,
++                        f"found {count}, expected {args.paragraphs}"))
++
++    malformed = False
++    for spec in args.first_word:
++        if "=" not in spec:
++            results.append((f"first-word {spec}", False,
++                            "malformed spec; use K=WORD"))
++            malformed = True
++            continue
++        pos_text, word = spec.split("=", 1)
++        try:
++            pos = int(pos_text)
++        except ValueError:
++            results.append((f"first-word {spec}", False,
++                            "malformed position; use K=WORD"))
++            malformed = True
++            continue
++        if pos < 1 or pos > len(parts):
++            results.append((f"first-word {pos}={word}", False,
++                            f"paragraph {pos} does not exist "
++                            f"(file has {len(parts)})"))
++            continue
++        para = parts[pos - 1].strip()
++        if not para:
++            results.append((f"first-word {pos}={word}", False,
++                            f"paragraph {pos} is empty"))
++            continue
++        first = para.split()[0]
++        ok = first == word
++        detail = (f"first token is {first!r}, expected {word!r}; start the "
++                  f"paragraph with {word!r} followed by a space")
++        results.append((f"first-word {pos}={word}", ok, detail))
++
++    for name, ok, detail in results:
++        print(f"{'PASS' if ok else 'FAIL'}: {name} -- {detail}")
++
++    if malformed:
++        return 2
++    return 0 if all(ok for _, ok, _ in results) else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- current/AGENTS.md
++++ inv1/AGENTS.md
+@@ -1 +1,6 @@
+ Work carefully in the workspace. Read TASK.md first, carry out the task, produce the requested deliverables, and finish with the final answer.
++
++Deliverable rules:
++- Treat every explicit format constraint in the task (exact counts, required start/end words, ordering, separators) as a literal check on the delivered file, not a style hint.
++- When a paragraph must start with a given word, that word must be the paragraph's first whitespace-delimited token with no attached punctuation. In this workspace's poppy-seed task the last paragraph must begin `Summary ` (e.g. `Summary Poppy seeds are ...`); `Summary:` and `Summary.` both fail.
++- After writing, re-open the actual file and verify each constraint mechanically; a successful write call does not prove its content. For format-constrained deliverables, use the `format-constraints` skill; its checker is `.agents/skills/format-constraints/scripts/check_format.py`. Do not finish until every check passes.

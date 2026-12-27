@@ -1,0 +1,1 @@
+Wrote the complete response to `answer.md` and verified all constraints with the bundled checker plus direct checks. All checks pass.

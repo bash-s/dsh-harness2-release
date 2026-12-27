@@ -1,0 +1,159 @@
+{
+  "key": 20,
+  "family": "ifevalx",
+  "question": "Write a short motivational message for someone starting a new job.",
+  "prompt": "Write a short motivational message for someone starting a new job. In your response, words with all capital letters should appear at least 3 times. Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase. Include keywords ['carpet', 'gadget', 'zebra'] in the response. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2] The response must contain at least 4 placeholders represented by square brackets, such as [address]. Do not include keywords ['and', 'big', 'good', 'head', 'heart', 'very'] in the response. In your response, the letter j should appear at least 4 times. Your response should contain at least 18 sentences. In your response, the word meadow should appear at least 4 times. Wrap your entire response with double quotation marks.",
+  "instruction_id_list": [
+    "change_case:capital_word_frequency",
+    "startend:end_checker",
+    "keywords:existence",
+    "detectable_format:multiple_sections",
+    "detectable_content:number_placeholders",
+    "keywords:forbidden_words",
+    "keywords:letter_frequency",
+    "length_constraints:number_sentences",
+    "keywords:frequency",
+    "startend:quotation"
+  ],
+  "kwargs": [
+    {
+      "capital_frequency": 3,
+      "capital_relation": "at least"
+    },
+    {
+      "end_phrase": "Let me know if you have additional questions."
+    },
+    {
+      "keywords": [
+        "gadget",
+        "zebra",
+        "carpet"
+      ]
+    },
+    {
+      "section_spliter": "SECTION",
+      "num_sections": 2
+    },
+    {
+      "num_placeholders": 4
+    },
+    {
+      "forbidden_words": [
+        "very",
+        "good",
+        "heart",
+        "big",
+        "head",
+        "and"
+      ]
+    },
+    {
+      "letter": "j",
+      "let_frequency": 4,
+      "let_relation": "at least"
+    },
+    {
+      "num_sentences": 18,
+      "relation": "at least"
+    },
+    {
+      "keyword": "meadow",
+      "frequency": 4,
+      "relation": "at least"
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "change_case:capital_word_frequency",
+      "kwargs": {
+        "capital_frequency": 3,
+        "capital_relation": "at least"
+      },
+      "text": "In your response, words with all capital letters should appear at least 3 times."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Let me know if you have additional questions."
+      },
+      "text": "Finish your response with this exact phrase Let me know if you have additional questions.. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "gadget",
+          "zebra",
+          "carpet"
+        ]
+      },
+      "text": "Include keywords ['carpet', 'gadget', 'zebra'] in the response."
+    },
+    {
+      "id": "detectable_format:multiple_sections",
+      "kwargs": {
+        "section_spliter": "SECTION",
+        "num_sections": 2
+      },
+      "text": "Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as:\nSECTION 1\n[content of section 1]\nSECTION 2\n[content of section 2]"
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 4
+      },
+      "text": "The response must contain at least 4 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "very",
+          "good",
+          "heart",
+          "big",
+          "head",
+          "and"
+        ]
+      },
+      "text": "Do not include keywords ['and', 'big', 'good', 'head', 'heart', 'very'] in the response."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "j",
+        "let_frequency": 4,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter j should appear at least 4 times."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 18,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 18 sentences."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "meadow",
+        "frequency": 4,
+        "relation": "at least"
+      },
+      "text": "In your response, the word meadow should appear at least 4 times."
+    },
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    }
+  ],
+  "task_id": "xtr-20",
+  "split": "xtr",
+  "n_constraints": 10,
+  "seed": 200,
+  "profile": "hard"
+}

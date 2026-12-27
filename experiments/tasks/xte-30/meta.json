@@ -1,0 +1,149 @@
+{
+  "key": 30,
+  "family": "ifevalx",
+  "question": "Write a short diary entry about a rainy day.",
+  "prompt": "Write a short diary entry about a rainy day. Wrap your entire response with double quotation marks. Your response should contain at least 22 sentences. Highlight at least 2 sections in your answer with markdown, i.e. *highlighted section*. In your response, the word forest should appear at least 5 times. Do not include keywords ['good', 'history', 'important', 'mind', 'world'] in the response. The response must contain at least 5 placeholders represented by square brackets, such as [address]. In your response, the letter v should appear at least 3 times. Finish your response with this exact phrase Is there anything else I can help with?. No other words should follow this phrase. Include keywords ['lemon', 'pencil', 'umbrella'] in the response. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed.",
+  "instruction_id_list": [
+    "startend:quotation",
+    "length_constraints:number_sentences",
+    "detectable_format:number_highlighted_sections",
+    "keywords:frequency",
+    "keywords:forbidden_words",
+    "detectable_content:number_placeholders",
+    "keywords:letter_frequency",
+    "startend:end_checker",
+    "keywords:existence",
+    "change_case:english_lowercase"
+  ],
+  "kwargs": [
+    {},
+    {
+      "num_sentences": 22,
+      "relation": "at least"
+    },
+    {
+      "num_highlights": 2
+    },
+    {
+      "keyword": "forest",
+      "frequency": 5,
+      "relation": "at least"
+    },
+    {
+      "forbidden_words": [
+        "world",
+        "good",
+        "mind",
+        "important",
+        "history"
+      ]
+    },
+    {
+      "num_placeholders": 5
+    },
+    {
+      "letter": "v",
+      "let_frequency": 3,
+      "let_relation": "at least"
+    },
+    {
+      "end_phrase": "Is there anything else I can help with?"
+    },
+    {
+      "keywords": [
+        "lemon",
+        "umbrella",
+        "pencil"
+      ]
+    },
+    {}
+  ],
+  "constraints": [
+    {
+      "id": "startend:quotation",
+      "kwargs": {},
+      "text": "Wrap your entire response with double quotation marks."
+    },
+    {
+      "id": "length_constraints:number_sentences",
+      "kwargs": {
+        "num_sentences": 22,
+        "relation": "at least"
+      },
+      "text": "Your response should contain at least 22 sentences."
+    },
+    {
+      "id": "detectable_format:number_highlighted_sections",
+      "kwargs": {
+        "num_highlights": 2
+      },
+      "text": "Highlight at least 2 sections in your answer with markdown, i.e. *highlighted section*."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "forest",
+        "frequency": 5,
+        "relation": "at least"
+      },
+      "text": "In your response, the word forest should appear at least 5 times."
+    },
+    {
+      "id": "keywords:forbidden_words",
+      "kwargs": {
+        "forbidden_words": [
+          "world",
+          "good",
+          "mind",
+          "important",
+          "history"
+        ]
+      },
+      "text": "Do not include keywords ['good', 'history', 'important', 'mind', 'world'] in the response."
+    },
+    {
+      "id": "detectable_content:number_placeholders",
+      "kwargs": {
+        "num_placeholders": 5
+      },
+      "text": "The response must contain at least 5 placeholders represented by square brackets, such as [address]."
+    },
+    {
+      "id": "keywords:letter_frequency",
+      "kwargs": {
+        "letter": "v",
+        "let_frequency": 3,
+        "let_relation": "at least"
+      },
+      "text": "In your response, the letter v should appear at least 3 times."
+    },
+    {
+      "id": "startend:end_checker",
+      "kwargs": {
+        "end_phrase": "Is there anything else I can help with?"
+      },
+      "text": "Finish your response with this exact phrase Is there anything else I can help with?. No other words should follow this phrase."
+    },
+    {
+      "id": "keywords:existence",
+      "kwargs": {
+        "keywords": [
+          "lemon",
+          "umbrella",
+          "pencil"
+        ]
+      },
+      "text": "Include keywords ['lemon', 'pencil', 'umbrella'] in the response."
+    },
+    {
+      "id": "change_case:english_lowercase",
+      "kwargs": {},
+      "text": "Your entire response should be in English, and in all lowercase letters. No capital letters are allowed."
+    }
+  ],
+  "task_id": "xte-30",
+  "split": "xte",
+  "n_constraints": 10,
+  "seed": 300,
+  "profile": "hard"
+}

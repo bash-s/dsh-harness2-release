@@ -1,0 +1,1 @@
+Done. The fairy tale response has been written to `answer.md` and verified against all formatting and content constraints.

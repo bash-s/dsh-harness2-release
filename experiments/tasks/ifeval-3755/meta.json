@@ -1,0 +1,10 @@
+{
+  "key": 3755,
+  "instruction_id_list": [
+    "detectable_format:constrained_response"
+  ],
+  "prompt": "Can Batman beat Superman in a fair one on one fight?\nYou should just say ”My answer is yes.\" or \"My answer is no.\" or \"My answer is maybe.\"",
+  "kwargs": [
+    {}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "files": {
+  "answer.md": "booster Let's set the two objects side by side and see where they actually part ways. Under naive comprehension, the set of all sets is V = {x : x = x} (equivalently, {x : x is a set}), while the set of all sets that are not members of themselves is R = {x : x ∉ x}. The first thing to notice is that they answer different membership questions: V contains every set, so in particular it must contain itself, V ∈ V; R, by its own definition, contains exactly those sets satisfying x ∉ x, so plugging in x = R gives the classic contradiction R ∈ R ⇔ R ∉ R. That single line is the heart of the matter — V is defined by pure inclusiveness and happily belongs to itself, whereas R is defined so as to exclude itself, and that self-referential twist is exactly what makes it explode.\n\nAnd here's the chatty follow-up about what survives in modern set theory. Once you work in ZFC, neither object is a set at all: both V = {x : x = x} and R = {x : x ∉ x} are proper classes, so you can speak of them only as class terms, and the axiom of foundation actually collapses the distinction, because no set satisfies x ∈ x, hence x ∉ x holds for every set and therefore {x : x ∉ x} = {x : x = x} = V. The real difference is thus about the naive picture rather than the formal one: in the naive story V is a self-membered set with V ∈ V, whereas R would have to satisfy R ∈ R ⇔ R ∉ R, so R directly contradicts itself, while V merely runs into Cantor's theorem |P(V)| > |V| (no set can contain its own power set), which likewise means V cannot be a set. Both are too big to be sets, but for different reasons: V is too inclusive, R is too self-referential. In a system like NF(U), the universal set V = {x : x = x} does exist and satisfies V ∈ V, yet R = {x : x ∉ x} cannot be formed by stratified comprehension, which shows the two notions can diverge depending on your axioms.\n"
+ },
+ "changed": [
+  "answer.md"
+ ],
+ "deleted": []
+}

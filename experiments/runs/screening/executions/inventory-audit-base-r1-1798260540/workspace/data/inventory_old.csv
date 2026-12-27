@@ -1,0 +1,2 @@
+sku,name,stock,unit_price_cents,reorder_level,active
+SKU-OLD,Decoy,999,999,1,yes

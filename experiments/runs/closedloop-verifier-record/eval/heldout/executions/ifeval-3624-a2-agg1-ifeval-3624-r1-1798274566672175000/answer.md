@@ -1,0 +1,1 @@
+Done. I wrote the requested four-paragraph poem about Gibbs free energy in POTUS style to `answer.md`, with paragraphs separated by blank lines and paragraph 2 starting with "it"; the format checker passes.

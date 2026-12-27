@@ -1,0 +1,5 @@
+Explain how to make a paper airplane. The response must contain at least 5 placeholders represented by square brackets, such as [address]. Wrap your entire response with double quotation marks. There should be 3 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 3 must start with word morning. Do not include keywords ['about', 'fact', 'good', 'question'] in the response. Your answer must contain exactly 5 bullet points. Use the markdown bullet points such as:
+* This is point 1. 
+* This is point 2 In your response, the word otter should appear at least 6 times. Include keywords ['button', 'marble', 'towel'] in the response. Answer with at least 250 words. In your entire response, refrain from the use of any commas. Your entire response should be in English, and in all lowercase letters. No capital letters are allowed.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

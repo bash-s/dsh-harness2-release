@@ -1,0 +1,1 @@
+Done. I wrote an essay on first names to `answer.md`. It uses only lowercase letters throughout, including the opening word "jasper" of paragraph 2, and has exactly three paragraphs separated by two newlines each.

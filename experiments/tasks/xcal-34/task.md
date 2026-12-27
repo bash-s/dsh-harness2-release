@@ -1,0 +1,3 @@
+Write a brief story about a lighthouse keeper who finds a message in a bottle. The response must contain at least 2 placeholders represented by square brackets, such as [address]. Highlight at least 1 sections in your answer with markdown, i.e. *highlighted section*. Include keywords ['compass', 'gadget', 'radish'] in the response. There should be 4 paragraphs. Paragraphs and only paragraphs are separated with each other by two new lines as if it was '\n\n' in python. Paragraph 4 must start with word quiet. Your response should contain at least 8 sentences.
+
+Write your complete response for the instruction above to `answer.md` in the workspace root. The file content is the response that will be evaluated. When done, reply with a short confirmation.

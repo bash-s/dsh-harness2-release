@@ -1,0 +1,58 @@
+{
+  "task_id": "jsonl-rollup",
+  "label": "postpatch-reg-jsonl-rollup",
+  "harness_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\postpatch-regression\\base",
+  "run_id": "jsonl-rollup-postpatch-reg-jsonl-rollup-1798269667497573600",
+  "run_dir": "C:\\Users\\<user>\\AppData\\Local\\Temp\\h2eval\\postpatch-regression\\executions\\jsonl-rollup-postpatch-reg-jsonl-rollup-1798269667497573600",
+  "wall_s": 57.6,
+  "grader": {
+    "passed": true,
+    "checks": 7,
+    "failed": [],
+    "details": [
+      {
+        "name": "rollup.py exists",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "workspace has no extra agent-produced files",
+        "ok": true,
+        "detail": "extra: []"
+      },
+      {
+        "name": "mixed duplicates/invalid/offset conversion",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "same instant tie across offsets",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "round after summing exact minutes",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "all invalid except blanks",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "tag union and sorted team",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "score": 1.0
+  },
+  "done": {
+    "ok": true,
+    "rc": 0,
+    "error": "",
+    "events": 55,
+    "tool_calls": 10
+  }
+}

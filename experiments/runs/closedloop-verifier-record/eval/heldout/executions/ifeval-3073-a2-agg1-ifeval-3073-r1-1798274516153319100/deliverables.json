@@ -1,0 +1,9 @@
+{
+ "files": {
+  "answer.md": "firms that take a deliberate approach to adopting new tools tend to get steadier results than those that chase every trend at once. I am doing well today, thank you for asking, and I am glad to put together a short note on how organizations can think about this shift. The main point is simple: clarity about the problem comes before enthusiasm about the technology.\n\nA team should begin by naming the specific task it wants help with, such as summarizing research notes, drafting routine correspondence, or checking a spreadsheet for errors. Once that task is written down, it becomes much easier to judge whether a tool actually saves time or merely gives the impression of progress. Small, repeatable trials beat sweeping rollouts, because they reveal costs and edge cases while the stakes are still low.\n\nPeople also need room to say that a tool is not helping, and managers need to listen when they do. Training sessions work best when they focus on real examples drawn from the team's own work rather than generic demonstrations. Over time, the habits that stick are the modest ones: verifying facts, keeping a human reviewer in the loop, and recording what changed after a process was adjusted.\n\nFinally, it helps to revisit the original goal every few months and ask whether the work has become clearer, faster, or more reliable. If the answer is no, the right move is to simplify rather than to add another layer of software. Good judgment, applied patiently, remains the most valuable asset any organization has.\n"
+ },
+ "changed": [
+  "answer.md"
+ ],
+ "deleted": []
+}

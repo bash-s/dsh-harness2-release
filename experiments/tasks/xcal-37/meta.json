@@ -1,0 +1,49 @@
+{
+  "key": 37,
+  "family": "ifevalx",
+  "question": "Write a short review of an imaginary new smartphone.",
+  "prompt": "Write a short review of an imaginary new smartphone. In your entire response, refrain from the use of any commas. In your response, the word ticket should appear at least 2 times. At the end of your response, please explicitly add a postscript starting with P.S.",
+  "instruction_id_list": [
+    "punctuation:no_comma",
+    "keywords:frequency",
+    "detectable_content:postscript"
+  ],
+  "kwargs": [
+    {},
+    {
+      "keyword": "ticket",
+      "frequency": 2,
+      "relation": "at least"
+    },
+    {
+      "postscript_marker": "P.S."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "punctuation:no_comma",
+      "kwargs": {},
+      "text": "In your entire response, refrain from the use of any commas."
+    },
+    {
+      "id": "keywords:frequency",
+      "kwargs": {
+        "keyword": "ticket",
+        "frequency": 2,
+        "relation": "at least"
+      },
+      "text": "In your response, the word ticket should appear at least 2 times."
+    },
+    {
+      "id": "detectable_content:postscript",
+      "kwargs": {
+        "postscript_marker": "P.S."
+      },
+      "text": "At the end of your response, please explicitly add a postscript starting with P.S."
+    }
+  ],
+  "task_id": "xcal-37",
+  "split": "xcal",
+  "n_constraints": 3,
+  "seed": 100
+}

@@ -1,0 +1,1 @@
+Done. The fairy tale response is saved to `answer.md` and passes all constraints verified by the checker (17+ sentences, 350+ words, 6+ uses of "parrot", 3 sections, exactly 5 bullet points, 3 paragraphs with paragraph 1 starting with "president", zero all-caps words, 5+ placeholders, wrapped title, and no commas).
